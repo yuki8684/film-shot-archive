@@ -179,5 +179,290 @@
         "en": "Japanese youth cinema still, pronounced Dutch angle tilted composition inside a moving commuter train, tilted cabin lines creating dynamic visual instability, teenage girl seated in the lower-left corner while a boy stands toward the right gripping an overhead hand strap, glaring bright blue sky overexposed outside the train windows, sharp contrast between the shadowed dim train interior and brilliant outside daylight, raw handheld realism, early 2000s digital cinema texture, 16:9 widescreen"
       }
     ]
+  },
+  {
+    "id": "11",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/11-yu-jie-bei-ying.png",
+    "tags": [
+      "构图",
+      "配色",
+      "场景",
+      "情绪"
+    ],
+    "analysis": "中长焦平视，双人背影居中偏左，白色虚线纵向延伸，阴天漫射光映出湿润柏油路冷蓝反光，暗红上衣与白衬衫呈低饱和冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "中长焦全身平视背拍镜头，日本千禧年代街景，一男一女两名日本中学生并肩背对镜头沿湿润柏油马路向前行走，画面居中偏左构图。左侧长发女生身穿白色卷袖衬衫、黑色百褶短裙与白色中筒袜，左手提黑色书包，发丝微飘；右侧短发男生身穿暗酒红色宽松长袖上衣与卡其色长裤，右肩单背黑色双肩包。地面白色虚线向画面纵深延伸，左后方停靠两辆90年代银白色日本轿车。阴天柔和漫射自然光，雨后潮湿路面泛着冷灰蓝色反光，低饱和度青灰与暗红配色，千禧年日本青春电影早期高清数字摄影质感，轻微柔焦与细腻颗粒，16:9宽画幅",
+        "en": "Medium telephoto eye-level full-body back-view shot on an early-2000s Japanese suburban street, two Japanese junior high teenagers walking side by side away from the camera, framed slightly left of center. On the left, a long-haired girl in a rolled-sleeve white school shirt, black pleated skirt, and white knee-high socks carries a black school bag in her left hand with hair gently blowing; on the right, a short-haired boy wears an oversized maroon long-sleeve shirt, loose khaki pants, and a black backpack slung over his right shoulder. White dashed road markings lead into the background with two 1990s silver Japanese sedans parked on the far left. Overcast diffused daylight reflecting cool slate-blue sheen off wet rain-slicked asphalt, muted cyan-grey and burgundy palette, 2000s Japanese indie cinema early HD digital texture, subtle highlight bloom and fine grain, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/12-lan-ping-jian-ying.png",
+    "tags": [
+      "光影",
+      "配色",
+      "构图",
+      "情绪"
+    ],
+    "analysis": "低角度仰拍，巨幅电子屏占满背景，左前景人物呈深色剪影，屏幕青蓝扫描线逆光勾勒轮廓，冷调高反差，布满横向像素纹理。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "低角度仰拍中近景镜头，夜晚户外巨幅LED电子屏幕占满整个背景，画面左下方前景站立一名背着黑色双肩包、身穿深色连帽外套的日本短发少年，侧身回望镜头，处于深色逆光剪影中。背后巨大的电子大屏正播放留着浅色脏辫的女性侧脸特写影像，粗糙的横向扫描线与像素网格清晰可见。屏幕散发强烈的高亮青蓝色与冷白色光芒，作为唯一逆光源勾勒出少年头部与肩包的边缘轮廓光，高反差单色冷蓝影调，千禧年代早期数字摄影噪点与故障电子颗粒质感，16:9宽画幅",
+        "en": "Low-angle medium close-up shot at night, a massive outdoor LED jumbo screen filling the entire background while a short-haired Japanese teenage boy in a dark hooded jacket with a black backpack stands in the lower-left foreground, turning his head back toward the camera in deep silhouette. The giant screen displays a grainy close-up profile of a woman with pale dreadlocks, heavy horizontal scanlines and coarse pixel matrix clearly visible. Intense glowing cyan, electric blue, and cool white light emitted from the screen acts as the sole backlight, rim-lighting the boy's hair and backpack silhouette, high-contrast monochromatic cyan-blue palette, early-2000s digital video noise and raw electronic grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/13-jiao-shi-gang-qin.jpg",
+    "tags": [
+      "光影",
+      "构图",
+      "场景",
+      "情绪"
+    ],
+    "analysis": "中景平视，人物左立右坐对角分布，黑钢琴斜置中下，右侧门窗强逆光柔焦漫射，白领与乐谱高光晕染溢出，暗部呈低反差暖灰影调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "中景平视镜头，日本中学音乐教室内，左立右坐的对角平衡构图。画面左侧前景一名身穿黑色立领学生服的短发男生侧身站立，右手轻举木质指挥棒，身后深色黑板上隐约可见白色粉笔字迹；画面右下方一名梳着低双麻花辫、穿白色翻领衬衫与深色校服外衣的女生背对侧坐，双手在黑色立式钢琴键盘上弹奏，琴架摆放着翻开的纸质乐谱。背景中右为两扇带发光磨砂玻璃的推拉门，右侧窗户挂白色薄纱窗帘。强烈的午后逆光透过门窗与纱帘漫射进室内，在女生白领、发梢与琴键边缘形成朦胧的白色柔焦高光晕染，暖灰琥珀色暗部，低反差千禧年岩井俊二式早期数字摄影柔光颗粒质感，16:9宽画幅",
+        "en": "Eye-level medium shot inside a Japanese middle school classroom, diagonal composition balancing a standing figure on the left and a seated figure on the right. In the left foreground, a teenage boy in a black gakuran uniform stands in profile holding up a wooden conductor's baton in front of a dark chalkboard with faint vertical white chalk writing; in the lower right foreground, a teenage girl with low twin braids wearing a white collared shirt under a dark school sweater sits angled away from the camera playing a black upright piano with open sheet music on the stand. Two sliding doors with glowing frosted glass panes in the center-right background and sheer white curtains on the right window. Strong afternoon backlight diffusing softly into the room, heavy dreamy halation and white highlight bloom around the girl's collar and piano keys, low-contrast warm olive-amber shadows, early-2000s Japanese cinema soft pro-mist filter and fine digital grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/14-xie-jiao-che-xiang.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "场景"
+    ],
+    "analysis": "电车内超广角倾斜仰拍，两侧酒红长椅透视汇聚，左侧人物一立一坐，窗外青蓝天空与暗红座椅冷暖对比，右前景大面积暗部。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "超广角低机位荷兰角倾斜仰拍镜头，日本通勤电车车厢内部，画面大幅向右上方倾斜，两侧长排酒红色绒面座椅形成强烈透视线条汇聚向车厢尽头中门。左侧中景处一立一坐两名日本年轻男女：短发男生身穿暗红长袖上衣与宽松米色长裤站立在过道，右手高举抓住车顶吊环，左手托着便携CD随身听低头交谈，脚边放着黑色背包；身旁马尾女生穿浅蓝灰上衣与深色半裙坐在红椅上仰头对视，身侧放着黄色塑料袋。车窗外是高饱和度晴朗青蓝色天空，车顶荧光灯管与抛光灰色地板形成纵向反光，右前景座椅处于大面积深暗阴影中，强烈的青红冷暖撞色，千禧年日本电影广角畸变与细腻颗粒质感，16:9宽画幅",
+        "en": "Ultra-wide low-angle Dutch-tilt shot inside a Japanese commuter train car, camera dramatically canted upward to the right, two long rows of burgundy-red plush bench seats converging in steep perspective toward the far car door. On the left at mid-distance, two Japanese youths, one standing and one seated: a boy in a maroon long-sleeve shirt and loose beige trousers stands holding an overhead strap with one hand and a portable CD player in the other, black bag at his feet, looking down toward a ponytail girl in a pale blue-grey top seated on the red bench looking up at him with a yellow plastic bag beside her. Vivid bright cyan sky glowing through the train windows, overhead fluorescent tubes reflecting down the glossy grey floor, deep shadow across the right foreground bench, striking cyan-and-burgundy complementary color contrast, early-2000s Japanese cinema wide-angle lens distortion and subtle digital grain, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/15-zou-lang-dao-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "场景",
+      "情绪"
+    ],
+    "analysis": "走廊贴地低机位一点透视，两侧墙面纵深引导至尽头暗部楼梯，人物靠坐左墙，上方冷白窗光侧逆照明，抛光地面映出清晰波纹倒影。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "贴地极低机位一点透视广角镜头，安静的日本中学教学楼走廊，两侧护墙板与高窗形成严谨对称纵深线条，地面中央一条暗红标线笔直延伸至远景幽暗拱形楼梯口与模糊学生剪影。画面中景左侧教室门框旁，一名身穿白色短袖校服衬衫、深色长裤与白色室内鞋的短发少年屈膝席地而坐，后背贴靠墙角，双臂搭在膝头低垂目光。左上方高窗洒入强烈冷白色自然日光，照亮少年侧脸与白衬衫并形成微弱柔光晕染，右侧走廊墙面呈柔和暖米黄色，前景大面积打蜡抛光地面如水面般映出清晰波纹状倒影，冷暖交织的低饱和影调，千禧年日本青春片细腻胶片感颗粒，16:9宽画幅",
+        "en": "Floor-level ultra-low-angle one-point perspective wide shot down a quiet Japanese middle school hallway, symmetrical wainscoted walls and upper windows converging toward a dark arched stairwell with faint silhouettes of students in the far background, a thin red line running straight down the center of the floor. Framed at mid-ground on the left doorway corner, a short-haired teenage boy in a white short-sleeve uniform shirt, dark trousers, and white indoor shoes sits on the floor leaning his back against the wall with knees drawn up and arms resting on his knees. Bright cool-white daylight pouring from upper-left windows illuminates the boy with soft highlight bloom while casting warm cream-beige bounce onto the right corridor wall, glossy waxed linoleum floor in the foreground creating distinct rippling water-like reflections, muted cool-and-warm palette, early-2000s Japanese cinema soft halation and fine grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/16-dao-tian-er-ji.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "场景"
+    ],
+    "analysis": "稻田近景广角，地平线高置微倾，耳机少年背侧居右前景，左远景立黑旗，天空过曝漫射光，大面积鲜绿稻浪与纯白衣领色块对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "广角近景过肩视角，微俯拍，地平线高置且略向左下倾斜，画面右前景是一名日本短发少年的右后侧背影，身穿挺括纯白校服衬衫，佩戴银色外壳黑色耳垫的有线头戴式耳机，面朝左前方无边无际的密集翠绿稻田，左上方远景稻浪中竖立一面小小的黑色三角旗，顶部灰白阴天高光过曝，柔和漫射顶光，高饱和翠绿稻田与纯白衬衫、深棕头发形成鲜明色块对比，千禧年代日本电影摄影质感，细腻早期高清数字影像与胶片颗粒感，16:9宽画幅",
+        "en": "Wide-angle close-up over-the-shoulder shot, slight high angle with a high, subtly tilted horizon line, a Japanese teenage boy with short dark brown hair positioned in the right foreground facing away toward the left, wearing a crisp white school shirt and wired silver-cup headphones, standing waist-deep amid a vast, lush emerald-green rice paddy field, a small black triangular flag standing in the distant upper-left field, blown-out diffused overcast white sky along the top edge, soft natural top lighting, vibrant saturated green rice stalks contrasting with the bright white collar and dark hair, early 2000s Japanese cinema cinematography, subtle HD digital video and fine film grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/17-shou-peng-ping-guo.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "俯拍极特写，双手居中对称构图，带字青苹果占视觉中心，深色格纹袖口框住主体，阴冷漫射柔光，低饱和暗部突出翠绿果皮。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "俯拍极特写镜头，居中对称构图，一双少年的手从左右两侧轻拢捧住一颗饱满的青苹果置于画面正中央，画面上边缘露出深蓝灰暗格纹长袖衬衫袖口，青苹果表面上方有倒置的黑色马克笔手写英文字母，果蒂朝下置于阴影凹陷处，幽暗阴冷的漫射自然柔光，低饱和度深暗蓝灰背景与柔和暖肤色、清脆翠绿果皮形成明暗冷暖对比，浅景深，千禧年代日本青春电影质感，细腻数字暗部噪点与胶片颗粒纹理，16:9宽画幅",
+        "en": "Overhead extreme close-up shot, centered symmetrical framing, two young hands gently cupping a crisp green apple right in the center of the frame, dark muted blue-grey plaid shirt cuffs framing the upper left and right corners, upside-down black marker handwritten letters curving across the upper surface of the green apple with the stem resting in the lower dimple, dim cool overcast diffused lighting, low-saturation dark shadowy background contrasting with soft natural skin tones and fresh muted emerald apple skin, shallow depth of field, early 2000s Japanese cinema aesthetic, subtle low-light digital grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/18-tian-jian-xiao-lu.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "田间全景平视，小路向右上纵深透视，白衣少女居左前景，蓝衣少年居右中景错位，阴雾天漫射柔光，远景白烟与青绿稻田冷调交织。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "户外全景平视镜头，一条狭窄的灰黑色乡间柏油小路从画面中下部向右上远方单点透视延伸，两侧是大片茂密的青绿色稻田，左前景站立一名黑色长直发日本女中学生，身穿白色七分袖衬衫与黑色百褶短裙、左肩背黑色单肩包，低头摆弄手中物品；右中景小路上跟随一名短发男学生，身穿褪色藏蓝短袖T恤、宽松卡其色工装长裤并背双肩包；阴雾天漫射柔和白光，无明显硬阴影，远处稻田地平线升腾起团团白烟并与苍白雾气天空融为一体，低饱和灰绿冷色调，千禧年代日本电影纪实感与柔和颗粒纹理，16:9宽画幅",
+        "en": "Wide eye-level outdoor shot, a narrow grey rural asphalt path extending diagonally from the lower center toward a vanishing point in the upper right, flanked by vast lush green rice paddies, a Japanese teenage girl with long straight black hair standing in the left foreground wearing a rolled-sleeve white school blouse, black pleated skirt, and black shoulder bag while looking down at her hands, a teenage boy with short dark hair walking behind her on the path in the right midground wearing a faded navy T-shirt, baggy beige cargo pants, and a backpack, misty overcast sky casting flat soft diffused light, plumes of white smoke rising along the distant horizon blending into pale fog, muted cool green and grey palette, early 2000s Japanese HD cinema grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/19-dian-che-diao-huan.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "电车内全景平视，过道与靠背座椅纵深构图，少女侧立中央举手抓吊环，右窗天光斜射地面反光，青灰冷调车厢与窗外虚化绿景对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本乡村旧式电车车厢内中全景平视镜头，对称偏斜向纵深透视构图，两侧排列蓝灰细格纹高靠背对坐式座椅与金属扶手，一名黑色长发日本女高中生侧面站立在空荡的车厢过道中央，身穿白衬衫、黑色百褶短裙、白色宽松泡泡袜与黑色乐福皮鞋，高举双手抓握车顶白色圆环吊手，身旁座椅上放着挂满彩色玩偶挂件的黑色书包，右侧大车窗外掠过动态模糊的乡村民居与明亮绿地，自然天光从右窗斜射入车厢并在灰绿色地板上投下柔和光斑，清冷青灰室内色调，千禧年代日本电影细腻颗粒质感，16:9宽画幅",
+        "en": "Medium-wide eye-level interior shot inside a vintage rural Japanese commuter train car, deep perspective along the central aisle lined with blue-grey houndstooth-patterned box seats and metal grab handles, a Japanese high school girl with long dark hair standing in right profile in the middle of the empty aisle, wearing a white shirt, black pleated skirt, white loose socks, and black loafers, reaching both arms straight up to hold overhead white strap rings, a black bag covered in colorful plush keychains resting on the seat beside her, motion-blurred countryside houses and bright green fields rushing past the large windows on the right, cool natural daylight streaming from the right windows casting soft reflections on the smooth grey-green floor, muted cyan-grey palette, early 2000s Japanese cinema fine grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/20-zhan-tai-lie-che.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "场景"
+    ],
+    "analysis": "站台微俯广角，月台铁轨单点透视，左前立柱遮挡，右侧银色列车微糊，白衣少女居中与右前背影少年交错，阴天低饱和漫射冷光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本乡村露天火车站台微俯拍广角镜头，狭窄的深灰色潮湿柏油月台与铁轨、架空电线杆向画面中上方远景单点透视汇聚，左前景被浅灰色金属站台立柱局部遮挡形成框式前景，右侧一辆带有暗红横条纹的银色不锈钢电车正沿轨道移动并带有轻微动态模糊，画面中央一名长发女中学生穿白衬衫、黑百褶裙与白色泡泡袜，双手提着透明包装彩色烟花低头迎面走来，右前景一名穿深蓝T恤卡其裤、背黑绿双肩包的少年背对镜头低头站在月台边缘，左侧站台外是大片翠绿稻田，阴天灰白天空过曝漫射冷光，低饱和青灰冷色调，千禧年代日本电影手持纪实颗粒质感，16:9宽画幅",
+        "en": "Slightly high-angle wide-angle shot on an open-air rural Japanese train station platform, wet dark-grey asphalt platform, railway tracks, and overhead catenary poles converging toward a central upper vanishing point, a grey metal pillar partially framing the left foreground, a silver stainless-steel commuter train with a maroon stripe moving along the right edge with subtle motion blur, a teenage girl with long dark hair in a white blouse, black pleated skirt, and white loose socks walking forward in the center carrying packs of colorful fireworks in both hands, passing a teenage boy in the right foreground seen from behind wearing a navy T-shirt, khaki pants, and a green-and-black backpack looking down toward the tracks, lush green rice fields beyond the platform on the left, overcast white sky casting cool diffused light, muted desaturated cyan-grey tones, early 2000s Japanese cinema handheld digital grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/21-zhan-tai-shuang-che.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "站台微俯广角，两侧银灰红纹电车与黄色盲道向远端单点汇聚，居中少女朝镜头行走，阴天漫射顶光，低饱和冷灰银调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本千禧年青春电影剧照，微俯视广角镜头，单点透视构图，狭窄的乡间露天火车站台上，两侧各停靠一列带有暗红横条纹的银灰色通勤电车（左侧车尾带轻微驶离动态模糊），电车车体与两侧黄色盲道向远景中心汇聚，画面中下方一名留黑色长直发、穿白色长袖衬衫、深色百褶短裙、白色泡泡袜与黑色乐福鞋的日本女高中生单肩背黑包、手提雨伞朝镜头方向低头行走，上方交错着铁道龙门架与高压电线，阴天惨白天空，柔和漫射顶光，潮湿深灰站台地面，低饱和冷灰银青色调，千禧年早期高清DV数码胶片颗粒质感，16:9宽画幅",
+        "en": "Early 2000s Japanese youth cinema still, slightly high-angle wide shot, one-point perspective composition on a narrow rural open-air train platform flanked on both sides by silver commuter trains with dark maroon stripes, left train departing with slight motion blur, yellow tactile paving lines converging toward the center distance, a teenage Japanese schoolgirl with long straight dark hair in a white button-up shirt, dark pleated skirt, loose white socks, and black loafers carrying a black shoulder bag and umbrella walking toward the camera in the lower-center frame, overhead railway gantries and power lines against a pale overcast white sky, soft diffused top lighting, damp dark grey asphalt platform, desaturated cool silver-grey color palette, early 2000s HD DV digital film grain and soft halation texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/22-dao-tian-zhan-tai.png",
+    "tags": [
+      "构图",
+      "配色",
+      "运镜",
+      "场景"
+    ],
+    "analysis": "站台微俯广角，站台与铁轨向远端斜向汇聚，前后双人错落于中轴，两侧绿稻田与白空对比，阴天均匀漫射光，低饱和灰绿冷调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本千禧年青春电影剧照，微俯视广角纵深镜头，电车驶离后的狭窄乡间露天站台与右侧生锈铁轨向远方斜向汇聚，前景居中一名长直发穿白衬衫黑短裙与白泡泡袜的日本女高中生朝镜头行走，其右后方不远处一名穿深灰蓝T恤与卡其长裤、背黑色双肩包的少年低头跟随行走，站台两侧是一望无际的翠绿稻田、木栅栏与远景高压铁塔，薄雾阴天过曝惨白天空，均匀柔和漫射自然光，低饱和灰绿与冷青色调，千禧年早期高清DV数码摄影颗粒与柔焦高光质感，16:9宽画幅",
+        "en": "Early 2000s Japanese youth cinema still, slightly high-angle wide depth shot along a narrow open-air rural railway platform and rusted train tracks converging diagonally into the misty distance, a teenage Japanese schoolgirl with long straight black hair in a white shirt, dark pleated skirt, and white loose socks walking toward the camera in the foreground center, followed behind by a teenage boy in a dark slate-blue T-shirt and khaki pants with a black backpack, vast lush green rice paddies, wooden fences, and distant transmission towers flanking both sides, overexposed pale white overcast sky, soft diffused natural lighting, desaturated cool grey-green color palette, early 2000s HD DV digital cinema grain and subtle bloom texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/23-dao-tian-hai-bao.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "场景"
+    ],
+    "analysis": "公路平视三分构图，灰路、绿稻田与灰蓝天空水平分割，深青海报居中偏左与单车电线杆并列，阴天漫射光，青绿冷调对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本千禧年青春电影剧照，平视横幅中景镜头，水平三分构图，空旷的乡间柏油路边白线前，居中偏左竖立着一幅装裱在黑框内的深青蓝色音乐专辑海报（画面含青色石碑羽翼图案与白色英文字样），海报左后方停靠一辆带黑色前车筐的银色通勤自行车，右侧紧邻水泥电线杆、金属配电箱与简陋的木架铁皮抽水机棚，背景是横贯画面的鲜艳翠绿稻田与远景成排电线杆，上方为阴沉灰蓝色天空，阴天均匀漫射光，高饱和翠绿稻田与冷灰青暗调形成鲜明对比，千禧年高清DV数码胶片颗粒质感，16:9宽画幅",
+        "en": "Early 2000s Japanese youth cinema still, eye-level medium wide shot, horizontal rule-of-thirds composition along a quiet rural asphalt roadside with a white edge line, a large black-framed dark teal music poster standing upright slightly left of center in front of a parked silver commuter bicycle with a black front basket, flanked on the right by a concrete utility pole with meter boxes and a small weathered wooden-and-metal irrigation pump shed, vast vibrant green rice fields and distant power poles stretching horizontally across the middle ground beneath a moody slate-grey overcast sky, even diffused overcast lighting, rich emerald green and cool cyan-grey color palette, early 2000s HD DV digital film grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/24-jie-xiang-ben-pao.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "配色"
+    ],
+    "analysis": "街巷贴地极低机位超广角跟拍，奔跑背影居中，抬起鞋底形成夸张近大远小透视，右侧烈日硬光投射斜长阴影与眩光，湛蓝天空高反差色调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本千禧年青春电影剧照，贴地极低机位超广角动态跟拍镜头，狭窄的日本小镇柏油街道上，一名身穿深色T恤、卡其工装长裤、背黑色双肩包的少年背对镜头向前奋力奔跑，人物占据画面中央纵向空间，向后高高抬起的黑色运动鞋底在右下方近景形成强烈广角夸张透视，街道左侧是带有绿色波浪遮阳篷与白底汉字招牌的传统店铺及电线杆，右侧是水泥矮墙与白色金属护栏，澄澈湛蓝晴空，右上方强烈烈日逆侧光在地面投下利落斜长黑影，左下角与天空浮现真实镜头眩光光斑，高反差冷蓝与暖绿配色，千禧年早期手持DV广角畸变与数码颗粒质感，16:9宽画幅",
+        "en": "Early 2000s Japanese youth cinema still, ground-level extreme low-angle ultra-wide tracking shot from directly behind a teenage boy in a dark T-shirt, khaki cargo pants, and a black backpack sprinting away down a narrow Japanese town asphalt street, subject filling the vertical center frame with his lifted black sneaker sole looming large in the lower-right foreground in dramatic wide-angle perspective distortion, traditional storefront with a green striped awning and kanji signboard on the left, concrete retaining wall topped with a white metal guardrail on the right, vivid clear cobalt-blue sky, harsh direct sunlight from upper right casting sharp diagonal shadows across the pavement with authentic hexagonal lens flares in the lower-left corner and sky, high-contrast blue and green palette, early 2000s handheld HD DV digital grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/25-tie-wang-dao-kou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "高机位俯拍遮挡构图，前景虚化菱形铁丝网覆盖全画幅，双轨铁道斜贯与横向公路十字交汇，阴天漫射光，灰褐碎石与绿田低饱和对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本千禧年青春电影剧照，天桥高机位俯拍中远景镜头，前景被大面积浅景深虚化的生锈菱形金属铁丝网遮挡覆盖全画幅，透过网眼俯视下方乡间双线铁道平交道口，两条泛光铁轨自中上方向右下角斜向纵贯并与横向柏油马路十字交汇，道口设有黄黑条纹栏杆与信号灯，左侧路边站着两名等候的学生，左上角可见日式灰瓦民居，右侧道口处一名骑自行车的少年背着大幅长方形海报板正驶过铁轨，右上角延伸着大片绿色稻田，阴天柔和漫射自然光，灰褐碎石道床与翠绿农田构成低饱和冷绿灰褐配色，千禧年高清DV数码胶片颗粒质感，16:9宽画幅",
+        "en": "Early 2000s Japanese youth cinema still, high-angle elevated medium-long shot looking down from an overpass entirely through an out-of-focus foreground diamond-mesh rusted wire fence, framing a rural double-track railway level crossing below where gleaming steel tracks cut diagonally across a horizontal asphalt road with yellow-and-black striped crossing gates and a signal light, two students waiting on the left roadside near a traditional grey-tiled Japanese house in the upper left, a teenager riding a bicycle while carrying a large rectangular poster board across the tracks on the right, lush green rice paddies in the upper right background, soft diffused overcast daylight, desaturated earthy brown ballast, cool grey asphalt, and muted green color palette, early 2000s HD DV digital film grain texture, 16:9 widescreen"
+      }
+    ]
   }
 ]
