@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/01-dian-che-hong-yi.jpg",
+    "tags": ["构图", "光影", "配色", "场景"],
+    "analysis": "电车内广角，红色长椅斜向构图，夕阳从车窗斜射，暖红座椅与窗外绿色田野冷暖对比，人物一坐一躺，地面大面积阴影，低饱和冷色前景。"
+  },
+  {
+    "id": "02",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/02-tie-ta-ri-yun.jpg",
+    "tags": ["构图", "光影", "场景"],
+    "analysis": "低角度仰拍，铁塔垂直居中偏右，日晕彩虹弧线横贯画面，太阳过曝眩光，人物剪影极小在右下角，天空占画面四分之三。"
+  },
+  {
+    "id": "03",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/03-mu-se-cao-di.jpg",
+    "tags": ["构图", "光影", "场景"],
+    "analysis": "暮色广角，女孩背影前景右下，远处人群中景，山体与粉蓝渐变天空，风筝点缀天空，地面暗部占大半，剪影感。"
+  },
+  {
+    "id": "04",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/04-ri-luo-jian-ying.jpg",
+    "tags": ["光影", "构图", "情绪"],
+    "analysis": "日落逆光剪影，男孩侧脸特写右半幅，耳机轮廓，太阳低挂左方，电线杆纵深排列，天空蓝黄渐变，人物几乎全黑。"
+  },
+  {
+    "id": "05",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/05-fu-pai-ye-se.jpg",
+    "tags": ["构图", "光影", "场景"],
+    "analysis": "高空俯拍，铁塔钢架斜线构图，夜色暗部为主，女孩仰躺地面中央，白袜子是唯一亮点，压抑、孤独的俯视视角。"
+  },
+  {
+    "id": "06",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/06-lily-zhao-pai.jpg",
+    "tags": ["光影", "配色", "场景"],
+    "analysis": "夜景，巨大蓝色 LED 屏幕居中，荧光字“Lily Chou-Chou”，男孩背影剪影居下，屏幕噪点质感，冷蓝主调，人物渺小。"
+  },
+  {
+    "id": "07",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/07-gang-qin-ni-guang.jpg",
+    "tags": ["光影", "构图", "场景"],
+    "analysis": "室内逆光，男孩蹲在钢琴旁，推拉门外强光直射，阳光在榻榻米上形成长条光斑，前景被褥杂乱，空气中有尘埃感，高光过曝。"
+  },
+  {
+    "id": "08",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/08-lv-se-dao-tian.jpg",
+    "tags": ["构图", "配色", "场景"],
+    "analysis": "俯视广角，绿色稻田占满画面，男孩白色衬衫小小站在中右，黑色小旗点缀，地平线倾斜，夏日正午高光，绿色饱和度极高。"
+  },
+  {
+    "id": "09",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/09-yang-tou-tian-kong.jpg",
+    "tags": ["构图", "光影", "场景"],
+    "analysis": "低角度仰拍，女孩仰头剪影居左，天空占八成，白色航迹云横贯画面，草丛前景右下，蓝色渐变，空旷感。"
+  },
+  {
+    "id": "10",
+    "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
+    "image": "images/10-dian-che-qing-xie.jpg",
+    "tags": ["构图", "光影", "运镜"],
+    "analysis": "荷兰角倾斜构图，车厢斜向，女孩坐左下，男孩站立拉吊环，窗外蓝天强光，车内暗部与窗外高亮对比，动态不安定感。"
+  }
+]
