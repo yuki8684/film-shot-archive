@@ -504,11 +504,22 @@
     }
 
     .viewer-info-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .viewer-blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .viewer-blocks.single {
+      grid-template-columns: 1fr;
     }
 
     .viewer-header-row {
@@ -587,10 +598,77 @@
     }
 
     .viewer-analysis {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.7;
       color: var(--text);
       word-break: break-word;
+    }
+
+    .prompt-block {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prompt-block.hidden {
+      display: none;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .lang-switch.hidden {
+      display: none;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .viewer-prompt {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      word-break: break-word;
+      user-select: text;
+    }
+
+    @media (max-width: 860px) {
+      .viewer-blocks {
+        grid-template-columns: 1fr;
+      }
     }
 
     .mobile-nav-bar {
@@ -749,12 +827,27 @@
           <h2 class="viewer-film" id="viewerFilm"></h2>
           <div class="viewer-tags" id="viewerTags"></div>
         </div>
-        <div class="analysis-block">
-          <div class="analysis-header">
-            <span class="analysis-label">构图与光影分析</span>
-            <button type="button" class="copy-btn" id="copyBtn">复制分析词</button>
+        <div class="viewer-blocks" id="viewerBlocks">
+          <div class="analysis-block">
+            <div class="analysis-header">
+              <span class="analysis-label">构图与光影分析</span>
+              <button type="button" class="copy-btn" id="copyBtn">复制分析词</button>
+            </div>
+            <p class="viewer-analysis" id="viewerAnalysis"></p>
           </div>
-          <p class="viewer-analysis" id="viewerAnalysis"></p>
+          <div class="prompt-block hidden" id="promptBlock">
+            <div class="analysis-header">
+              <span class="analysis-label">生成提示词</span>
+              <div class="prompt-actions">
+                <div class="lang-switch" id="promptLangSwitch" role="group" aria-label="提示词语言">
+                  <button type="button" class="lang-btn active" data-lang="zh">中文</button>
+                  <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button type="button" class="copy-btn" id="copyPromptBtn">复制提示词</button>
+              </div>
+            </div>
+            <p class="viewer-prompt" id="viewerPrompt"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -773,6 +866,7 @@
       let viewerList = [];
       let viewerIndex = -1;
       let isRandomMode = false;
+      let promptLang = 'zh';
 
       // Elements
       const shotCountEl = document.getElementById('shotCount');
@@ -801,8 +895,28 @@
       const mobileNextBtn = document.getElementById('mobileNextBtn');
       const viewerFilm = document.getElementById('viewerFilm');
       const viewerTags = document.getElementById('viewerTags');
+      const viewerBlocks = document.getElementById('viewerBlocks');
       const viewerAnalysis = document.getElementById('viewerAnalysis');
       const copyBtn = document.getElementById('copyBtn');
+      const promptBlock = document.getElementById('promptBlock');
+      const promptLangSwitch = document.getElementById('promptLangSwitch');
+      const promptLangBtns = promptLangSwitch.querySelectorAll('.lang-btn');
+      const viewerPrompt = document.getElementById('viewerPrompt');
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+      function normalizePrompt(raw) {
+        if (typeof raw === 'string') {
+          const text = raw.trim();
+          return text ? { zh: text, en: '', single: true } : null;
+        }
+        if (raw && typeof raw === 'object') {
+          const zh = String(raw.zh || '').trim();
+          const en = String(raw.en || '').trim();
+          if (!zh && !en) return null;
+          return { zh, en, single: !(zh && en) };
+        }
+        return null;
+      }
 
       function normalizeShots(data) {
         if (!Array.isArray(data)) return [];
@@ -812,7 +926,8 @@
           image: String(item.image || ''),
           thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
           tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
-          analysis: String(item.analysis || '')
+          analysis: String(item.analysis || ''),
+          prompt: normalizePrompt(item.prompt)
         }));
       }
 
@@ -878,7 +993,9 @@
               shot.id,
               shot.film,
               shot.tags.join(' '),
-              shot.analysis
+              shot.analysis,
+              shot.prompt ? shot.prompt.zh : '',
+              shot.prompt ? shot.prompt.en : ''
             ].join(' ').toLowerCase();
             return tokens.every((tk) => haystack.includes(tk));
           }
@@ -1025,6 +1142,54 @@
         }
       }
 
+      function getActivePromptText(shot) {
+        if (!shot || !shot.prompt) return '';
+        if (shot.prompt.single) return shot.prompt.zh || shot.prompt.en;
+        return promptLang === 'en' ? shot.prompt.en : shot.prompt.zh;
+      }
+
+      function renderPromptSection(shot) {
+        if (!shot || !shot.prompt) {
+          promptBlock.classList.add('hidden');
+          viewerBlocks.classList.add('single');
+          viewerPrompt.textContent = '';
+          return;
+        }
+        promptBlock.classList.remove('hidden');
+        viewerBlocks.classList.remove('single');
+        promptLangSwitch.classList.toggle('hidden', shot.prompt.single);
+        promptLangBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === promptLang);
+        });
+        viewerPrompt.textContent = getActivePromptText(shot);
+        copyPromptBtn.textContent = '复制提示词';
+      }
+
+      function copyText(text, btn, defaultLabel) {
+        if (!text) return;
+        const done = () => {
+          btn.textContent = '已复制';
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            done();
+          } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      }
+
       function updateViewerContent() {
         const shot = viewerList[viewerIndex];
         if (!shot) return;
@@ -1038,6 +1203,7 @@
         viewerFilm.textContent = shot.film;
         viewerAnalysis.textContent = shot.analysis;
         copyBtn.textContent = '复制分析词';
+        renderPromptSection(shot);
 
         viewerTags.innerHTML = '';
         shot.tags.forEach((tag) => {
@@ -1100,13 +1266,19 @@
 
       copyBtn.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
-        if (!shot || !navigator.clipboard) return;
-        navigator.clipboard.writeText(shot.analysis).then(() => {
-          copyBtn.textContent = '已复制';
-          setTimeout(() => {
-            copyBtn.textContent = '复制分析词';
-          }, 1500);
-        }).catch(() => {});
+        if (shot) copyText(shot.analysis, copyBtn, '复制分析词');
+      });
+
+      copyPromptBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot) copyText(getActivePromptText(shot), copyPromptBtn, '复制提示词');
+      });
+
+      promptLangBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          promptLang = btn.dataset.lang === 'en' ? 'en' : 'zh';
+          renderPromptSection(viewerList[viewerIndex]);
+        });
       });
 
       document.addEventListener('keydown', (e) => {
