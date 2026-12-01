@@ -3,110 +3,181 @@
     "id": "01",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/01-dian-che-hong-yi.jpg",
-    "tags": ["构图", "光影", "配色", "场景"],
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
     "analysis": "电车内广角，红色长椅斜向构图，夕阳从车窗斜射，暖红座椅与窗外绿色田野冷暖对比，人物一坐一躺，地面大面积阴影，低饱和冷色前景。",
-    "prompt": {
-      "zh": "日本青春电影剧照，2000年代初高清数字摄影质感，老式电车车厢内广角镜头，红色绒面长椅呈斜向透视构图贯穿画面，两名穿校服的青少年一坐一躺靠在长椅上，低角度夕阳暖光从右侧车窗斜射进来，暖红座椅与窗外掠过的绿色田野形成冷暖色彩对比，车厢地面大面积深色阴影，前景低饱和冷色调，自然光影层次，16:9宽画幅",
-      "en": "Japanese youth cinema still, early 2000s digital cinema texture, wide-angle interior shot inside a local commuter train, red plush bench seat forming a strong diagonal composition, two teenagers in school uniforms on the bench—one sitting upright and one lying down—warm low-angle golden hour sunlight slanting through the side windows, rich warm-vs-cool contrast between the red seat and passing green countryside outside, large deep shadows across the train floor, desaturated cool foreground, naturalistic lighting, subtle highlight bloom, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，2000年代初高清数字摄影质感，老式电车车厢内广角镜头，红色绒面长椅呈斜向透视构图贯穿画面，两名穿校服的青少年一坐一躺靠在长椅上，低角度夕阳暖光从右侧车窗斜射进来，暖红座椅与窗外掠过的绿色田野形成冷暖色彩对比，车厢地面大面积深色阴影，前景低饱和冷色调，自然光影层次，16:9宽画幅",
+        "en": "Japanese youth cinema still, early 2000s digital cinema texture, wide-angle interior shot inside a local commuter train, red plush bench seat forming a strong diagonal composition, two teenagers in school uniforms on the bench—one sitting upright and one lying down—warm low-angle golden hour sunlight slanting through the side windows, rich warm-vs-cool contrast between the red seat and passing green countryside outside, large deep shadows across the train floor, desaturated cool foreground, naturalistic lighting, subtle highlight bloom, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "02",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/02-tie-ta-ri-yun.jpg",
-    "tags": ["构图", "光影", "场景"],
+    "tags": [
+      "构图",
+      "光影",
+      "场景"
+    ],
     "analysis": "低角度仰拍，铁塔垂直居中偏右，日晕彩虹弧线横贯画面，太阳过曝眩光，人物剪影极小在右下角，天空占画面四分之三。",
-    "prompt": {
-      "zh": "日本青春电影剧照，极低角度广角仰拍，高耸的金属高压铁塔垂直立于画面居中偏右位置，辽阔天空占画面四分之三，强烈的太阳高光过曝并带有柔和眩光，一道淡雅的日晕彩虹光弧横贯苍白蓝天，右下角地平线处有一个极小的人物剪影，轻微数字胶片噪点与高光晕染，空旷静谧的光影氛围，16:9宽画幅",
-      "en": "Japanese youth cinema still, extreme low-angle wide shot looking up at the sky, tall steel transmission tower positioned vertically slightly right of center, vast pale blue sky occupying three-quarters of the frame, overexposed blazing sun with soft lens flare and halation, faint rainbow sun-halo arc sweeping across the sky, tiny dark human silhouette anchored in the bottom-right corner, early 2000s digital video texture, stark airy atmosphere, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，极低角度广角仰拍，高耸的金属高压铁塔垂直立于画面居中偏右位置，辽阔天空占画面四分之三，强烈的太阳高光过曝并带有柔和眩光，一道淡雅的日晕彩虹光弧横贯苍白蓝天，右下角地平线处有一个极小的人物剪影，轻微数字胶片噪点与高光晕染，空旷静谧的光影氛围，16:9宽画幅",
+        "en": "Japanese youth cinema still, extreme low-angle wide shot looking up at the sky, tall steel transmission tower positioned vertically slightly right of center, vast pale blue sky occupying three-quarters of the frame, overexposed blazing sun with soft lens flare and halation, faint rainbow sun-halo arc sweeping across the sky, tiny dark human silhouette anchored in the bottom-right corner, early 2000s digital video texture, stark airy atmosphere, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "03",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/03-mu-se-cao-di.jpg",
-    "tags": ["构图", "光影", "场景"],
+    "tags": [
+      "构图",
+      "光影",
+      "场景"
+    ],
     "analysis": "暮色广角，女孩背影前景右下，远处人群中景，山体与粉蓝渐变天空，风筝点缀天空，地面暗部占大半，剪影感。",
-    "prompt": {
-      "zh": "日本青春电影剧照，黄昏暮色广角远景，女孩的暗部背影剪影位于前景右下方，中景大片昏暗草地上零星散布着远处的人群剪影，远景低矮山体轮廓清晰，天空呈现柔和的粉紫与浅蓝渐变，天空中点缀着几只小小风筝，画面下半部地面暗部占大半面积，克制的低反差自然暮光，2000年代初数字电影质感，16:9宽画幅",
-      "en": "Japanese youth cinema still, twilight wide-angle landscape shot, silhouette of a girl seen from behind in the lower-right foreground, scattered distant figures across a dark open grassy field in the midground, dark mountain ridge along the horizon under a soft pastel pink-to-blue dusk gradient sky, tiny kites dotting the sky, deep shadow tones filling the lower half of the frame, quiet silhouetted depth, early 2000s digital cinema grain, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，黄昏暮色广角远景，女孩的暗部背影剪影位于前景右下方，中景大片昏暗草地上零星散布着远处的人群剪影，远景低矮山体轮廓清晰，天空呈现柔和的粉紫与浅蓝渐变，天空中点缀着几只小小风筝，画面下半部地面暗部占大半面积，克制的低反差自然暮光，2000年代初数字电影质感，16:9宽画幅",
+        "en": "Japanese youth cinema still, twilight wide-angle landscape shot, silhouette of a girl seen from behind in the lower-right foreground, scattered distant figures across a dark open grassy field in the midground, dark mountain ridge along the horizon under a soft pastel pink-to-blue dusk gradient sky, tiny kites dotting the sky, deep shadow tones filling the lower half of the frame, quiet silhouetted depth, early 2000s digital cinema grain, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "04",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/04-ri-luo-jian-ying.jpg",
-    "tags": ["光影", "构图", "情绪"],
+    "tags": [
+      "光影",
+      "构图",
+      "情绪"
+    ],
     "analysis": "日落逆光剪影，男孩侧脸特写右半幅，耳机轮廓，太阳低挂左方，电线杆纵深排列，天空蓝黄渐变，人物几乎全黑。",
-    "prompt": {
-      "zh": "日本青春电影剧照，强烈日落逆光剪影特写，少年侧脸占据画面右半幅，头戴耳机的轮廓清晰可辨，人物几乎完全沉入纯黑暗部，低垂的落日悬于画面左侧，远处一排电线杆沿道路纵深延伸，天空呈现清透的冷蓝到暖黄渐变，边缘极细微的逆光轮廓光，轻微数字噪点与高光晕开，16:9宽画幅",
-      "en": "Japanese youth cinema still, dramatic sunset backlit silhouette close-up, side profile of a teenage boy wearing headphones occupying the right half of the frame, figure rendered almost pure black with minimal rim light, low glowing sun positioned on the left side, utility poles receding in deep perspective along the background, serene blue-to-warm-yellow gradient sky, early 2000s digital film grain and soft highlight bloom, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，强烈日落逆光剪影特写，少年侧脸占据画面右半幅，头戴耳机的轮廓清晰可辨，人物几乎完全沉入纯黑暗部，低垂的落日悬于画面左侧，远处一排电线杆沿道路纵深延伸，天空呈现清透的冷蓝到暖黄渐变，边缘极细微的逆光轮廓光，轻微数字噪点与高光晕开，16:9宽画幅",
+        "en": "Japanese youth cinema still, dramatic sunset backlit silhouette close-up, side profile of a teenage boy wearing headphones occupying the right half of the frame, figure rendered almost pure black with minimal rim light, low glowing sun positioned on the left side, utility poles receding in deep perspective along the background, serene blue-to-warm-yellow gradient sky, early 2000s digital film grain and soft highlight bloom, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "05",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/05-fu-pai-ye-se.jpg",
-    "tags": ["构图", "光影", "场景"],
+    "tags": [
+      "构图",
+      "光影",
+      "场景"
+    ],
     "analysis": "高空俯拍，铁塔钢架斜线构图，夜色暗部为主，女孩仰躺地面中央，白袜子是唯一亮点，压抑、孤独的俯视视角。",
-    "prompt": {
-      "zh": "日本青春电影剧照，极高角度垂直俯拍镜头，前景是深色铁塔钢架交错形成的强斜线几何构图，整体以深沉夜色和浓郁暗部为主调，下方空旷地面中央一名穿校服的女孩小小仰躺着，双脚的白色短袜成为全画面最醒目的微小亮点，疏离冷峻的高空俯视视角，低照度夜拍微噪点质感，16:9宽画幅",
-      "en": "Japanese youth cinema still, extreme high-angle bird's-eye view looking straight down through dark steel tower lattice girders forming bold diagonal framing lines, deep night shadows dominating the entire image, a small teenage girl lying flat on her back at the center of the dark ground far below, her white socks standing out as the lone bright visual focal point, stark isolated overhead perspective, low-light early 2000s digital video noise, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，极高角度垂直俯拍镜头，前景是深色铁塔钢架交错形成的强斜线几何构图，整体以深沉夜色和浓郁暗部为主调，下方空旷地面中央一名穿校服的女孩小小仰躺着，双脚的白色短袜成为全画面最醒目的微小亮点，疏离冷峻的高空俯视视角，低照度夜拍微噪点质感，16:9宽画幅",
+        "en": "Japanese youth cinema still, extreme high-angle bird's-eye view looking straight down through dark steel tower lattice girders forming bold diagonal framing lines, deep night shadows dominating the entire image, a small teenage girl lying flat on her back at the center of the dark ground far below, her white socks standing out as the lone bright visual focal point, stark isolated overhead perspective, low-light early 2000s digital video noise, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "06",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/06-lily-zhao-pai.jpg",
-    "tags": ["光影", "配色", "场景"],
+    "tags": [
+      "光影",
+      "配色",
+      "场景"
+    ],
     "analysis": "夜景，巨大蓝色 LED 屏幕居中，荧光字“Lily Chou-Chou”，男孩背影剪影居下，屏幕噪点质感，冷蓝主调，人物渺小。",
-    "prompt": {
-      "zh": "日本青春电影剧照，都市夜景中远景，一块巨大的发着冷蓝光的 LED 巨幕位于画面正中央，屏幕上闪烁着发光荧光文字“Lily Chou-Chou”，可见明显的电子屏幕像素颗粒与噪点质感，画面下方中央站着一名渺小的少年背影剪影，整体通透的冷蓝色主调与暗夜环境形成强烈明暗反差，2000年代初数字电影微光晕效果，16:9宽画幅",
-      "en": "Japanese youth cinema still, moody night exterior shot, massive glowing blue LED billboard centered in the frame displaying luminous text \"Lily Chou-Chou\", visible electronic screen scanline texture and digital noise, tiny solitary silhouette of a teenage boy standing below looking up from the bottom center, overpowering electric cold-blue color palette against dark night surroundings, strong scale contrast, early 2000s digital cinema halation, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，都市夜景中远景，一块巨大的发着冷蓝光的 LED 巨幕位于画面正中央，屏幕上闪烁着发光荧光文字“Lily Chou-Chou”，可见明显的电子屏幕像素颗粒与噪点质感，画面下方中央站着一名渺小的少年背影剪影，整体通透的冷蓝色主调与暗夜环境形成强烈明暗反差，2000年代初数字电影微光晕效果，16:9宽画幅",
+        "en": "Japanese youth cinema still, moody night exterior shot, massive glowing blue LED billboard centered in the frame displaying luminous text \"Lily Chou-Chou\", visible electronic screen scanline texture and digital noise, tiny solitary silhouette of a teenage boy standing below looking up from the bottom center, overpowering electric cold-blue color palette against dark night surroundings, strong scale contrast, early 2000s digital cinema halation, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "07",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/07-gang-qin-ni-guang.jpg",
-    "tags": ["光影", "构图", "场景"],
+    "tags": [
+      "光影",
+      "构图",
+      "场景"
+    ],
     "analysis": "室内逆光，男孩蹲在钢琴旁，推拉门外强光直射，阳光在榻榻米上形成长条光斑，前景被褥杂乱，空气中有尘埃感，高光过曝。",
-    "prompt": {
-      "zh": "日本青春电影剧照，日式老宅室内强烈逆光中景，少年独自蹲在暗部立式钢琴旁，背景日式推拉门外刺眼的强日光直射入室并严重过曝，阳光斜穿房间在榻榻米地面拉出明亮的长条形光斑，前景散落着凌乱折叠的被褥，空气中弥漫着细微漂浮尘埃与柔和光雾，高反差明暗对比与过曝高光晕染，16:9宽画幅",
-      "en": "Japanese youth cinema still, harsh backlit interior medium shot in a traditional Japanese tatami room, teenage boy crouching quietly beside an upright piano in shadow, blindingly overexposed daylight pouring through open sliding shoji doors in the background, long crisp shafts of sunlight casting rectangular light bands across the tatami floor, messy rumpled bedding in the foreground, dusty sunlit air with luminous highlight bloom, naturalistic high-contrast lighting, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，日式老宅室内强烈逆光中景，少年独自蹲在暗部立式钢琴旁，背景日式推拉门外刺眼的强日光直射入室并严重过曝，阳光斜穿房间在榻榻米地面拉出明亮的长条形光斑，前景散落着凌乱折叠的被褥，空气中弥漫着细微漂浮尘埃与柔和光雾，高反差明暗对比与过曝高光晕染，16:9宽画幅",
+        "en": "Japanese youth cinema still, harsh backlit interior medium shot in a traditional Japanese tatami room, teenage boy crouching quietly beside an upright piano in shadow, blindingly overexposed daylight pouring through open sliding shoji doors in the background, long crisp shafts of sunlight casting rectangular light bands across the tatami floor, messy rumpled bedding in the foreground, dusty sunlit air with luminous highlight bloom, naturalistic high-contrast lighting, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "08",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/08-lv-se-dao-tian.jpg",
-    "tags": ["构图", "配色", "场景"],
+    "tags": [
+      "构图",
+      "配色",
+      "场景"
+    ],
     "analysis": "俯视广角，绿色稻田占满画面，男孩白色衬衫小小站在中右，黑色小旗点缀，地平线倾斜，夏日正午高光，绿色饱和度极高。",
-    "prompt": {
-      "zh": "日本青春电影剧照，高位俯视广角镜头，无边无际的高饱和翠绿稻田几乎填满整个画面，地平线呈轻微倾斜构图，一名穿白色短袖衬衫的少年渺小地站立在稻田中右侧，周围田埂点缀着几面黑色小旗，盛夏正午明亮通透的顶光照射，浓烈鲜艳的绿色与纯净白色衬衫形成鲜明色彩对比，清晰细腻的自然草叶纹理，16:9宽画幅",
-      "en": "Japanese youth cinema still, high-angle wide shot overlooking an endless vibrant emerald-green rice paddy field filling nearly the entire frame, subtly tilted horizon line, tiny teenage boy in a crisp white short-sleeve shirt standing alone in the mid-right among the stalks, scattered small black flags dotting the green expanse, bright harsh midsummer midday sunlight, ultra-saturated vivid greens contrasting against pure white fabric, early 2000s digital cinema clarity, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，高位俯视广角镜头，无边无际的高饱和翠绿稻田几乎填满整个画面，地平线呈轻微倾斜构图，一名穿白色短袖衬衫的少年渺小地站立在稻田中右侧，周围田埂点缀着几面黑色小旗，盛夏正午明亮通透的顶光照射，浓烈鲜艳的绿色与纯净白色衬衫形成鲜明色彩对比，清晰细腻的自然草叶纹理，16:9宽画幅",
+        "en": "Japanese youth cinema still, high-angle wide shot overlooking an endless vibrant emerald-green rice paddy field filling nearly the entire frame, subtly tilted horizon line, tiny teenage boy in a crisp white short-sleeve shirt standing alone in the mid-right among the stalks, scattered small black flags dotting the green expanse, bright harsh midsummer midday sunlight, ultra-saturated vivid greens contrasting against pure white fabric, early 2000s digital cinema clarity, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "09",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/09-yang-tou-tian-kong.jpg",
-    "tags": ["构图", "光影", "场景"],
+    "tags": [
+      "构图",
+      "光影",
+      "场景"
+    ],
     "analysis": "低角度仰拍，女孩仰头剪影居左，天空占八成，白色航迹云横贯画面，草丛前景右下，蓝色渐变，空旷感。",
-    "prompt": {
-      "zh": "日本青春电影剧照，低角度仰拍构图，女孩仰望天空的深色剪影位于画面左侧，纯净的蓝色渐变天空占据画面八成以上面积，一条笔直清晰的白色飞机航迹云横贯辽阔天空，右下角前景边缘点缀着暗部剪影草丛，通透清冷的自然日光与极简留白构图，强烈的空旷感，16:9宽画幅",
-      "en": "Japanese youth cinema still, low-angle upward shot, dark silhouette of a girl tilting her head up positioned on the left side of the frame, vast deep-to-pale blue gradient sky filling eighty percent of the composition, a single crisp white airplane contrail cutting straight across the sky, dark wild grass blades framing the bottom-right foreground corner, expansive minimalist negative space, clean natural daylight, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，低角度仰拍构图，女孩仰望天空的深色剪影位于画面左侧，纯净的蓝色渐变天空占据画面八成以上面积，一条笔直清晰的白色飞机航迹云横贯辽阔天空，右下角前景边缘点缀着暗部剪影草丛，通透清冷的自然日光与极简留白构图，强烈的空旷感，16:9宽画幅",
+        "en": "Japanese youth cinema still, low-angle upward shot, dark silhouette of a girl tilting her head up positioned on the left side of the frame, vast deep-to-pale blue gradient sky filling eighty percent of the composition, a single crisp white airplane contrail cutting straight across the sky, dark wild grass blades framing the bottom-right foreground corner, expansive minimalist negative space, clean natural daylight, 16:9 widescreen"
+      }
+    ]
   },
   {
     "id": "10",
     "film": "《关于莉莉周的一切》（All About Lily Chou-Chou，2001，岩井俊二）",
     "image": "images/10-dian-che-qing-xie.jpg",
-    "tags": ["构图", "光影", "运镜"],
+    "tags": [
+      "构图",
+      "光影",
+      "运镜"
+    ],
     "analysis": "荷兰角倾斜构图，车厢斜向，女孩坐左下，男孩站立拉吊环，窗外蓝天强光，车内暗部与窗外高亮对比，动态不安定感。",
-    "prompt": {
-      "zh": "日本青春电影剧照，明显的荷兰角倾斜构图，行驶中的电车车厢整体强烈倾斜，女孩坐在画面左下角座椅上，男孩站在车厢中右侧伸手拉着白色吊环，车窗外是耀眼过曝的明亮蓝天强光，昏暗冷调的车厢内部阴影与窗外强烈高光形成尖锐明暗对比，手持纪实感与动态不安定的镜头张力，2000年代初数字电影质感，16:9宽画幅",
-      "en": "Japanese youth cinema still, pronounced Dutch angle tilted composition inside a moving commuter train, tilted cabin lines creating dynamic visual instability, teenage girl seated in the lower-left corner while a boy stands toward the right gripping an overhead hand strap, glaring bright blue sky overexposed outside the train windows, sharp contrast between the shadowed dim train interior and brilliant outside daylight, raw handheld realism, early 2000s digital cinema texture, 16:9 widescreen"
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "日本青春电影剧照，明显的荷兰角倾斜构图，行驶中的电车车厢整体强烈倾斜，女孩坐在画面左下角座椅上，男孩站在车厢中右侧伸手拉着白色吊环，车窗外是耀眼过曝的明亮蓝天强光，昏暗冷调的车厢内部阴影与窗外强烈高光形成尖锐明暗对比，手持纪实感与动态不安定的镜头张力，2000年代初数字电影质感，16:9宽画幅",
+        "en": "Japanese youth cinema still, pronounced Dutch angle tilted composition inside a moving commuter train, tilted cabin lines creating dynamic visual instability, teenage girl seated in the lower-left corner while a boy stands toward the right gripping an overhead hand strap, glaring bright blue sky overexposed outside the train windows, sharp contrast between the shadowed dim train interior and brilliant outside daylight, raw handheld realism, early 2000s digital cinema texture, 16:9 widescreen"
+      }
+    ]
   }
 ]

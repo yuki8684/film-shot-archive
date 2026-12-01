@@ -6,8 +6,8 @@
 
 ```text
 film-shot-archive/
-├── index.html      # 网站界面与交互逻辑（无需改动）
-├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、生成提示词）
+├── index.html      # 网站界面、交互与提示词在线编辑逻辑
+├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、多条生成提示词）
 └── images/         # 镜头原图文件夹（按 01、02…… 编号存放）
 ```
 
@@ -23,11 +23,24 @@ film-shot-archive/
     "image": "images/11-xin-jing-tou.jpg",
     "tags": ["构图", "光影"],
     "analysis": "构图与光影客观拆解……",
-    "prompt": {
-      "zh": "中文生成提示词（可选，适合即梦 / 可灵 / Seedance）……",
-      "en": "English generation prompt (optional, for Midjourney / Flux / Sora)..."
-    }
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "中文生成提示词（适合即梦 / 可灵 / Seedance）……",
+        "en": "English generation prompt (for Midjourney / Flux / Sora)..."
+      },
+      {
+        "label": "实测优化版",
+        "zh": "另一个版本的提示词……",
+        "en": ""
+      }
+    ]
   }
 ```
 
-> 说明：`prompt` 字段也支持直接写单段纯字符串 `"prompt": "..."`，或者省略不写（详情页会自动隐藏生成提示词区块）。保存并推送后网站自动生效，无需修改 `index.html`。
+## 在线编辑与同步提示词
+
+- 在网站任意镜头详情页中，点击「编辑」可修改当前提示词，点击「+ 新增」可为同一个镜头添加多个版本的提示词。
+- 修改会自动保存在当前浏览器本地；点击顶部「保存 / 同步」可：
+  1. 一键导出更新后的 `shots.json`（或复制 JSON 粘贴到 GitHub 网页编辑器）；
+  2. 或填入仅限本仓库写入权限的 GitHub Fine-grained Token，直接从网页一键推送更新到 GitHub Pages。

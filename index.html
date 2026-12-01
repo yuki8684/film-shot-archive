@@ -404,13 +404,16 @@
     }
 
     .viewer-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 20px;
-      background-color: rgba(11, 11, 13, 0.92);
+      background-color: rgba(11, 11, 13, 0.96);
       border-bottom: 1px solid var(--border);
     }
 
@@ -444,7 +447,7 @@
 
     .viewer-stage {
       position: relative;
-      flex: 1 1 auto;
+      flex: 1 0 auto;
       min-height: 240px;
       display: flex;
       align-items: center;
@@ -456,8 +459,8 @@
 
     .viewer-img {
       max-width: 100%;
-      max-height: calc(100vh - 260px);
-      max-height: calc(100dvh - 260px);
+      max-height: 56vh;
+      max-height: 56dvh;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -611,18 +614,50 @@
       padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .prompt-block.hidden {
-      display: none;
+      gap: 8px;
     }
 
     .prompt-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    .prompt-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .prompt-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .prompt-tab.active {
+      background-color: var(--accent-bg);
+      border-color: rgba(232, 226, 213, 0.35);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .prompt-tab-add {
+      border-style: dashed;
+      color: var(--text-secondary);
     }
 
     .lang-switch {
@@ -632,8 +667,9 @@
       overflow: hidden;
     }
 
-    .lang-switch.hidden {
-      display: none;
+    .lang-switch.hidden,
+    .hidden {
+      display: none !important;
     }
 
     .lang-btn {
@@ -663,6 +699,198 @@
       color: var(--text-secondary);
       word-break: break-word;
       user-select: text;
+      white-space: pre-wrap;
+    }
+
+    .viewer-prompt.is-empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Inline Prompt Editor */
+    .prompt-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .editor-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .editor-input,
+    .editor-textarea {
+      width: 100%;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.12s ease;
+    }
+
+    .editor-textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .editor-input:focus,
+    .editor-textarea:focus {
+      border-color: var(--border-hover);
+    }
+
+    .editor-error {
+      font-size: 12px;
+      color: #e28b8b;
+    }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .editor-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+
+    .btn-danger {
+      border-color: rgba(216, 120, 120, 0.3);
+      color: #d88a8a;
+    }
+
+    .btn-danger:hover {
+      border-color: rgba(216, 120, 120, 0.6);
+      background-color: rgba(216, 120, 120, 0.12);
+      color: #f0a8a8;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    /* Sync / Export Modal */
+    .sync-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background-color: rgba(5, 5, 7, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .sync-backdrop.open {
+      display: flex;
+    }
+
+    .sync-dialog {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sync-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sync-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sync-status {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .sync-section {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-section-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .sync-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sync-grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+    }
+
+    .sync-msg {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .sync-msg.ok {
+      color: #8fd19e;
+    }
+
+    .sync-msg.err {
+      color: #e28b8b;
+    }
+
+    .sync-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     @media (max-width: 860px) {
@@ -776,6 +1004,10 @@
             >
             <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">×</button>
           </div>
+          <button type="button" id="syncBtn" class="btn hidden" title="导出或同步修改后的 shots.json">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="syncBtnText">未同步</span>
+          </button>
           <button type="button" id="randomBtn" class="btn btn-primary">随机灵感</button>
         </div>
       </div>
@@ -806,6 +1038,10 @@
         <span class="mode-badge" id="randomBadge">随机灵感</span>
       </div>
       <div class="viewer-top-right">
+        <button type="button" class="btn hidden" id="modalSyncBtn" title="导出或同步修改后的 shots.json">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="modalSyncBtnText">同步</span>
+        </button>
         <button type="button" class="btn btn-primary" id="modalRandomBtn">再抽一张</button>
       </div>
     </div>
@@ -835,20 +1071,90 @@
             </div>
             <p class="viewer-analysis" id="viewerAnalysis"></p>
           </div>
-          <div class="prompt-block hidden" id="promptBlock">
+          <div class="prompt-block" id="promptBlock">
             <div class="analysis-header">
-              <span class="analysis-label">生成提示词</span>
-              <div class="prompt-actions">
+              <span class="analysis-label" id="promptHeading">生成提示词</span>
+              <div class="prompt-actions" id="promptViewActions">
                 <div class="lang-switch" id="promptLangSwitch" role="group" aria-label="提示词语言">
                   <button type="button" class="lang-btn active" data-lang="zh">中文</button>
                   <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <button type="button" class="copy-btn" id="copyPromptBtn">复制提示词</button>
+                <button type="button" class="copy-btn" id="editPromptBtn">编辑</button>
+                <button type="button" class="copy-btn" id="copyPromptBtn">复制</button>
               </div>
             </div>
+            <div class="prompt-tabs" id="promptTabs" role="tablist" aria-label="提示词版本"></div>
             <p class="viewer-prompt" id="viewerPrompt"></p>
+            <div class="prompt-editor hidden" id="promptEditor">
+              <div class="editor-field">
+                <label class="editor-label" for="editPromptLabel">版本名称（方便区分工具或迭代版本）</label>
+                <input type="text" id="editPromptLabel" class="editor-input" placeholder="如：默认版本 / 即梦 3.0 / Midjourney v7">
+              </div>
+              <div class="editor-field">
+                <label class="editor-label" for="editPromptZh">中文提示词</label>
+                <textarea id="editPromptZh" class="editor-textarea" rows="3" placeholder="输入中文生成提示词（选填，中英至少填一项）"></textarea>
+              </div>
+              <div class="editor-field">
+                <label class="editor-label" for="editPromptEn">English Prompt</label>
+                <textarea id="editPromptEn" class="editor-textarea" rows="3" placeholder="Enter English generation prompt (optional)"></textarea>
+              </div>
+              <p class="editor-error hidden" id="editorError"></p>
+              <div class="editor-footer">
+                <button type="button" class="btn btn-sm btn-danger hidden" id="deletePromptBtn">删除</button>
+                <div class="editor-footer-right">
+                  <button type="button" class="btn btn-sm" id="cancelEditBtn">取消</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="savePromptBtn">保存</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync / Export Dialog -->
+  <div class="sync-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-label="保存与同步 shots.json">
+    <div class="sync-dialog">
+      <div class="sync-header">
+        <h3 class="sync-title">保存与同步提示词修改</h3>
+        <button type="button" class="btn btn-sm" id="closeSyncBtn">关闭</button>
+      </div>
+      <p class="sync-status" id="syncStatusText"></p>
+
+      <div class="sync-section">
+        <span class="sync-section-title">方式一：导出 / 复制 shots.json（免配置）</span>
+        <div class="sync-btn-row">
+          <button type="button" class="btn btn-sm btn-primary" id="downloadJsonBtn">下载 shots.json</button>
+          <button type="button" class="btn btn-sm" id="copyJsonBtn">复制完整 JSON</button>
+        </div>
+      </div>
+
+      <div class="sync-section">
+        <span class="sync-section-title">方式二：直接推送到 GitHub（可选，跨设备永久生效）</span>
+        <div class="sync-grid-2">
+          <div class="editor-field">
+            <label class="editor-label" for="ghRepoInput">仓库（用户名/仓库名）</label>
+            <input type="text" id="ghRepoInput" class="editor-input" value="yuki8684/film-shot-archive" autocomplete="off">
+          </div>
+          <div class="editor-field">
+            <label class="editor-label" for="ghBranchInput">分支</label>
+            <input type="text" id="ghBranchInput" class="editor-input" value="main" autocomplete="off">
+          </div>
+        </div>
+        <div class="editor-field">
+          <label class="editor-label" for="ghTokenInput">GitHub Fine-grained Token（仅保存在当前浏览器）</label>
+          <input type="password" id="ghTokenInput" class="editor-input" placeholder="github_pat_...（仅需本仓库 Contents 读写权限）" autocomplete="off">
+        </div>
+        <div class="sync-btn-row">
+          <button type="button" class="btn btn-sm btn-primary" id="pushGithubBtn">一键同步到 GitHub</button>
+          <button type="button" class="btn btn-sm hidden" id="clearTokenBtn">清除已存 Token</button>
+        </div>
+        <p class="sync-msg hidden" id="ghSyncMsg"></p>
+      </div>
+
+      <div class="sync-footer">
+        <button type="button" class="btn btn-sm btn-danger hidden" id="discardLocalBtn">放弃本地修改</button>
       </div>
     </div>
   </div>
@@ -856,22 +1162,32 @@
   <script>
     (function () {
       const PRESET_TAGS = ['构图', '光影', '配色', '运镜', '情绪', '场景'];
+      const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
+      const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
 
+      let serverShots = [];
       let allShots = [];
       let filteredShots = [];
       let activeTag = '全部';
       let searchQuery = '';
 
-      // Viewer state
+      // Viewer & Prompt Editor state
       let viewerList = [];
       let viewerIndex = -1;
       let isRandomMode = false;
       let promptLang = 'zh';
+      let activePromptIndex = 0;
+      let isEditingPrompt = false;
+      let editingPromptIndex = -1; // -1 means adding a new prompt
+      let deleteConfirmArmed = false;
+      let discardConfirmArmed = false;
 
       // Elements
       const shotCountEl = document.getElementById('shotCount');
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
+      const syncBtn = document.getElementById('syncBtn');
+      const syncBtnText = document.getElementById('syncBtnText');
       const randomBtn = document.getElementById('randomBtn');
       const tagBar = document.getElementById('tagBar');
       const shotGrid = document.getElementById('shotGrid');
@@ -886,6 +1202,8 @@
       const closeModalBtn = document.getElementById('closeModalBtn');
       const viewerProgress = document.getElementById('viewerProgress');
       const randomBadge = document.getElementById('randomBadge');
+      const modalSyncBtn = document.getElementById('modalSyncBtn');
+      const modalSyncBtnText = document.getElementById('modalSyncBtnText');
       const modalRandomBtn = document.getElementById('modalRandomBtn');
       const viewerStage = document.getElementById('viewerStage');
       const viewerImg = document.getElementById('viewerImg');
@@ -898,37 +1216,193 @@
       const viewerBlocks = document.getElementById('viewerBlocks');
       const viewerAnalysis = document.getElementById('viewerAnalysis');
       const copyBtn = document.getElementById('copyBtn');
+
       const promptBlock = document.getElementById('promptBlock');
+      const promptHeading = document.getElementById('promptHeading');
+      const promptViewActions = document.getElementById('promptViewActions');
       const promptLangSwitch = document.getElementById('promptLangSwitch');
       const promptLangBtns = promptLangSwitch.querySelectorAll('.lang-btn');
-      const viewerPrompt = document.getElementById('viewerPrompt');
+      const editPromptBtn = document.getElementById('editPromptBtn');
       const copyPromptBtn = document.getElementById('copyPromptBtn');
+      const promptTabs = document.getElementById('promptTabs');
+      const viewerPrompt = document.getElementById('viewerPrompt');
+      const promptEditor = document.getElementById('promptEditor');
+      const editPromptLabel = document.getElementById('editPromptLabel');
+      const editPromptZh = document.getElementById('editPromptZh');
+      const editPromptEn = document.getElementById('editPromptEn');
+      const editorError = document.getElementById('editorError');
+      const deletePromptBtn = document.getElementById('deletePromptBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const savePromptBtn = document.getElementById('savePromptBtn');
 
-      function normalizePrompt(raw) {
+      const syncModal = document.getElementById('syncModal');
+      const closeSyncBtn = document.getElementById('closeSyncBtn');
+      const syncStatusText = document.getElementById('syncStatusText');
+      const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+      const copyJsonBtn = document.getElementById('copyJsonBtn');
+      const ghRepoInput = document.getElementById('ghRepoInput');
+      const ghBranchInput = document.getElementById('ghBranchInput');
+      const ghTokenInput = document.getElementById('ghTokenInput');
+      const pushGithubBtn = document.getElementById('pushGithubBtn');
+      const clearTokenBtn = document.getElementById('clearTokenBtn');
+      const ghSyncMsg = document.getElementById('ghSyncMsg');
+      const discardLocalBtn = document.getElementById('discardLocalBtn');
+
+      function normalizePromptEntry(raw, index) {
         if (typeof raw === 'string') {
           const text = raw.trim();
-          return text ? { zh: text, en: '', single: true } : null;
+          return text ? { label: `版本 ${index + 1}`, zh: text, en: '' } : null;
         }
         if (raw && typeof raw === 'object') {
           const zh = String(raw.zh || '').trim();
           const en = String(raw.en || '').trim();
           if (!zh && !en) return null;
-          return { zh, en, single: !(zh && en) };
+          const label = String(raw.label || '').trim() || `版本 ${index + 1}`;
+          return { label, zh, en };
         }
         return null;
       }
 
+      function normalizePromptsList(item) {
+        if (Array.isArray(item.prompts)) {
+          return item.prompts
+            .map((p, idx) => normalizePromptEntry(p, idx))
+            .filter(Boolean);
+        }
+        if (item.prompt != null) {
+          const single = normalizePromptEntry(item.prompt, 0);
+          if (single) {
+            if (!item.prompt.label) single.label = '默认版本';
+            return [single];
+          }
+        }
+        return [];
+      }
+
+      function clonePrompts(list) {
+        return (list || []).map((p) => ({
+          label: String(p.label || ''),
+          zh: String(p.zh || ''),
+          en: String(p.en || '')
+        }));
+      }
+
+      function promptsEqual(a, b) {
+        return JSON.stringify(clonePrompts(a)) === JSON.stringify(clonePrompts(b));
+      }
+
+      function loadOverrides() {
+        try {
+          const raw = localStorage.getItem(STORAGE_OVERRIDES_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveOverrides(map) {
+        try {
+          if (!map || Object.keys(map).length === 0) {
+            localStorage.removeItem(STORAGE_OVERRIDES_KEY);
+          } else {
+            localStorage.setItem(STORAGE_OVERRIDES_KEY, JSON.stringify(map));
+          }
+        } catch (_) {}
+      }
+
+      function getUnsyncedCount() {
+        let count = 0;
+        allShots.forEach((shot, i) => {
+          const base = serverShots[i];
+          if (base && !promptsEqual(shot.prompts, base.prompts)) {
+            count++;
+          }
+        });
+        return count;
+      }
+
+      function updateSyncIndicators() {
+        const count = getUnsyncedCount();
+        const hasChanges = count > 0;
+        syncBtn.classList.toggle('hidden', !hasChanges);
+        modalSyncBtn.classList.toggle('hidden', !hasChanges);
+        syncBtnText.textContent = `未同步 (${count})`;
+        modalSyncBtnText.textContent = `同步 (${count})`;
+        discardLocalBtn.classList.toggle('hidden', !hasChanges);
+        syncStatusText.textContent = hasChanges
+          ? `当前有 ${count} 个镜头的提示词在本地浏览器修改过（刷新不会丢失）。如需跨设备生效或永久写入仓库，请导出或同步到 GitHub。`
+          : '当前全部镜头数据与 shots.json 一致，无待同步修改。';
+      }
+
+      function persistShotPrompts(shot) {
+        const overrides = loadOverrides();
+        const base = serverShots.find((s) => s.id === shot.id);
+        if (base && promptsEqual(shot.prompts, base.prompts)) {
+          delete overrides[shot.id];
+        } else {
+          overrides[shot.id] = { prompts: clonePrompts(shot.prompts) };
+        }
+        saveOverrides(overrides);
+        updateSyncIndicators();
+      }
+
       function normalizeShots(data) {
         if (!Array.isArray(data)) return [];
-        return data.map((item, idx) => ({
+        const baseList = data.map((item, idx) => ({
           id: String(item.id != null ? item.id : String(idx + 1).padStart(2, '0')),
           film: String(item.film || ''),
           image: String(item.image || ''),
           thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
           tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
           analysis: String(item.analysis || ''),
-          prompt: normalizePrompt(item.prompt)
+          prompts: normalizePromptsList(item)
         }));
+
+        serverShots = baseList.map((s) => ({
+          ...s,
+          tags: [...s.tags],
+          prompts: clonePrompts(s.prompts)
+        }));
+
+        const overrides = loadOverrides();
+        let pruned = false;
+        const merged = baseList.map((s) => {
+          const ov = overrides[s.id];
+          if (ov && Array.isArray(ov.prompts)) {
+            const ovPrompts = ov.prompts
+              .map((p, idx) => normalizePromptEntry(p, idx))
+              .filter(Boolean);
+            if (promptsEqual(ovPrompts, s.prompts)) {
+              delete overrides[s.id];
+              pruned = true;
+              return s;
+            }
+            return { ...s, prompts: ovPrompts };
+          }
+          return s;
+        });
+
+        if (pruned) saveOverrides(overrides);
+        return merged;
+      }
+
+      function serializeShotsJson() {
+        const clean = allShots.map((s) => {
+          const entry = {
+            id: s.id,
+            film: s.film,
+            image: s.image,
+            tags: s.tags,
+            analysis: s.analysis,
+            prompts: clonePrompts(s.prompts)
+          };
+          if (s.thumb && s.thumb !== s.image) {
+            entry.thumb = s.thumb;
+          }
+          return entry;
+        });
+        return JSON.stringify(clean, null, 2) + '\n';
       }
 
       function getOrderedTags() {
@@ -989,13 +1463,15 @@
             return false;
           }
           if (tokens.length > 0) {
+            const promptText = (shot.prompts || [])
+              .map((p) => `${p.label} ${p.zh} ${p.en}`)
+              .join(' ');
             const haystack = [
               shot.id,
               shot.film,
               shot.tags.join(' '),
               shot.analysis,
-              shot.prompt ? shot.prompt.zh : '',
-              shot.prompt ? shot.prompt.en : ''
+              promptText
             ].join(' ').toLowerCase();
             return tokens.every((tk) => haystack.includes(tk));
           }
@@ -1101,6 +1577,8 @@
         viewerList = list;
         viewerIndex = ((index % list.length) + list.length) % list.length;
         isRandomMode = Boolean(randomMode);
+        activePromptIndex = 0;
+        isEditingPrompt = false;
 
         updateViewerContent();
         viewerModal.classList.add('open');
@@ -1108,6 +1586,7 @@
       }
 
       function closeViewer() {
+        isEditingPrompt = false;
         viewerModal.classList.remove('open');
         document.body.classList.remove('modal-open');
         if (document.fullscreenElement && document.exitFullscreen) {
@@ -1118,6 +1597,8 @@
       function stepViewer(delta) {
         if (!viewerList.length) return;
         isRandomMode = false;
+        isEditingPrompt = false;
+        activePromptIndex = 0;
         viewerIndex = (viewerIndex + delta + viewerList.length) % viewerList.length;
         updateViewerContent();
       }
@@ -1142,27 +1623,122 @@
         }
       }
 
+      function getActivePromptEntry(shot) {
+        if (!shot || !shot.prompts || shot.prompts.length === 0) return null;
+        if (activePromptIndex >= shot.prompts.length || activePromptIndex < 0) {
+          activePromptIndex = 0;
+        }
+        return shot.prompts[activePromptIndex];
+      }
+
       function getActivePromptText(shot) {
-        if (!shot || !shot.prompt) return '';
-        if (shot.prompt.single) return shot.prompt.zh || shot.prompt.en;
-        return promptLang === 'en' ? shot.prompt.en : shot.prompt.zh;
+        const entry = getActivePromptEntry(shot);
+        if (!entry) return '';
+        if (entry.zh && entry.en) {
+          return promptLang === 'en' ? entry.en : entry.zh;
+        }
+        return entry.zh || entry.en;
+      }
+
+      function openPromptEditor(indexToEdit) {
+        const shot = viewerList[viewerIndex];
+        if (!shot) return;
+        isEditingPrompt = true;
+        editingPromptIndex = indexToEdit;
+        deleteConfirmArmed = false;
+        deletePromptBtn.textContent = '删除';
+        editorError.classList.add('hidden');
+
+        if (indexToEdit >= 0 && shot.prompts[indexToEdit]) {
+          const item = shot.prompts[indexToEdit];
+          editPromptLabel.value = item.label || '';
+          editPromptZh.value = item.zh || '';
+          editPromptEn.value = item.en || '';
+          deletePromptBtn.classList.remove('hidden');
+        } else {
+          editPromptLabel.value = `版本 ${shot.prompts.length + 1}`;
+          editPromptZh.value = '';
+          editPromptEn.value = '';
+          deletePromptBtn.classList.add('hidden');
+        }
+
+        renderPromptSection(shot);
+        setTimeout(() => editPromptZh.focus(), 0);
+      }
+
+      function closePromptEditor() {
+        isEditingPrompt = false;
+        deleteConfirmArmed = false;
+        editorError.classList.add('hidden');
+        renderPromptSection(viewerList[viewerIndex]);
       }
 
       function renderPromptSection(shot) {
-        if (!shot || !shot.prompt) {
-          promptBlock.classList.add('hidden');
-          viewerBlocks.classList.add('single');
-          viewerPrompt.textContent = '';
+        if (!shot) return;
+        const list = shot.prompts || [];
+        promptHeading.textContent = list.length > 1
+          ? `生成提示词 (${list.length})`
+          : '生成提示词';
+
+        // Version tabs + Add button
+        promptTabs.innerHTML = '';
+        list.forEach((entry, idx) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'prompt-tab' + (!isEditingPrompt && idx === activePromptIndex ? ' active' : '');
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', String(!isEditingPrompt && idx === activePromptIndex));
+          tab.textContent = entry.label || `版本 ${idx + 1}`;
+          tab.addEventListener('click', () => {
+            isEditingPrompt = false;
+            activePromptIndex = idx;
+            renderPromptSection(shot);
+          });
+          promptTabs.appendChild(tab);
+        });
+
+        const addTab = document.createElement('button');
+        addTab.type = 'button';
+        addTab.className = 'prompt-tab prompt-tab-add' + (isEditingPrompt && editingPromptIndex === -1 ? ' active' : '');
+        addTab.id = 'addPromptBtn';
+        addTab.textContent = '+ 新增';
+        addTab.addEventListener('click', () => {
+          openPromptEditor(-1);
+        });
+        promptTabs.appendChild(addTab);
+
+        if (isEditingPrompt) {
+          promptViewActions.classList.add('hidden');
+          viewerPrompt.classList.add('hidden');
+          promptEditor.classList.remove('hidden');
           return;
         }
-        promptBlock.classList.remove('hidden');
-        viewerBlocks.classList.remove('single');
-        promptLangSwitch.classList.toggle('hidden', shot.prompt.single);
+
+        promptEditor.classList.add('hidden');
+        viewerPrompt.classList.remove('hidden');
+        promptViewActions.classList.remove('hidden');
+
+        const active = getActivePromptEntry(shot);
+        if (!active) {
+          promptLangSwitch.classList.add('hidden');
+          editPromptBtn.classList.add('hidden');
+          copyPromptBtn.classList.add('hidden');
+          viewerPrompt.textContent = '暂无生成提示词，点击上方「+ 新增」添加一条。';
+          viewerPrompt.classList.add('is-empty');
+          return;
+        }
+
+        viewerPrompt.classList.remove('is-empty');
+        editPromptBtn.classList.remove('hidden');
+        copyPromptBtn.classList.remove('hidden');
+
+        const hasBoth = Boolean(active.zh && active.en);
+        promptLangSwitch.classList.toggle('hidden', !hasBoth);
         promptLangBtns.forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.lang === promptLang);
         });
         viewerPrompt.textContent = getActivePromptText(shot);
-        copyPromptBtn.textContent = '复制提示词';
+        copyPromptBtn.textContent = '复制';
       }
 
       function copyText(text, btn, defaultLabel) {
@@ -1271,7 +1847,66 @@
 
       copyPromptBtn.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
-        if (shot) copyText(getActivePromptText(shot), copyPromptBtn, '复制提示词');
+        if (shot) copyText(getActivePromptText(shot), copyPromptBtn, '复制');
+      });
+
+      editPromptBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (!shot) return;
+        if (shot.prompts.length === 0) {
+          openPromptEditor(-1);
+        } else {
+          openPromptEditor(activePromptIndex);
+        }
+      });
+
+      cancelEditBtn.addEventListener('click', closePromptEditor);
+
+      savePromptBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (!shot) return;
+        const zh = editPromptZh.value.trim();
+        const en = editPromptEn.value.trim();
+        if (!zh && !en) {
+          editorError.textContent = '中文或英文提示词至少填写一项。';
+          editorError.classList.remove('hidden');
+          return;
+        }
+        const defaultNum = editingPromptIndex >= 0 ? editingPromptIndex + 1 : shot.prompts.length + 1;
+        const label = editPromptLabel.value.trim() || `版本 ${defaultNum}`;
+        const updatedEntry = { label, zh, en };
+
+        if (editingPromptIndex >= 0 && editingPromptIndex < shot.prompts.length) {
+          shot.prompts[editingPromptIndex] = updatedEntry;
+          activePromptIndex = editingPromptIndex;
+        } else {
+          shot.prompts.push(updatedEntry);
+          activePromptIndex = shot.prompts.length - 1;
+        }
+
+        if (zh && !en) promptLang = 'zh';
+        if (en && !zh) promptLang = 'en';
+
+        persistShotPrompts(shot);
+        isEditingPrompt = false;
+        editorError.classList.add('hidden');
+        renderPromptSection(shot);
+      });
+
+      deletePromptBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (!shot || editingPromptIndex < 0) return;
+        if (!deleteConfirmArmed) {
+          deleteConfirmArmed = true;
+          deletePromptBtn.textContent = '确认删除？';
+          return;
+        }
+        shot.prompts.splice(editingPromptIndex, 1);
+        activePromptIndex = Math.max(0, Math.min(activePromptIndex, shot.prompts.length - 1));
+        persistShotPrompts(shot);
+        isEditingPrompt = false;
+        deleteConfirmArmed = false;
+        renderPromptSection(shot);
       });
 
       promptLangBtns.forEach((btn) => {
@@ -1281,11 +1916,206 @@
         });
       });
 
+      // Sync / Export Modal Logic
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_GH_KEY);
+          if (!raw) return;
+          const cfg = JSON.parse(raw);
+          if (cfg.repo) ghRepoInput.value = cfg.repo;
+          if (cfg.branch) ghBranchInput.value = cfg.branch;
+          if (cfg.token) {
+            ghTokenInput.value = cfg.token;
+            clearTokenBtn.classList.remove('hidden');
+          }
+        } catch (_) {}
+      }
+
+      function saveGhConfig() {
+        try {
+          const token = ghTokenInput.value.trim();
+          localStorage.setItem(STORAGE_GH_KEY, JSON.stringify({
+            repo: ghRepoInput.value.trim() || 'yuki8684/film-shot-archive',
+            branch: ghBranchInput.value.trim() || 'main',
+            token
+          }));
+          clearTokenBtn.classList.toggle('hidden', !token);
+        } catch (_) {}
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function openSyncModal() {
+        discardConfirmArmed = false;
+        discardLocalBtn.textContent = '放弃本地修改';
+        ghSyncMsg.classList.add('hidden');
+        updateSyncIndicators();
+        loadGhConfig();
+        syncModal.classList.add('open');
+      }
+
+      function closeSyncModal() {
+        syncModal.classList.remove('open');
+      }
+
+      syncBtn.addEventListener('click', openSyncModal);
+      modalSyncBtn.addEventListener('click', openSyncModal);
+      closeSyncBtn.addEventListener('click', closeSyncModal);
+      syncModal.addEventListener('click', (e) => {
+        if (e.target === syncModal) closeSyncModal();
+      });
+
+      downloadJsonBtn.addEventListener('click', () => {
+        const jsonStr = serializeShotsJson();
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shots.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      copyJsonBtn.addEventListener('click', () => {
+        copyText(serializeShotsJson(), copyJsonBtn, '复制完整 JSON');
+      });
+
+      clearTokenBtn.addEventListener('click', () => {
+        ghTokenInput.value = '';
+        saveGhConfig();
+        ghSyncMsg.textContent = '已清除本地保存的 Token。';
+        ghSyncMsg.className = 'sync-msg';
+        ghSyncMsg.classList.remove('hidden');
+      });
+
+      discardLocalBtn.addEventListener('click', () => {
+        if (!discardConfirmArmed) {
+          discardConfirmArmed = true;
+          discardLocalBtn.textContent = '确认放弃本地修改？';
+          return;
+        }
+        saveOverrides({});
+        allShots.forEach((shot, i) => {
+          if (serverShots[i]) {
+            shot.prompts = clonePrompts(serverShots[i].prompts);
+          }
+        });
+        activePromptIndex = 0;
+        isEditingPrompt = false;
+        updateSyncIndicators();
+        if (viewerModal.classList.contains('open')) {
+          renderPromptSection(viewerList[viewerIndex]);
+        }
+        closeSyncModal();
+      });
+
+      pushGithubBtn.addEventListener('click', async () => {
+        const repo = ghRepoInput.value.trim();
+        const branch = ghBranchInput.value.trim() || 'main';
+        const token = ghTokenInput.value.trim();
+
+        if (!repo || !repo.includes('/')) {
+          ghSyncMsg.textContent = '请输入正确的仓库名，例如 yuki8684/film-shot-archive';
+          ghSyncMsg.className = 'sync-msg err';
+          ghSyncMsg.classList.remove('hidden');
+          return;
+        }
+        if (!token) {
+          ghSyncMsg.textContent = '请先输入 GitHub Fine-grained Token。';
+          ghSyncMsg.className = 'sync-msg err';
+          ghSyncMsg.classList.remove('hidden');
+          return;
+        }
+
+        saveGhConfig();
+        pushGithubBtn.disabled = true;
+        pushGithubBtn.textContent = '同步中…';
+        ghSyncMsg.classList.add('hidden');
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${repo}/contents/shots.json`;
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          };
+
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+          if (!getRes.ok) {
+            throw new Error(`读取线上 shots.json 失败 (HTTP ${getRes.status})，请检查 Token 权限或仓库名。`);
+          }
+          const fileMeta = await getRes.json();
+
+          const jsonStr = serializeShotsJson();
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Update shot prompts from web editor',
+              content: utf8ToBase64(jsonStr),
+              sha: fileMeta.sha,
+              branch
+            })
+          });
+
+          if (!putRes.ok) {
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(`推送失败 (HTTP ${putRes.status})：${errData.message || '请确认 Token 拥有 Contents 写权限'}`);
+          }
+
+          serverShots = allShots.map((s) => ({
+            ...s,
+            tags: [...s.tags],
+            prompts: clonePrompts(s.prompts)
+          }));
+          saveOverrides({});
+          updateSyncIndicators();
+
+          ghSyncMsg.textContent = '同步成功！已提交到 GitHub，约 30 秒后线上页面自动更新。';
+          ghSyncMsg.className = 'sync-msg ok';
+          ghSyncMsg.classList.remove('hidden');
+        } catch (err) {
+          ghSyncMsg.textContent = err && err.message ? err.message : '同步失败，请稍后重试。';
+          ghSyncMsg.className = 'sync-msg err';
+          ghSyncMsg.classList.remove('hidden');
+        } finally {
+          pushGithubBtn.disabled = false;
+          pushGithubBtn.textContent = '一键同步到 GitHub';
+        }
+      });
+
       document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+        if (syncModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeSyncModal();
+          return;
+        }
+
         if (!viewerModal.classList.contains('open')) return;
+
         if (e.key === 'Escape') {
-          closeViewer();
-        } else if (e.key === 'ArrowLeft') {
+          if (isEditingPrompt) {
+            closePromptEditor();
+          } else {
+            closeViewer();
+          }
+          return;
+        }
+
+        if (isTyping || isEditingPrompt) return;
+
+        if (e.key === 'ArrowLeft') {
           e.preventDefault();
           stepViewer(-1);
         } else if (e.key === 'ArrowRight') {
@@ -1340,6 +2170,7 @@
         })
         .then((data) => {
           allShots = normalizeShots(data);
+          updateSyncIndicators();
           applyFilters();
         })
         .catch(() => {
