@@ -249,6 +249,59 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .color-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-filter-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .color-dot-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .color-dot-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .color-dot-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .color-dot-inner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+
     /* Main Grid Wall */
     .main-container {
       max-width: 1440px;
@@ -308,6 +361,20 @@
       color: rgba(237, 237, 240, 0.9);
       background-color: rgba(5, 5, 7, 0.72);
       border-radius: 3px;
+    }
+
+    .card-palette-strip {
+      display: flex;
+      width: 100%;
+      height: 5px;
+      background-color: var(--bg-stage);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    }
+
+    .strip-seg {
+      height: 100%;
+      min-width: 2px;
     }
 
     .card-body {
@@ -558,6 +625,137 @@
     .detail-tag:hover {
       border-color: var(--border-hover);
       color: var(--text);
+    }
+
+    /* Shot Color Palette Block */
+    .palette-block {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .palette-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .palette-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .palette-summary-badge {
+      font-size: 12px;
+      color: var(--accent);
+      background-color: var(--accent-bg);
+      border: 1px solid rgba(232, 226, 213, 0.22);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+
+    .palette-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .palette-spectrum {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: var(--bg-stage);
+    }
+
+    .spectrum-seg {
+      height: 100%;
+      min-width: 3px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .spectrum-seg:hover {
+      opacity: 0.86;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .swatch-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      transition: border-color 0.12s ease;
+    }
+
+    .swatch-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .swatch-chip {
+      width: 100%;
+      height: 26px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: block;
+    }
+
+    .swatch-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-hex {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .swatch-ratio {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .swatch-name {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
     }
 
     .analysis-block {
@@ -897,6 +1095,10 @@
       .viewer-blocks {
         grid-template-columns: 1fr;
       }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .mobile-nav-bar {
@@ -977,6 +1179,23 @@
       .viewer-analysis {
         font-size: 14px;
       }
+
+      .palette-block {
+        padding: 11px 12px;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .swatch-card {
+        padding: 5px;
+      }
+
+      .swatch-hex {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
@@ -998,7 +1217,7 @@
               type="search"
               id="searchInput"
               class="search-input"
-              placeholder="搜索电影名、标签或画面关键词…"
+              placeholder="搜索电影名、标签、色值或色彩关键词…"
               autocomplete="off"
               aria-label="搜索镜头"
             >
@@ -1011,7 +1230,10 @@
           <button type="button" id="randomBtn" class="btn btn-primary">随机灵感</button>
         </div>
       </div>
-      <nav class="filter-bar" id="tagBar" aria-label="按标签筛选"></nav>
+      <div class="filter-row">
+        <nav class="filter-bar" id="tagBar" aria-label="按标签筛选"></nav>
+        <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
+      </div>
     </div>
   </header>
 
@@ -1062,6 +1284,21 @@
         <div class="viewer-header-row">
           <h2 class="viewer-film" id="viewerFilm"></h2>
           <div class="viewer-tags" id="viewerTags"></div>
+        </div>
+        <div class="palette-block" id="paletteBlock">
+          <div class="palette-header">
+            <div class="palette-title-wrap">
+              <span class="analysis-label">镜头色卡与色彩解析</span>
+              <span class="palette-summary-badge hidden" id="paletteBadge"></span>
+            </div>
+            <div class="palette-actions">
+              <button type="button" class="copy-btn" id="copyHexListBtn">复制色值</button>
+              <button type="button" class="copy-btn" id="copyColorPromptBtn">复制色彩词</button>
+            </div>
+          </div>
+          <div class="palette-spectrum" id="paletteSpectrum" aria-label="色彩占比条"></div>
+          <div class="palette-grid" id="paletteGrid" role="list" aria-label="镜头取色色卡"></div>
+          <p class="palette-note" id="paletteNote"></p>
         </div>
         <div class="viewer-blocks" id="viewerBlocks">
           <div class="analysis-block">
@@ -1162,6 +1399,14 @@
   <script>
     (function () {
       const PRESET_TAGS = ['构图', '光影', '配色', '运镜', '情绪', '场景'];
+      const COLOR_GROUPS = [
+        { id: 'warm', label: '暖红 / 琥珀', bg: 'linear-gradient(135deg, #a83c32, #d49b42)' },
+        { id: 'green', label: '翠绿 / 草木', bg: 'linear-gradient(135deg, #356822, #7aa33e)' },
+        { id: 'cyan', label: '冰青 / 晴蓝', bg: 'linear-gradient(135deg, #437ca3, #9ec4dc)' },
+        { id: 'indigo', label: '深蓝 / 暮紫', bg: 'linear-gradient(135deg, #1b3154, #5c578c)' },
+        { id: 'light', label: '雪白 / 高调', bg: 'linear-gradient(135deg, #cbd5dd, #f4f6f7)' },
+        { id: 'dark', label: '暗调 / 剪影', bg: 'linear-gradient(135deg, #0b0e12, #2d323b)' }
+      ];
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
 
@@ -1169,6 +1414,7 @@
       let allShots = [];
       let filteredShots = [];
       let activeTag = '全部';
+      let activeColorGroup = '';
       let searchQuery = '';
 
       // Viewer & Prompt Editor state
@@ -1190,6 +1436,7 @@
       const syncBtnText = document.getElementById('syncBtnText');
       const randomBtn = document.getElementById('randomBtn');
       const tagBar = document.getElementById('tagBar');
+      const colorFilterBar = document.getElementById('colorFilterBar');
       const shotGrid = document.getElementById('shotGrid');
       const emptyState = document.getElementById('emptyState');
       const emptyTitle = document.getElementById('emptyTitle');
@@ -1213,6 +1460,13 @@
       const mobileNextBtn = document.getElementById('mobileNextBtn');
       const viewerFilm = document.getElementById('viewerFilm');
       const viewerTags = document.getElementById('viewerTags');
+      const paletteBlock = document.getElementById('paletteBlock');
+      const paletteBadge = document.getElementById('paletteBadge');
+      const paletteSpectrum = document.getElementById('paletteSpectrum');
+      const paletteGrid = document.getElementById('paletteGrid');
+      const paletteNote = document.getElementById('paletteNote');
+      const copyHexListBtn = document.getElementById('copyHexListBtn');
+      const copyColorPromptBtn = document.getElementById('copyColorPromptBtn');
       const viewerBlocks = document.getElementById('viewerBlocks');
       const viewerAnalysis = document.getElementById('viewerAnalysis');
       const copyBtn = document.getElementById('copyBtn');
@@ -1247,6 +1501,304 @@
       const clearTokenBtn = document.getElementById('clearTokenBtn');
       const ghSyncMsg = document.getElementById('ghSyncMsg');
       const discardLocalBtn = document.getElementById('discardLocalBtn');
+
+      // Perceptual CIELAB color utilities & client-side fallback palette extractor
+      function hexToRgb(hex) {
+        const clean = String(hex || '').replace('#', '').trim();
+        if (clean.length === 3) {
+          return [
+            parseInt(clean[0] + clean[0], 16) || 0,
+            parseInt(clean[1] + clean[1], 16) || 0,
+            parseInt(clean[2] + clean[2], 16) || 0
+          ];
+        }
+        if (clean.length === 6) {
+          return [
+            parseInt(clean.slice(0, 2), 16) || 0,
+            parseInt(clean.slice(2, 4), 16) || 0,
+            parseInt(clean.slice(4, 6), 16) || 0
+          ];
+        }
+        return [0, 0, 0];
+      }
+
+      function rgbToHex(r, g, b) {
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        return '#' + [clamp(r), clamp(g), clamp(b)]
+          .map((v) => v.toString(16).padStart(2, '0'))
+          .join('')
+          .toUpperCase();
+      }
+
+      function rgbToHsl(r, g, b) {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+        const l = (max + min) / 2;
+        let h = 0, s = 0;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = ((gn - bn) / d + (gn < bn ? 6 : 0)); break;
+            case gn: h = ((bn - rn) / d + 2); break;
+            case bn: h = ((rn - gn) / d + 4); break;
+          }
+          h *= 60;
+        }
+        return [h, s * 100, l * 100];
+      }
+
+      function rgbToLab(r, g, b) {
+        let sr = r / 255, sg = g / 255, sb = b / 255;
+        sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+        sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+        sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+        const x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+        const y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750);
+        const z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+        const fx = x > 0.008856 ? Math.cbrt(x) : (7.787 * x) + 16 / 116;
+        const fy = y > 0.008856 ? Math.cbrt(y) : (7.787 * y) + 16 / 116;
+        const fz = z > 0.008856 ? Math.cbrt(z) : (7.787 * z) + 16 / 116;
+        return [(116 * fy) - 16, 500 * (fx - fy), 200 * (fy - fz)];
+      }
+
+      function deltaE(lab1, lab2) {
+        const dl = lab1[0] - lab2[0], da = lab1[1] - lab2[1], db = lab1[2] - lab2[2];
+        return Math.sqrt(dl * dl + da * da + db * db);
+      }
+
+      function nameFilmColor(r, g, b) {
+        const [h, s] = rgbToHsl(r, g, b);
+        const [L, a, bLab] = rgbToLab(r, g, b);
+        const chroma = Math.sqrt(a * a + bLab * bLab);
+        if (L < 6) return '纯黑暗部';
+        if (L > 94 && chroma < 8) return '高光纯白';
+        if (chroma < 7 || s < 8) {
+          if (L < 16) return bLab < -2 ? '冷炭黑' : '深炭黑';
+          if (L < 32) return bLab < -2 ? '深铁灰' : '暗岩灰';
+          if (L < 50) return bLab < -2 ? '冷铅灰' : '中调灰';
+          if (L < 70) return bLab < -2 ? '银青灰' : '浅云灰';
+          if (L < 86) return bLab < -2 ? '冷霜白' : '柔雾白';
+          return '柔白高光';
+        }
+        if (chroma < 16 || s < 18) {
+          const prefix = L < 24 ? '暗' : L < 45 ? '深' : L < 68 ? '雾' : '浅';
+          if (h >= 345 || h < 22) return L > 72 ? '暖粉白' : `${prefix}褐灰`;
+          if (h < 52) return L > 74 ? '暖米白' : `${prefix}驼灰`;
+          if (h < 85) return L > 74 ? '淡米黄' : `${prefix}橄榄灰`;
+          if (h < 160) return L > 74 ? '浅灰绿' : `${prefix}苔灰`;
+          if (h < 205) return L > 75 ? '冰青白' : `${prefix}青灰`;
+          if (h < 255) return L > 75 ? '冷雪白' : `${prefix}黛蓝`;
+          if (h < 305) return L > 74 ? '淡紫灰' : `${prefix}紫灰`;
+          return `${prefix}藕灰`;
+        }
+        if (h >= 345 || h < 14) return L < 26 ? '暗绯红' : L < 44 ? '暖绛红' : L < 64 ? '珊瑚红' : '柔粉红';
+        if (h < 36) {
+          if (chroma < 32) return L < 30 ? '深赭褐' : L < 48 ? '暖棕褐' : '浅驼橙';
+          return L < 32 ? '红棕褐' : L < 46 ? '暖砖橙' : L < 64 ? '夕阳金橙' : '暖杏橙';
+        }
+        if (h < 58) return L < 32 ? '暗褐金' : L < 50 ? '琥珀金' : L < 72 ? '暖金黄' : '浅鹅黄';
+        if (h < 85) return L < 28 ? '暗橄榄' : L < 48 ? '橄榄黄绿' : L < 68 ? '草木黄绿' : '浅芽绿';
+        if (h < 155) return L < 22 ? '暗墨绿' : L < 36 ? '深墨绿' : L < 54 ? '浓郁翠绿' : L < 72 ? '鲜明草绿' : '浅薄荷绿';
+        if (h < 195) return L < 24 ? '深松青' : L < 46 ? '青碧色' : L < 68 ? '湖青色' : '浅冰青';
+        if (h < 245) {
+          if (s > 68 && L >= 36 && L <= 66) return '荧光钴蓝';
+          return L < 20 ? '深夜蓝' : L < 38 ? '深靛蓝' : L < 58 ? '钢青蓝' : L < 78 ? '晴空蓝' : '冰川浅蓝';
+        }
+        if (h < 290) return L < 24 ? '暗夜紫' : L < 46 ? '深靛紫' : L < 68 ? '暮色蓝紫' : '淡霞紫';
+        return L < 28 ? '暗梅紫' : L < 54 ? '暮粉紫' : '柔霞粉';
+      }
+
+      function computeColorNoteFromSwatches(palette) {
+        if (!palette || !palette.length) return '';
+        const enriched = palette.map((sw) => {
+          const [r, g, b] = hexToRgb(sw.hex);
+          return { ...sw, lab: rgbToLab(r, g, b), hsl: rgbToHsl(r, g, b) };
+        });
+        let avgL = 0, avgChroma = 0, warmPct = 0, coolPct = 0, greenPct = 0;
+        let vividWarmPct = 0, vividCoolPct = 0, maxL = 0, minL = 100;
+        enriched.forEach((sw) => {
+          const w = (sw.ratio || 0) / 100;
+          const [L, a, b] = sw.lab;
+          const ch = Math.sqrt(a * a + b * b);
+          avgL += L * w;
+          avgChroma += ch * w;
+          if (L > maxL) maxL = L;
+          if (L < minL) minL = L;
+          const [h] = sw.hsl;
+          if (h >= 75 && h < 165 && ch > 10) greenPct += sw.ratio;
+          if ((b > 7 && h < 75) || h >= 335 || a > 10) {
+            warmPct += sw.ratio;
+            if (ch > 20) vividWarmPct += sw.ratio;
+          } else if (b < -4 || (h >= 165 && h <= 275 && ch > 5)) {
+            coolPct += sw.ratio;
+            if (ch > 16) vividCoolPct += sw.ratio;
+          }
+        });
+        let tempTag = '中性均衡';
+        if ((warmPct >= 14 && coolPct >= 14) || (vividWarmPct >= 5 && coolPct >= 18) || (vividCoolPct >= 6 && warmPct >= 18)) {
+          tempTag = '冷暖对比';
+        } else if (greenPct >= 42) {
+          tempTag = warmPct >= 10 ? '暖意青绿' : '自然绿调';
+        } else if (coolPct >= 38 && warmPct < 12) {
+          tempTag = '清冷基调';
+        } else if (warmPct >= 35 && coolPct < 12) {
+          tempTag = '暖调主导';
+        } else if (coolPct > warmPct + 12) {
+          tempTag = '偏冷色调';
+        } else if (warmPct > coolPct + 12) {
+          tempTag = '偏暖色调';
+        }
+        const span = maxL - minL;
+        let keyTag = '中间调';
+        if (avgL < 26) keyTag = span > 58 ? '暗调高反差' : '低明度暗调';
+        else if (avgL > 68) keyTag = span > 52 ? '高调明暗对比' : '高调明亮';
+        else if (span > 64) keyTag = '强明暗反差';
+        else if (avgL < 42) keyTag = '中低明度';
+        else if (avgL > 56) keyTag = '中高明度';
+
+        let satTag = '自然适中饱和';
+        if (avgChroma < 11) satTag = '低饱和克制';
+        else if (avgChroma > 30) satTag = '高饱和浓郁';
+        else if (avgChroma < 18) satTag = '柔和低饱和';
+
+        const top1 = enriched[0], top2 = enriched[1];
+        let desc = top2 && top1.ratio + top2.ratio >= 55
+          ? `以${top1.name}（${top1.ratio}%）与${top2.name}（${top2.ratio}%）奠定主调`
+          : `以${top1.name}（${top1.ratio}%）为主导色`;
+        let accent = null, bestDist = 24;
+        for (let i = 2; i < enriched.length; i++) {
+          const d = Math.min(deltaE(enriched[i].lab, top1.lab), top2 ? deltaE(enriched[i].lab, top2.lab) : 999);
+          if (d > bestDist) { bestDist = d; accent = enriched[i]; }
+        }
+        if (accent) desc += `，辅以${accent.name}（${accent.ratio}%）形成层次对比`;
+        else if (enriched[2]) desc += `，向${enriched[2].name}（${enriched[2].ratio}%）自然过渡`;
+        return `${tempTag} · ${keyTag} · ${satTag} —— ${desc}。`;
+      }
+
+      function normalizePalette(rawPalette) {
+        if (!Array.isArray(rawPalette) || rawPalette.length === 0) return [];
+        const list = rawPalette.map((entry) => {
+          if (typeof entry === 'string') {
+            const [r, g, b] = hexToRgb(entry);
+            return { hex: rgbToHex(r, g, b), ratio: 0, name: nameFilmColor(r, g, b) };
+          }
+          if (entry && typeof entry === 'object' && entry.hex) {
+            const [r, g, b] = hexToRgb(entry.hex);
+            return {
+              hex: rgbToHex(r, g, b),
+              ratio: Number(entry.ratio) > 0 ? Math.round(Number(entry.ratio)) : 0,
+              name: String(entry.name || '').trim() || nameFilmColor(r, g, b)
+            };
+          }
+          return null;
+        }).filter(Boolean);
+        if (!list.length) return [];
+        const sum = list.reduce((s, x) => s + x.ratio, 0);
+        if (sum <= 0) {
+          const base = Math.floor(100 / list.length);
+          list.forEach((x, idx) => { x.ratio = idx === 0 ? 100 - base * (list.length - 1) : base; });
+        }
+        return list;
+      }
+
+      function detectShotColorGroups(shot) {
+        const groups = new Set();
+        const pal = shot.palette || [];
+        if (!pal.length) return groups;
+        let warmSum = 0, greenSum = 0, cyanSum = 0, indigoSum = 0, lightSum = 0, darkSum = 0;
+        pal.forEach((sw) => {
+          const [r, g, b] = hexToRgb(sw.hex);
+          const [h, s, l] = rgbToHsl(r, g, b);
+          const [L, a, bLab] = rgbToLab(r, g, b);
+          const ch = Math.sqrt(a * a + bLab * bLab);
+          const ratio = sw.ratio || 0;
+          if (L >= 72) lightSum += ratio;
+          if (L <= 22) darkSum += ratio;
+          if (((h >= 340 || h < 58) && ch >= 15) || (a > 12 && ratio >= 5)) {
+            warmSum += ch > 22 ? ratio * 1.8 : ratio;
+          }
+          if (h >= 72 && h < 165 && ch >= 12) {
+            greenSum += ratio;
+          }
+          if (h >= 165 && h < 222 && (ch >= 8 || (s >= 12 && l >= 35))) {
+            cyanSum += ratio;
+          }
+          if (h >= 215 && h < 300 && (ch >= 10 || (s >= 16 && l < 55))) {
+            indigoSum += ratio;
+          }
+        });
+        if (warmSum >= 12) groups.add('warm');
+        if (greenSum >= 14) groups.add('green');
+        if (cyanSum >= 18) groups.add('cyan');
+        if (indigoSum >= 16) groups.add('indigo');
+        if (lightSum >= 26) groups.add('light');
+        if (darkSum >= 52) groups.add('dark');
+        return groups;
+      }
+
+      // Automatic <canvas> fallback if a newly added shot in shots.json omits `palette`
+      function extractPaletteFromImageElement(imgEl) {
+        try {
+          const nw = imgEl.naturalWidth, nh = imgEl.naturalHeight;
+          if (!nw || !nh) return null;
+          const canvas = document.createElement('canvas');
+          const w = 96;
+          const h = Math.max(36, Math.round(nh * (w / nw)));
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          const binMap = new Map();
+          let total = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+            let bin = binMap.get(key);
+            if (!bin) { bin = { count: 0, r: 0, g: 0, b: 0 }; binMap.set(key, bin); }
+            bin.count++; bin.r += r; bin.g += g; bin.b += b;
+            total++;
+          }
+          const bins = Array.from(binMap.values()).map((b) => {
+            const r = b.r / b.count, g = b.g / b.count, bl = b.b / b.count;
+            return { count: b.count, r, g, b: bl, lab: rgbToLab(r, g, bl) };
+          }).sort((a, b) => b.count - a.count);
+          const selected = [];
+          for (const cand of bins) {
+            if (selected.length >= 6) break;
+            if (selected.every((s) => deltaE(s.lab, cand.lab) >= 13)) {
+              selected.push({ ...cand });
+            }
+          }
+          while (selected.length < Math.min(6, bins.length)) {
+            const next = bins.find((b) => !selected.includes(b));
+            if (!next) break;
+            selected.push({ ...next });
+          }
+          const stats = selected.map((c) => ({ lab: c.lab, count: 0, r: 0, g: 0, b: 0 }));
+          bins.forEach((b) => {
+            let best = 0, bestD = Infinity;
+            stats.forEach((s, idx) => {
+              const d = deltaE(b.lab, s.lab);
+              if (d < bestD) { bestD = d; best = idx; }
+            });
+            stats[best].count += b.count;
+            stats[best].r += b.r * b.count;
+            stats[best].g += b.g * b.count;
+            stats[best].b += b.b * b.count;
+          });
+          const raw = stats.filter((s) => s.count > 0).map((s) => {
+            const r = Math.round(s.r / s.count), g = Math.round(s.g / s.count), b = Math.round(s.b / s.count);
+            return { hex: rgbToHex(r, g, b), ratio: Math.max(1, Math.round((s.count / total) * 100)), name: nameFilmColor(r, g, b) };
+          }).sort((a, b) => b.ratio - a.ratio);
+          const diff = 100 - raw.reduce((acc, x) => acc + x.ratio, 0);
+          if (raw[0]) raw[0].ratio = Math.max(1, raw[0].ratio + diff);
+          return { palette: raw, colorNote: computeColorNoteFromSwatches(raw) };
+        } catch (_) {
+          return null;
+        }
+      }
 
       function normalizePromptEntry(raw, index) {
         if (typeof raw === 'string') {
@@ -1349,19 +1901,26 @@
 
       function normalizeShots(data) {
         if (!Array.isArray(data)) return [];
-        const baseList = data.map((item, idx) => ({
-          id: String(item.id != null ? item.id : String(idx + 1).padStart(2, '0')),
-          film: String(item.film || ''),
-          image: String(item.image || ''),
-          thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
-          tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
-          analysis: String(item.analysis || ''),
-          prompts: normalizePromptsList(item)
-        }));
+        const baseList = data.map((item, idx) => {
+          const palette = normalizePalette(item.palette);
+          const colorNote = String(item.colorNote || '').trim() || computeColorNoteFromSwatches(palette);
+          return {
+            id: String(item.id != null ? item.id : String(idx + 1).padStart(2, '0')),
+            film: String(item.film || ''),
+            image: String(item.image || ''),
+            thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
+            tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
+            analysis: String(item.analysis || ''),
+            palette,
+            colorNote,
+            prompts: normalizePromptsList(item)
+          };
+        });
 
         serverShots = baseList.map((s) => ({
           ...s,
           tags: [...s.tags],
+          palette: s.palette.map((sw) => ({ ...sw })),
           prompts: clonePrompts(s.prompts)
         }));
 
@@ -1394,12 +1953,22 @@
             film: s.film,
             image: s.image,
             tags: s.tags,
-            analysis: s.analysis,
-            prompts: clonePrompts(s.prompts)
+            analysis: s.analysis
           };
           if (s.thumb && s.thumb !== s.image) {
             entry.thumb = s.thumb;
           }
+          if (Array.isArray(s.palette) && s.palette.length > 0) {
+            entry.palette = s.palette.map((sw) => ({
+              hex: sw.hex,
+              ratio: sw.ratio,
+              name: sw.name
+            }));
+          }
+          if (s.colorNote) {
+            entry.colorNote = s.colorNote;
+          }
+          entry.prompts = clonePrompts(s.prompts);
           return entry;
         });
         return JSON.stringify(clean, null, 2) + '\n';
@@ -1451,6 +2020,35 @@
         });
       }
 
+      function renderColorFilterBar() {
+        colorFilterBar.innerHTML = '';
+        const label = document.createElement('span');
+        label.className = 'color-filter-label';
+        label.textContent = '色系';
+        colorFilterBar.appendChild(label);
+
+        COLOR_GROUPS.forEach((grp) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'color-dot-btn' + (activeColorGroup === grp.id ? ' active' : '');
+          btn.title = `按「${grp.label}」筛选（再次点击取消）`;
+          btn.setAttribute('aria-label', `按${grp.label}色系筛选`);
+          btn.setAttribute('aria-pressed', String(activeColorGroup === grp.id));
+
+          const dot = document.createElement('span');
+          dot.className = 'color-dot-inner';
+          dot.style.background = grp.bg;
+          btn.appendChild(dot);
+
+          btn.addEventListener('click', () => {
+            activeColorGroup = activeColorGroup === grp.id ? '' : grp.id;
+            applyFilters();
+          });
+
+          colorFilterBar.appendChild(btn);
+        });
+      }
+
       function applyFilters() {
         const tokens = searchQuery
           .trim()
@@ -1462,15 +2060,26 @@
           if (activeTag !== '全部' && !shot.tags.includes(activeTag)) {
             return false;
           }
+          if (activeColorGroup) {
+            const groups = detectShotColorGroups(shot);
+            if (!groups.has(activeColorGroup)) {
+              return false;
+            }
+          }
           if (tokens.length > 0) {
             const promptText = (shot.prompts || [])
               .map((p) => `${p.label} ${p.zh} ${p.en}`)
               .join(' ');
+            const colorText = [
+              shot.colorNote || '',
+              ...(shot.palette || []).map((sw) => `${sw.hex} ${sw.name}`)
+            ].join(' ');
             const haystack = [
               shot.id,
               shot.film,
               shot.tags.join(' '),
               shot.analysis,
+              colorText,
               promptText
             ].join(' ').toLowerCase();
             return tokens.every((tk) => haystack.includes(tk));
@@ -1479,13 +2088,26 @@
         });
 
         renderTagBar();
+        renderColorFilterBar();
         renderGrid();
+      }
+
+      function populateStripSegments(stripEl, palette) {
+        stripEl.innerHTML = '';
+        (palette || []).forEach((sw) => {
+          const seg = document.createElement('span');
+          seg.className = 'strip-seg';
+          seg.style.flex = `${Math.max(1, sw.ratio || 1)} 1 0%`;
+          seg.style.backgroundColor = sw.hex;
+          seg.title = `${sw.name} ${sw.hex} (${sw.ratio}%)`;
+          stripEl.appendChild(seg);
+        });
       }
 
       function renderGrid() {
         shotGrid.innerHTML = '';
 
-        const isFiltered = activeTag !== '全部' || searchQuery.trim() !== '';
+        const isFiltered = activeTag !== '全部' || Boolean(activeColorGroup) || searchQuery.trim() !== '';
         shotCountEl.textContent = isFiltered
           ? `筛选 ${filteredShots.length} / ${allShots.length} 帧`
           : `共 ${allShots.length} 帧`;
@@ -1525,6 +2147,23 @@
           thumbWrap.appendChild(img);
           thumbWrap.appendChild(idBadge);
 
+          const paletteStrip = document.createElement('div');
+          paletteStrip.className = 'card-palette-strip';
+          if (shot.palette && shot.palette.length > 0) {
+            populateStripSegments(paletteStrip, shot.palette);
+          } else {
+            img.addEventListener('load', () => {
+              if (!shot.palette || shot.palette.length === 0) {
+                const auto = extractPaletteFromImageElement(img);
+                if (auto) {
+                  shot.palette = auto.palette;
+                  shot.colorNote = auto.colorNote;
+                  populateStripSegments(paletteStrip, shot.palette);
+                }
+              }
+            }, { once: true });
+          }
+
           const body = document.createElement('div');
           body.className = 'card-body';
 
@@ -1555,6 +2194,7 @@
           body.appendChild(analysisEl);
 
           card.appendChild(thumbWrap);
+          card.appendChild(paletteStrip);
           card.appendChild(body);
 
           card.addEventListener('click', () => {
@@ -1766,6 +2406,93 @@
         }
       }
 
+      function renderPaletteSection(shot) {
+        if (!shot) return;
+        const palette = shot.palette || [];
+        if (palette.length === 0) {
+          paletteBlock.classList.add('hidden');
+          return;
+        }
+        paletteBlock.classList.remove('hidden');
+        copyHexListBtn.textContent = '复制色值';
+        copyColorPromptBtn.textContent = '复制色彩词';
+
+        const fullNote = shot.colorNote || computeColorNoteFromSwatches(palette);
+        const splitIdx = fullNote.indexOf('——');
+        if (splitIdx > 0) {
+          paletteBadge.textContent = fullNote.slice(0, splitIdx).trim();
+          paletteBadge.classList.remove('hidden');
+          paletteNote.textContent = fullNote.slice(splitIdx + 2).trim();
+        } else {
+          paletteBadge.classList.add('hidden');
+          paletteNote.textContent = fullNote;
+        }
+
+        paletteSpectrum.innerHTML = '';
+        paletteGrid.innerHTML = '';
+
+        palette.forEach((sw) => {
+          const segBtn = document.createElement('button');
+          segBtn.type = 'button';
+          segBtn.className = 'spectrum-seg';
+          segBtn.style.flex = `${Math.max(1, sw.ratio || 1)} 1 0%`;
+          segBtn.style.backgroundColor = sw.hex;
+          segBtn.title = `点击复制 ${sw.name} ${sw.hex}（占比 ${sw.ratio}%）`;
+          segBtn.setAttribute('aria-label', `复制色值 ${sw.hex}`);
+
+          const cardBtn = document.createElement('button');
+          cardBtn.type = 'button';
+          cardBtn.className = 'swatch-card';
+          cardBtn.setAttribute('role', 'listitem');
+          cardBtn.title = `点击复制色值 ${sw.hex}`;
+
+          const chip = document.createElement('span');
+          chip.className = 'swatch-chip';
+          chip.style.backgroundColor = sw.hex;
+
+          const meta = document.createElement('div');
+          meta.className = 'swatch-meta';
+
+          const hexSpan = document.createElement('span');
+          hexSpan.className = 'swatch-hex';
+          hexSpan.textContent = sw.hex;
+
+          const ratioSpan = document.createElement('span');
+          ratioSpan.className = 'swatch-ratio';
+          ratioSpan.textContent = `${sw.ratio}%`;
+
+          meta.appendChild(hexSpan);
+          meta.appendChild(ratioSpan);
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'swatch-name';
+          nameSpan.textContent = sw.name;
+
+          cardBtn.appendChild(chip);
+          cardBtn.appendChild(meta);
+          cardBtn.appendChild(nameSpan);
+
+          const handleCopyHex = () => {
+            copyText(sw.hex, hexSpan, sw.hex);
+          };
+          segBtn.addEventListener('click', handleCopyHex);
+          cardBtn.addEventListener('click', handleCopyHex);
+
+          paletteSpectrum.appendChild(segBtn);
+          paletteGrid.appendChild(cardBtn);
+        });
+      }
+
+      function getColorPromptPhrase(shot) {
+        if (!shot || !shot.palette || !shot.palette.length) return '';
+        const topSwatches = shot.palette
+          .slice(0, 4)
+          .map((sw) => `${sw.name}(${sw.hex}, ${sw.ratio}%)`)
+          .join('、');
+        const note = (shot.colorNote || computeColorNoteFromSwatches(shot.palette)).replace(' —— ', '，');
+        return `电影色彩参考：${note.replace(/。$/, '')}；核心色卡：${topSwatches}`;
+      }
+
       function updateViewerContent() {
         const shot = viewerList[viewerIndex];
         if (!shot) return;
@@ -1779,6 +2506,7 @@
         viewerFilm.textContent = shot.film;
         viewerAnalysis.textContent = shot.analysis;
         copyBtn.textContent = '复制分析词';
+        renderPaletteSection(shot);
         renderPromptSection(shot);
 
         viewerTags.innerHTML = '';
@@ -1812,8 +2540,21 @@
         applyFilters();
       });
 
+      viewerImg.addEventListener('load', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot && (!shot.palette || shot.palette.length === 0)) {
+          const auto = extractPaletteFromImageElement(viewerImg);
+          if (auto) {
+            shot.palette = auto.palette;
+            shot.colorNote = auto.colorNote;
+            renderPaletteSection(shot);
+          }
+        }
+      });
+
       resetFilterBtn.addEventListener('click', () => {
         activeTag = '全部';
+        activeColorGroup = '';
         searchQuery = '';
         searchInput.value = '';
         searchClear.classList.remove('visible');
@@ -1843,6 +2584,21 @@
       copyBtn.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
         if (shot) copyText(shot.analysis, copyBtn, '复制分析词');
+      });
+
+      copyHexListBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot && shot.palette && shot.palette.length) {
+          const hexes = shot.palette.map((sw) => sw.hex).join(', ');
+          copyText(hexes, copyHexListBtn, '复制色值');
+        }
+      });
+
+      copyColorPromptBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot) {
+          copyText(getColorPromptPhrase(shot), copyColorPromptBtn, '复制色彩词');
+        }
       });
 
       copyPromptBtn.addEventListener('click', () => {

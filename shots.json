@@ -10,6 +10,39 @@
       "场景"
     ],
     "analysis": "电车内广角，红色长椅斜向构图，夕阳从车窗斜射，暖红座椅与窗外绿色田野冷暖对比，人物一坐一躺，地面大面积阴影，低饱和冷色前景。",
+    "palette": [
+      {
+        "hex": "#19181E",
+        "ratio": 57,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#405B5F",
+        "ratio": 18,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#772925",
+        "ratio": 8,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#294B6D",
+        "ratio": 8,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#4D7FA8",
+        "ratio": 5,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#AACCD7",
+        "ratio": 4,
+        "name": "冰青白"
+      }
+    ],
+    "colorNote": "冷暖对比 · 暗调高反差 · 柔和低饱和 —— 以冷炭黑（57%）与深青灰（18%）奠定主调，辅以暖绛红（8%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -28,6 +61,39 @@
       "场景"
     ],
     "analysis": "低角度仰拍，铁塔垂直居中偏右，日晕彩虹弧线横贯画面，太阳过曝眩光，人物剪影极小在右下角，天空占画面四分之三。",
+    "palette": [
+      {
+        "hex": "#5986B6",
+        "ratio": 30,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#79A8CB",
+        "ratio": 22,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#385B8B",
+        "ratio": 21,
+        "name": "深钢青蓝"
+      },
+      {
+        "hex": "#9AC6E7",
+        "ratio": 15,
+        "name": "浅晴空蓝"
+      },
+      {
+        "hex": "#C0E6FB",
+        "ratio": 10,
+        "name": "冰川浅蓝"
+      },
+      {
+        "hex": "#0D1614",
+        "ratio": 2,
+        "name": "深炭黑"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 自然适中饱和 —— 以钢青蓝（30%）为主导色，辅以深炭黑（2%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -46,6 +112,39 @@
       "场景"
     ],
     "analysis": "暮色广角，女孩背影前景右下，远处人群中景，山体与粉蓝渐变天空，风筝点缀天空，地面暗部占大半，剪影感。",
+    "palette": [
+      {
+        "hex": "#2C2927",
+        "ratio": 53,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#D7E2F8",
+        "ratio": 31,
+        "name": "冷雪白"
+      },
+      {
+        "hex": "#B7D1FA",
+        "ratio": 7,
+        "name": "冰川浅蓝"
+      },
+      {
+        "hex": "#3D3F4D",
+        "ratio": 4,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#97BEFD",
+        "ratio": 3,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#877D86",
+        "ratio": 2,
+        "name": "银青灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以暗岩灰（53%）与冷雪白（31%）奠定主调，辅以银青灰（2%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -64,6 +163,39 @@
       "情绪"
     ],
     "analysis": "日落逆光剪影，男孩侧脸特写右半幅，耳机轮廓，太阳低挂左方，电线杆纵深排列，天空蓝黄渐变，人物几乎全黑。",
+    "palette": [
+      {
+        "hex": "#12130D",
+        "ratio": 42,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#4C637D",
+        "ratio": 18,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#38331C",
+        "ratio": 14,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#A1A79E",
+        "ratio": 12,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#253F67",
+        "ratio": 10,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#C4B378",
+        "ratio": 4,
+        "name": "浅鹅黄"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 柔和低饱和 —— 以纯黑暗部（42%）与钢青蓝（18%）奠定主调，辅以浅鹅黄（4%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -82,6 +214,39 @@
       "场景"
     ],
     "analysis": "高空俯拍，铁塔钢架斜线构图，夜色暗部为主，女孩仰躺地面中央，白袜子是唯一亮点，压抑、孤独的俯视视角。",
+    "palette": [
+      {
+        "hex": "#0F1010",
+        "ratio": 88,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1C2229",
+        "ratio": 8,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#2B323A",
+        "ratio": 1,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#322623",
+        "ratio": 1,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#49413A",
+        "ratio": 1,
+        "name": "浅岩灰"
+      },
+      {
+        "hex": "#2F3F64",
+        "ratio": 1,
+        "name": "深靛蓝"
+      }
+    ],
+    "colorNote": "中性均衡 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（88%）与冷炭黑（8%）奠定主调，向深铁灰（1%）自然过渡。",
     "prompts": [
       {
         "label": "默认版本",
@@ -100,6 +265,39 @@
       "场景"
     ],
     "analysis": "夜景，巨大蓝色 LED 屏幕居中，荧光字“Lily Chou-Chou”，男孩背影剪影居下，屏幕噪点质感，冷蓝主调，人物渺小。",
+    "palette": [
+      {
+        "hex": "#1E3646",
+        "ratio": 49,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#0B0F11",
+        "ratio": 43,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2F4D6A",
+        "ratio": 5,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#506998",
+        "ratio": 1,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#98B5DF",
+        "ratio": 1,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#788DC1",
+        "ratio": 1,
+        "name": "深晴空蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 暗调高反差 · 低饱和克制 —— 以暗青灰（49%）与纯黑暗部（43%）奠定主调，辅以晴空蓝（1%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -118,6 +316,39 @@
       "场景"
     ],
     "analysis": "室内逆光，男孩蹲在钢琴旁，推拉门外强光直射，阳光在榻榻米上形成长条光斑，前景被褥杂乱，空气中有尘埃感，高光过曝。",
+    "palette": [
+      {
+        "hex": "#0F110F",
+        "ratio": 22,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2E2F31",
+        "ratio": 19,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#BCD7EC",
+        "ratio": 19,
+        "name": "冷雪白"
+      },
+      {
+        "hex": "#525358",
+        "ratio": 16,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#636F88",
+        "ratio": 12,
+        "name": "雾黛蓝"
+      },
+      {
+        "hex": "#91A3C3",
+        "ratio": 12,
+        "name": "晴空蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以纯黑暗部（22%）为主导色，辅以冷雪白（19%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -136,6 +367,39 @@
       "场景"
     ],
     "analysis": "俯视广角，绿色稻田占满画面，男孩白色衬衫小小站在中右，黑色小旗点缀，地平线倾斜，夏日正午高光，绿色饱和度极高。",
+    "palette": [
+      {
+        "hex": "#496A1F",
+        "ratio": 36,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#6B8D36",
+        "ratio": 25,
+        "name": "草木黄绿"
+      },
+      {
+        "hex": "#355217",
+        "ratio": 21,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#DEE3E2",
+        "ratio": 11,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#223511",
+        "ratio": 6,
+        "name": "暗墨绿"
+      },
+      {
+        "hex": "#627679",
+        "ratio": 1,
+        "name": "雾青灰"
+      }
+    ],
+    "colorNote": "自然绿调 · 强明暗反差 · 高饱和浓郁 —— 以浓郁翠绿（36%）与草木黄绿（25%）奠定主调，辅以柔白高光（11%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -154,6 +418,39 @@
       "场景"
     ],
     "analysis": "低角度仰拍，女孩仰头剪影居左，天空占八成，白色航迹云横贯画面，草丛前景右下，蓝色渐变，空旷感。",
+    "palette": [
+      {
+        "hex": "#BED6F9",
+        "ratio": 50,
+        "name": "冰川浅蓝"
+      },
+      {
+        "hex": "#4F88D6",
+        "ratio": 14,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#8FBCE8",
+        "ratio": 13,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#72A3DE",
+        "ratio": 11,
+        "name": "深晴空蓝"
+      },
+      {
+        "hex": "#192222",
+        "ratio": 9,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#406188",
+        "ratio": 3,
+        "name": "深钢青蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 高调明暗对比 · 自然适中饱和 —— 以冰川浅蓝（50%）与钢青蓝（14%）奠定主调，辅以深炭黑（9%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -172,6 +469,39 @@
       "运镜"
     ],
     "analysis": "荷兰角倾斜构图，车厢斜向，女孩坐左下，男孩站立拉吊环，窗外蓝天强光，车内暗部与窗外高亮对比，动态不安定感。",
+    "palette": [
+      {
+        "hex": "#282F30",
+        "ratio": 36,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#100D0F",
+        "ratio": 30,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3A4D54",
+        "ratio": 15,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#8FEDF6",
+        "ratio": 7,
+        "name": "浅冰青"
+      },
+      {
+        "hex": "#658188",
+        "ratio": 7,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#8BC2D6",
+        "ratio": 5,
+        "name": "晴空蓝"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 低饱和克制 —— 以暗岩灰（36%）与纯黑暗部（30%）奠定主调，辅以浅冰青（7%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -191,6 +521,39 @@
       "情绪"
     ],
     "analysis": "中长焦平视，双人背影居中偏左，白色虚线纵向延伸，阴天漫射光映出湿润柏油路冷蓝反光，暗红上衣与白衬衫呈低饱和冷暖对比。",
+    "palette": [
+      {
+        "hex": "#8EA9C3",
+        "ratio": 33,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#27262F",
+        "ratio": 20,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#7589A3",
+        "ratio": 16,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#57667F",
+        "ratio": 14,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#434D5F",
+        "ratio": 13,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#546695",
+        "ratio": 4,
+        "name": "深钢青蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 柔和低饱和 —— 以晴空蓝（33%）为主导色，辅以深钢青蓝（4%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -210,6 +573,39 @@
       "情绪"
     ],
     "analysis": "低角度仰拍，巨幅电子屏占满背景，左前景人物呈深色剪影，屏幕青蓝扫描线逆光勾勒轮廓，冷调高反差，布满横向像素纹理。",
+    "palette": [
+      {
+        "hex": "#305E7F",
+        "ratio": 31,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#5EAFE0",
+        "ratio": 20,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#4485B3",
+        "ratio": 17,
+        "name": "浅钢青蓝"
+      },
+      {
+        "hex": "#95DEF2",
+        "ratio": 12,
+        "name": "浅冰青"
+      },
+      {
+        "hex": "#243D57",
+        "ratio": 12,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#17202F",
+        "ratio": 8,
+        "name": "暗黛蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 自然适中饱和 —— 以钢青蓝（31%）为主导色，辅以暗黛蓝（8%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -229,6 +625,39 @@
       "情绪"
     ],
     "analysis": "中景平视，人物左立右坐对角分布，黑钢琴斜置中下，右侧门窗强逆光柔焦漫射，白领与乐谱高光晕染溢出，暗部呈低反差暖灰影调。",
+    "palette": [
+      {
+        "hex": "#160E09",
+        "ratio": 25,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2B261E",
+        "ratio": 23,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#71725E",
+        "ratio": 16,
+        "name": "雾橄榄灰"
+      },
+      {
+        "hex": "#A5AA9A",
+        "ratio": 14,
+        "name": "浅橄榄灰"
+      },
+      {
+        "hex": "#43463D",
+        "ratio": 13,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#D6E1E2",
+        "ratio": 9,
+        "name": "柔白高光"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以纯黑暗部（25%）为主导色，辅以柔白高光（9%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -248,6 +677,39 @@
       "场景"
     ],
     "analysis": "电车内超广角倾斜仰拍，两侧酒红长椅透视汇聚，左侧人物一立一坐，窗外青蓝天空与暗红座椅冷暖对比，右前景大面积暗部。",
+    "palette": [
+      {
+        "hex": "#1A1317",
+        "ratio": 45,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3A4448",
+        "ratio": 34,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#87F1FB",
+        "ratio": 10,
+        "name": "浅冰青"
+      },
+      {
+        "hex": "#A4BFBC",
+        "ratio": 5,
+        "name": "冰青白"
+      },
+      {
+        "hex": "#5784A5",
+        "ratio": 4,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#84323E",
+        "ratio": 2,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 低饱和克制 —— 以深炭黑（45%）与深铁灰（34%）奠定主调，辅以浅冰青（10%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -267,6 +729,39 @@
       "情绪"
     ],
     "analysis": "走廊贴地低机位一点透视，两侧墙面纵深引导至尽头暗部楼梯，人物靠坐左墙，上方冷白窗光侧逆照明，抛光地面映出清晰波纹倒影。",
+    "palette": [
+      {
+        "hex": "#504335",
+        "ratio": 38,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#746754",
+        "ratio": 21,
+        "name": "浅驼灰"
+      },
+      {
+        "hex": "#B4B08C",
+        "ratio": 13,
+        "name": "暖金黄"
+      },
+      {
+        "hex": "#96886E",
+        "ratio": 13,
+        "name": "雾驼灰"
+      },
+      {
+        "hex": "#BDCDC9",
+        "ratio": 10,
+        "name": "柔雾白"
+      },
+      {
+        "hex": "#21140E",
+        "ratio": 5,
+        "name": "暗褐灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 强明暗反差 · 柔和低饱和 —— 以深驼灰（38%）与浅驼灰（21%）奠定主调，辅以柔雾白（10%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -286,6 +781,39 @@
       "场景"
     ],
     "analysis": "稻田近景广角，地平线高置微倾，耳机少年背侧居右前景，左远景立黑旗，天空过曝漫射光，大面积鲜绿稻浪与纯白衣领色块对比。",
+    "palette": [
+      {
+        "hex": "#29500D",
+        "ratio": 33,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#467514",
+        "ratio": 18,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#11130E",
+        "ratio": 18,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#E2F0EC",
+        "ratio": 17,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#6D993A",
+        "ratio": 9,
+        "name": "鲜明草绿"
+      },
+      {
+        "hex": "#7792A6",
+        "ratio": 5,
+        "name": "雾黛蓝"
+      }
+    ],
+    "colorNote": "自然绿调 · 强明暗反差 · 高饱和浓郁 —— 以深墨绿（33%）为主导色，辅以柔白高光（17%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -305,6 +833,39 @@
       "情绪"
     ],
     "analysis": "俯拍极特写，双手居中对称构图，带字青苹果占视觉中心，深色格纹袖口框住主体，阴冷漫射柔光，低饱和暗部突出翠绿果皮。",
+    "palette": [
+      {
+        "hex": "#0F1111",
+        "ratio": 42,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1D2531",
+        "ratio": 19,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#513D44",
+        "ratio": 13,
+        "name": "深藕灰"
+      },
+      {
+        "hex": "#4D7E5B",
+        "ratio": 10,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#305538",
+        "ratio": 9,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#1B2E1C",
+        "ratio": 7,
+        "name": "暗苔灰"
+      }
+    ],
+    "colorNote": "中性均衡 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（42%）与暗黛蓝（19%）奠定主调，辅以浓郁翠绿（10%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -324,6 +885,39 @@
       "场景"
     ],
     "analysis": "田间全景平视，小路向右上纵深透视，白衣少女居左前景，蓝衣少年居右中景错位，阴雾天漫射柔光，远景白烟与青绿稻田冷调交织。",
+    "palette": [
+      {
+        "hex": "#526D3A",
+        "ratio": 35,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#DBE8F4",
+        "ratio": 24,
+        "name": "冷雪白"
+      },
+      {
+        "hex": "#757A6D",
+        "ratio": 24,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#A6B4B5",
+        "ratio": 7,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#454945",
+        "ratio": 7,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#191C15",
+        "ratio": 3,
+        "name": "深炭黑"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 柔和低饱和 —— 以浓郁翠绿（35%）与冷雪白（24%）奠定主调，辅以深炭黑（3%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -343,6 +937,39 @@
       "场景"
     ],
     "analysis": "电车内全景平视，过道与靠背座椅纵深构图，少女侧立中央举手抓吊环，右窗天光斜射地面反光，青灰冷调车厢与窗外虚化绿景对比。",
+    "palette": [
+      {
+        "hex": "#344451",
+        "ratio": 31,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#597173",
+        "ratio": 26,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#40514C",
+        "ratio": 20,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#7B989A",
+        "ratio": 11,
+        "name": "浅青灰"
+      },
+      {
+        "hex": "#D6F1E6",
+        "ratio": 6,
+        "name": "浅灰绿"
+      },
+      {
+        "hex": "#A5C5C4",
+        "ratio": 6,
+        "name": "冰青白"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以深黛蓝（31%）与雾青灰（26%）奠定主调，辅以浅灰绿（6%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -362,6 +989,39 @@
       "场景"
     ],
     "analysis": "站台微俯广角，月台铁轨单点透视，左前立柱遮挡，右侧银色列车微糊，白衣少女居中与右前背影少年交错，阴天低饱和漫射冷光。",
+    "palette": [
+      {
+        "hex": "#354135",
+        "ratio": 30,
+        "name": "深苔灰"
+      },
+      {
+        "hex": "#EBF6F8",
+        "ratio": 21,
+        "name": "高光纯白"
+      },
+      {
+        "hex": "#4C5F5C",
+        "ratio": 20,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#89A6B1",
+        "ratio": 13,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#667F80",
+        "ratio": 9,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#13120A",
+        "ratio": 7,
+        "name": "纯黑暗部"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以深苔灰（30%）为主导色，辅以雾青灰（13%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -381,6 +1041,39 @@
       "场景"
     ],
     "analysis": "站台微俯广角，两侧银灰红纹电车与黄色盲道向远端单点汇聚，居中少女朝镜头行走，阴天漫射顶光，低饱和冷灰银调。",
+    "palette": [
+      {
+        "hex": "#364237",
+        "ratio": 30,
+        "name": "深苔灰"
+      },
+      {
+        "hex": "#4C5D59",
+        "ratio": 23,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#EDF6F8",
+        "ratio": 21,
+        "name": "高光纯白"
+      },
+      {
+        "hex": "#667E83",
+        "ratio": 12,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#8EA9B3",
+        "ratio": 7,
+        "name": "浅青灰"
+      },
+      {
+        "hex": "#151109",
+        "ratio": 7,
+        "name": "纯黑暗部"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以深苔灰（30%）为主导色，辅以高光纯白（21%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -400,6 +1093,39 @@
       "场景"
     ],
     "analysis": "站台微俯广角，站台与铁轨向远端斜向汇聚，前后双人错落于中轴，两侧绿稻田与白空对比，阴天均匀漫射光，低饱和灰绿冷调。",
+    "palette": [
+      {
+        "hex": "#F3FBFD",
+        "ratio": 31,
+        "name": "高光纯白"
+      },
+      {
+        "hex": "#4D5E58",
+        "ratio": 24,
+        "name": "深苔灰"
+      },
+      {
+        "hex": "#344132",
+        "ratio": 23,
+        "name": "暗苔灰"
+      },
+      {
+        "hex": "#7C928E",
+        "ratio": 8,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#4C744E",
+        "ratio": 7,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#ACC6D0",
+        "ratio": 7,
+        "name": "冰青白"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 低饱和克制 —— 以高光纯白（31%）与深苔灰（24%）奠定主调，向暗苔灰（23%）自然过渡。",
     "prompts": [
       {
         "label": "默认版本",
@@ -419,6 +1145,39 @@
       "场景"
     ],
     "analysis": "公路平视三分构图，灰路、绿稻田与灰蓝天空水平分割，深青海报居中偏左与单车电线杆并列，阴天漫射光，青绿冷调对比。",
+    "palette": [
+      {
+        "hex": "#7B9DA7",
+        "ratio": 59,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#428128",
+        "ratio": 14,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#5A7363",
+        "ratio": 9,
+        "name": "雾苔灰"
+      },
+      {
+        "hex": "#1F4453",
+        "ratio": 8,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#214E1C",
+        "ratio": 5,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#172E19",
+        "ratio": 5,
+        "name": "暗墨绿"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 自然适中饱和 —— 以雾青灰（59%）与浓郁翠绿（14%）奠定主调，辅以暗墨绿（5%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -438,6 +1197,39 @@
       "配色"
     ],
     "analysis": "街巷贴地极低机位超广角跟拍，奔跑背影居中，抬起鞋底形成夸张近大远小透视，右侧烈日硬光投射斜长阴影与眩光，湛蓝天空高反差色调。",
+    "palette": [
+      {
+        "hex": "#1C1D19",
+        "ratio": 46,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#5E685A",
+        "ratio": 25,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#BCE4EA",
+        "ratio": 11,
+        "name": "冰青白"
+      },
+      {
+        "hex": "#88C8F5",
+        "ratio": 8,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#5388BD",
+        "ratio": 7,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#9ECD96",
+        "ratio": 3,
+        "name": "浅薄荷绿"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 低饱和克制 —— 以深炭黑（46%）与中调灰（25%）奠定主调，辅以晴空蓝（8%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
@@ -457,11 +1249,512 @@
       "场景"
     ],
     "analysis": "高机位俯拍遮挡构图，前景虚化菱形铁丝网覆盖全画幅，双轨铁道斜贯与横向公路十字交汇，阴天漫射光，灰褐碎石与绿田低饱和对比。",
+    "palette": [
+      {
+        "hex": "#403E34",
+        "ratio": 29,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#2F281B",
+        "ratio": 22,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#515751",
+        "ratio": 18,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#6D7C7C",
+        "ratio": 14,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#415030",
+        "ratio": 9,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#54793C",
+        "ratio": 8,
+        "name": "浓郁翠绿"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 低饱和克制 —— 以暗岩灰（29%）为主导色，辅以浓郁翠绿（8%）形成层次对比。",
     "prompts": [
       {
         "label": "默认版本",
         "zh": "日本千禧年青春电影剧照，天桥高机位俯拍中远景镜头，前景被大面积浅景深虚化的生锈菱形金属铁丝网遮挡覆盖全画幅，透过网眼俯视下方乡间双线铁道平交道口，两条泛光铁轨自中上方向右下角斜向纵贯并与横向柏油马路十字交汇，道口设有黄黑条纹栏杆与信号灯，左侧路边站着两名等候的学生，左上角可见日式灰瓦民居，右侧道口处一名骑自行车的少年背着大幅长方形海报板正驶过铁轨，右上角延伸着大片绿色稻田，阴天柔和漫射自然光，灰褐碎石道床与翠绿农田构成低饱和冷绿灰褐配色，千禧年高清DV数码胶片颗粒质感，16:9宽画幅",
         "en": "Early 2000s Japanese youth cinema still, high-angle elevated medium-long shot looking down from an overpass entirely through an out-of-focus foreground diamond-mesh rusted wire fence, framing a rural double-track railway level crossing below where gleaming steel tracks cut diagonally across a horizontal asphalt road with yellow-and-black striped crossing gates and a signal light, two students waiting on the left roadside near a traditional grey-tiled Japanese house in the upper left, a teenager riding a bicycle while carrying a large rectangular poster board across the tracks on the right, lush green rice paddies in the upper right background, soft diffused overcast daylight, desaturated earthy brown ballast, cool grey asphalt, and muted green color palette, early 2000s HD DV digital film grain texture, 16:9 widescreen"
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/26-xue-di-yang-wo.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "贴地水平侧拍大特写，人物仰卧横贯画面中下部，侧面朝上居中偏右，双唇微启直视上方；阴天漫射柔光无硬影，左下纯黑大衣与冰蓝雪地背景形成强烈冷调明暗对比。",
+    "palette": [
+      {
+        "hex": "#8EB7FB",
+        "ratio": 38,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#0B0E16",
+        "ratio": 20,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#232330",
+        "ratio": 16,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#5B4E58",
+        "ratio": 9,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#6E6B87",
+        "ratio": 9,
+        "name": "雾黛蓝"
+      },
+      {
+        "hex": "#353850",
+        "ratio": 8,
+        "name": "深黛蓝"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 自然适中饱和 —— 以晴空蓝（38%）与纯黑暗部（20%）奠定主调，辅以雾黛蓝（9%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。贴地水平侧拍大特写，东亚年轻女性穿黑呢大衣仰卧雪地横贯下部，棕发散落细雪、戴珍珠耳钉，侧面朝上微张双唇凝视上方。阴天漫射柔光低反差肤质，冰蓝虚化雪地与黑衣冷调明暗对比，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, ground-level horizontal profile close-up. A young East Asian woman in a black wool coat lies flat on her back in snow across the lower frame, shoulder-length brown hair with bangs and coat dusted with tiny snowflakes, wearing a small pearl stud earring, face in profile turned upward with slightly parted lips gazing up. Shadowless overcast winter skylight and snow bounce fill, low skin contrast against deep black coat and clean ice-blue snow background, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/27-po-dao-qi-xing.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "长焦正面跟拍全景，弯曲坡道向前景延伸，双人居中偏右并排骑行，右者头套纸袋；左杆右树框景，左侧低角度夕阳斜射，路面投下斜长树影，草坡与人物呈浓郁暖金橙调。",
+    "palette": [
+      {
+        "hex": "#83501F",
+        "ratio": 26,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#A15917",
+        "ratio": 24,
+        "name": "浅暖砖橙"
+      },
+      {
+        "hex": "#6D482C",
+        "ratio": 23,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#644719",
+        "ratio": 13,
+        "name": "琥珀金"
+      },
+      {
+        "hex": "#C36D15",
+        "ratio": 8,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#3A291B",
+        "ratio": 6,
+        "name": "暗驼灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 中低明度 · 高饱和浓郁 —— 以暖砖橙（26%）为主导色，辅以暗驼灰（6%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。长焦正面全景，弯曲坡道配黄绿草坡与左杆右树框景，两名东亚少年居中偏右并排骑车，左穿深色校服外伸左臂，右穿水手服头套牛皮纸袋。左侧低角度夕阳拉出斜长树影，暖金琥珀色调，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, telephoto frontal wide tracking shot on a curving downhill road flanked by grassy slopes, left utility poles, and right tree trunk. Two East Asian students cycle side by side right of center: boy in dark blazer uniform extending his left arm, girl in white sailor uniform riding a woven-basket bike with a brown kraft paper bag over her head. Low left sunset light casts long road shadows, warm golden-amber palette, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/28-zhi-dai-dan-che.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "长焦平视中全景正面跟拍，双人骑行左右并列，左者俯身握把头套破洞纸袋，右者直身侧头向左注视；浅景深虚化黄绿草坡，左侧低角度夕阳强侧光勾勒暖金高光与暗部反差。",
+    "palette": [
+      {
+        "hex": "#8A5014",
+        "ratio": 27,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#674022",
+        "ratio": 21,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#6D4513",
+        "ratio": 20,
+        "name": "深暖砖橙"
+      },
+      {
+        "hex": "#A3610D",
+        "ratio": 18,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#3F2215",
+        "ratio": 8,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#DA7D1A",
+        "ratio": 6,
+        "name": "浅夕阳金橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 中低明度 · 高饱和浓郁 —— 以暖砖橙（27%）为主导色，辅以浅夕阳金橙（6%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。长焦正面中全景跟拍，东亚少年少女并排骑单车，左穿深色西装俯身握弯把头套破洞牛皮纸袋，右穿白水手服长发骑藤筐车侧头左望。浅景深虚化草坡，左侧夕阳强侧光勾勒暖金明暗对比，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, telephoto eye-level frontal medium-full tracking shot. Two East Asian teenage students cycle side by side on a sloped road: boy on left in dark blazer uniform leaning over drop handlebars wearing a crumpled kraft paper bag with a torn hole over his head; long-haired girl on right in white sailor uniform on a woven-basket bike looking left at him. Shallow focus blurs golden-green hillside, strong low left sunset side-light, warm amber contrast, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/29-xue-yuan-bei-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视大远景居中对称构图，平坦雪原占画面下三分之一，连绵雪山横亘中上部；极小红衣背影居中伫立，底部脚印纵深引导，左侧低角度晨光拉出细长投影并染亮粉紫山脊。",
+    "palette": [
+      {
+        "hex": "#7D7692",
+        "ratio": 48,
+        "name": "雾紫灰"
+      },
+      {
+        "hex": "#65607B",
+        "ratio": 28,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#514F66",
+        "ratio": 18,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#756880",
+        "ratio": 3,
+        "name": "深紫灰"
+      },
+      {
+        "hex": "#413F4D",
+        "ratio": 2,
+        "name": "浓黛蓝"
+      },
+      {
+        "hex": "#4C3440",
+        "ratio": 1,
+        "name": "深藕灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 柔和低饱和 —— 以雾紫灰（48%）与深黛蓝（28%）奠定主调，向暗黛蓝（18%）自然过渡。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。平视大远景对称构图，平坦雪原占下三分之一，底部脚印引向中央穿砖红大衣与深色长裙的极小人物背影。巍峨雪山横亘淡紫晨空下，左侧低角度晨光拉出细长投影并染亮山脊，清冷紫灰调，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, symmetrical eye-level extreme wide shot. Vast flat snowfield fills the lower third with footprints leading to a tiny solitary rear-view figure standing dead center in a muted brick-red coat and dark long skirt, hands near mouth. Towering snow-capped mountain peaks span the upper two-thirds beneath a pale lavender dawn sky. Low left morning light casts a long thin shadow on snow and catches pink alpenglow on ridges, cool violet-blue palette, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/30-shu-jia-bai-lian.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "室内平视中全景空镜，多列深棕书架向右前景纵深错落，左后明窗框住浅绿木门，白纱帘自左上向中央斜扬；窗外强日光过曝晕染，地板映出光斑，白帘与暗部书架反差鲜明。",
+    "palette": [
+      {
+        "hex": "#2C2220",
+        "ratio": 27,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#4B3D36",
+        "ratio": 20,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#6C6461",
+        "ratio": 20,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#A0A39B",
+        "ratio": 18,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#D4EBEA",
+        "ratio": 8,
+        "name": "冰青白"
+      },
+      {
+        "hex": "#B3CFE7",
+        "ratio": 7,
+        "name": "冷雪白"
+      }
+    ],
+    "colorNote": "偏冷色调 · 强明暗反差 · 低饱和克制 —— 以深炭黑（27%）为主导色，辅以冰青白（8%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。室内平视中全景空镜，无人图书馆多列深棕木书架满载书籍向右前纵深错落，左后敞开方窗框住斑驳浅绿木门，纯白纱帘被风向中央斜扬。窗外强日光高光晕染，暖木地板映出光斑与暗影，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level medium-wide empty interior shot of a quiet school library with no people. Tall dark walnut bookshelves packed with books recede in staggered perspective from right foreground to midground across warm parquet flooring. An open bright window at back-left frames a weathered pale mint-green wooden double door while a translucent white sheer curtain billows diagonally upward toward center. Strong natural daylight blooms with soft window halation, casting warm floor highlights against dark shelves, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/31-shu-shi-ni-guang.png",
+    "tags": [
+      "光影",
+      "构图",
+      "场景",
+      "情绪"
+    ],
+    "analysis": "图书室中景平视，两侧木书架对称框式构图，大窗白纱帘居中，强逆光产生大面积柔雾眩光，人物一坐一立侧面递物呈半剪影，窗面冷白高光与室内暖褐暗部冷暖对比。",
+    "palette": [
+      {
+        "hex": "#736A6D",
+        "ratio": 33,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#564B50",
+        "ratio": 18,
+        "name": "深中调灰"
+      },
+      {
+        "hex": "#C9CCE9",
+        "ratio": 15,
+        "name": "冷雪白"
+      },
+      {
+        "hex": "#8B858F",
+        "ratio": 15,
+        "name": "银青灰"
+      },
+      {
+        "hex": "#ABA7BA",
+        "ratio": 12,
+        "name": "浅黛蓝"
+      },
+      {
+        "hex": "#E4F2FB",
+        "ratio": 7,
+        "name": "高光纯白"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中高明度 · 低饱和克制 —— 以中调灰（33%）为主导色，辅以高光纯白（7%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。图书室平视中景，两侧木书架框景，大窗垂挂半透明白帘，深色制服少女坐于台前，少年站立俯身递书，窗外强逆光形成雾化眩光与银白轮廓光，半剪影暗部，冷白高光配低饱和暖褐阴影，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level medium shot in a wooden school library. Wooden bookshelves frame both sides around a wide window hung with translucent white curtains. A teenage girl in a dark uniform sits in profile at a wooden desk on the left while a tall boy in a dark blazer leans forward handing her a thin book. Strong diffused backlighting creates dreamy veiling flare, silver rim light, and dark silhouettes, balancing cool bluish-white highlights against muted brown shadows, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/32-chuang-bian-du-shu.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "窗边中近景平视，白纱帘、浅墙与深褐木书架纵向三分构图，少年倚墙低头双手捧书，左窗侧逆光勾勒发耳亮边，冷白透光纱帘与深色校服木架形成明暗冷暖对比。",
+    "palette": [
+      {
+        "hex": "#3D3636",
+        "ratio": 36,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#E0EEFC",
+        "ratio": 26,
+        "name": "冷雪白"
+      },
+      {
+        "hex": "#A3A0BF",
+        "ratio": 13,
+        "name": "暮色蓝紫"
+      },
+      {
+        "hex": "#CFD5F7",
+        "ratio": 10,
+        "name": "冰川浅蓝"
+      },
+      {
+        "hex": "#5D4C4B",
+        "ratio": 8,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#7C766F",
+        "ratio": 7,
+        "name": "中调灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以暗岩灰（36%）与冷雪白（26%）奠定主调，辅以暮色蓝紫（13%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。窗边平视中近景，左侧大幅半透明白纱帘透光，右侧深褐木书架陈列旧书，少年穿深蓝西装校服白衬衫倚靠墙角，低头双手捧读平装书，左窗侧逆光勾亮发耳并漫射柔光，冷白高光配暖褐暗部，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level medium close-up by a library window in vertical three-part composition. Billowing translucent white curtains fill the left half while a dark wooden bookshelf with old volumes frames the right edge. Leaning in the pale wall niche, a teenage boy in a navy blazer, white shirt, and dark tie bows his head reading an open paperback in both hands. Daylight side-backlighting rims his ear and hair, contrasting cool bluish-white curtain glow against deep brown shadows, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/33-xue-zhong-yang-tou.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "情绪"
+    ],
+    "analysis": "雪地户外侧面特写，人物居右仰头闭目，颈颌呈斜向构图，左侧灰蓝天空与虚化枯树大面积留白，阴天漫射顶光极柔和低反差，统一冷蓝调中深色短发与黑衣散落细雪。",
+    "palette": [
+      {
+        "hex": "#99B3F7",
+        "ratio": 48,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#1E1F28",
+        "ratio": 20,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#737187",
+        "ratio": 10,
+        "name": "雾黛蓝"
+      },
+      {
+        "hex": "#8291BE",
+        "ratio": 10,
+        "name": "深晴空蓝"
+      },
+      {
+        "hex": "#3D3D51",
+        "ratio": 6,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#5C525D",
+        "ratio": 6,
+        "name": "冷铅灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 自然适中饱和 —— 以晴空蓝（48%）与冷炭黑（20%）奠定主调，辅以雾黛蓝（10%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。冬日户外纯侧面特写，穿黑冬衣的短发女子居画面右侧，向后仰头闭目微启双唇，深褐短发与衣领散落细碎白雪，左侧大面积留白配虚化枯树影，阴天漫射顶光柔和低反差，清冷冰蓝色调，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level profile close-up outdoors in winter snow. Positioned on the right half, a young woman with short dark brown hair and a black coat tilts her head back toward the sky with eyes closed and lips slightly parted, fine snow crystals dusted across her hair. Generous negative space fills the left side with blurred bare trees against an overcast periwinkle sky. Diffused ambient top light creates ultra-soft low-contrast monochromatic ice-blue tones, 2.35:1 widescreen."
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "film": "《情书》（Love Letter，1995，岩井俊二）",
+    "image": "images/34-bai-lian-ning-shi.png",
+    "tags": [
+      "光影",
+      "构图",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "图书室窗边中近景平视，左侧纯白亮帘与右侧深棕书架纵向分割画幅，少年居墙角双手捧书微颔抬眼直视镜头，强日光侧逆光擦亮右颊发耳，左亮右暗大光比兼冷暖对比。",
+    "palette": [
+      {
+        "hex": "#F0EBF1",
+        "ratio": 34,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#695148",
+        "ratio": 29,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#463E3E",
+        "ratio": 13,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#917E6C",
+        "ratio": 11,
+        "name": "雾驼灰"
+      },
+      {
+        "hex": "#D9CCE1",
+        "ratio": 9,
+        "name": "淡紫灰"
+      },
+      {
+        "hex": "#B2A4A1",
+        "ratio": 4,
+        "name": "浅云灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 强明暗反差 · 低饱和克制 —— 以柔白高光（34%）与深褐灰（29%）奠定主调，辅以浅云灰（4%）形成层次对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代日本电影，35mm胶片摄影质感，柔和自然高光晕染与细腻颗粒。窗边中近景，左侧白纱帘受日光直射透亮，右侧深棕木书架收束，穿深蓝西装校服的少年倚靠暖墙角，双手捧书于胸前，微低头抬眼直视镜头，左窗侧逆光擦亮右颊发耳，左亮右暗冷暖对比，2.35:1宽银幕电影画幅。",
+        "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level medium close-up beside a sunlit library window. Radiant translucent white curtains fill the left half, balanced against a dark brown wooden bookshelf and book spines on the right. Leaning in the warm cream wall niche, a teenage boy in a navy blazer, white shirt, and dark green tie holds an open paperback at chest height, chin tucked while looking up directly at the camera. Bright window side-backlighting rims his cheek and hair, 2.35:1 widescreen."
       }
     ]
   }

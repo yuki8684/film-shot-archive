@@ -6,8 +6,8 @@
 
 ```text
 film-shot-archive/
-├── index.html      # 网站界面、交互与提示词在线编辑逻辑
-├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、多条生成提示词）
+├── index.html      # 网站界面、镜头色卡解析与提示词在线编辑逻辑
+├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、色卡数据、多条生成提示词）
 └── images/         # 镜头原图文件夹（按 01、02…… 编号存放）
 ```
 
@@ -23,6 +23,11 @@ film-shot-archive/
     "image": "images/11-xin-jing-tou.jpg",
     "tags": ["构图", "光影"],
     "analysis": "构图与光影客观拆解……",
+    "palette": [
+      { "hex": "#161B22", "ratio": 42, "name": "冷炭黑" },
+      { "hex": "#405B5F", "ratio": 24, "name": "深青灰" }
+    ],
+    "colorNote": "冷暖对比 · 低明度暗调 · 柔和低饱和 —— 以冷炭黑与深青灰奠定主调。",
     "prompts": [
       {
         "label": "默认版本",
@@ -37,6 +42,8 @@ film-shot-archive/
     ]
   }
 ```
+
+> 说明：`palette` 与 `colorNote` 为选填字段；若手动添加新镜头时省略这两个字段，网页加载图片时会自动提取 6 色色卡并生成色彩解析。
 
 ## 在线编辑与同步提示词
 
