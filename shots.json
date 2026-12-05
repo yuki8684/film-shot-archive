@@ -1757,5 +1757,940 @@
         "en": "1990s Japanese cinema 35mm film still, soft natural halation and fine film grain, eye-level medium close-up beside a sunlit library window. Radiant translucent white curtains fill the left half, balanced against a dark brown wooden bookshelf and book spines on the right. Leaning in the warm cream wall niche, a teenage boy in a navy blazer, white shirt, and dark green tie holds an open paperback at chest height, chin tucked while looking up directly at the camera. Bright window side-backlighting rims his cheek and hair, 2.35:1 widescreen."
       }
     ]
+  },
+  {
+    "id": "35",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/35-an-ying-wei-tuo.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "面部大特写置于画面左中，背景为无细节的纯黑，人物只占左半幅、右侧大面积留黑；单一顶光从额头上方压下，只照亮额头、眉骨与鼻梁，眼窝沉入深阴影，光比极大，面部明暗交界线硬，黑场占比超过六成，肤色被压成暗褐色调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国剧情片剧照，胶片质感，纯黑背景前的中年男子面部大特写，人物居左、右侧大面积纯黑留白，单一顶光从额头上方垂直压下，只照亮额头、眉骨与鼻梁，眼窝深陷于浓重阴影，眼球几乎不可见，极大光比，面部明暗交界线锐利，黑西装白衬衫黑领带，肤色压暗呈深褐色，整体欠曝两档，浓重胶片颗粒，16:9宽画幅",
+        "en": "Cinematic still from a 1970s American crime drama, film grain texture, extreme close-up of a middle-aged man's face against a pure black background, subject placed left of frame with vast negative black space on the right, a single hard top light pressing down from above the forehead, illuminating only the brow ridge and nose bridge while the eye sockets sink into deep shadow, extreme lighting ratio, sharp shadow edge on the face, black suit, white shirt and black tie, skin tones pushed down to dark umber, underexposed by two stops, heavy film grain, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#070809",
+        "ratio": 77,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#271C19",
+        "ratio": 7,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#49332A",
+        "ratio": 5,
+        "name": "暗褐灰"
+      },
+      {
+        "hex": "#B5837C",
+        "ratio": 4,
+        "name": "珊瑚红"
+      },
+      {
+        "hex": "#79564F",
+        "ratio": 4,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#D3C0BF",
+        "ratio": 3,
+        "name": "暖粉白"
+      }
+    ],
+    "colorNote": "偏暖色调 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（77%）与深炭黑（7%）奠定主调，辅以暖粉白（3%）形成层次对比。"
+  },
+  {
+    "id": "36",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/36-pian-chang-jia-dao.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "略低角度远景，两侧高耸外墙与空中连廊构成单点透视夹道构图。中景偏左骑车男子迎面驶来，远景中央西装礼帽男子提包背向走远，硬日光打亮右侧暖米黄墙面，左侧墙体与地面沉入灰褐阴影。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片质感，低角度远景。复古制片厂两侧高墙与空中连廊构成单点透视夹道，中景偏左戴鸭舌帽男子骑车迎面驶来，远景中央穿灰西装戴礼帽男子提包背向远去，硬朗日光打亮右侧米黄墙面，左侧墙体与地面落入深灰阴影，米黄与灰褐复古色调，16:9宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, low-angle wide shot down a narrow 1940s studio alley between towering stucco soundstage walls with an overhead concrete bridge forming strong one-point perspective. A man in a flat cap and brown jacket rides a bicycle toward the camera on the left, while a distant man in a grey suit and fedora walks away carrying a briefcase at center. Harsh sunlight brightens the warm ochre right wall against cool grey shadows on the left, muted vintage palette, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#3A3129",
+        "ratio": 35,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#150E0C",
+        "ratio": 24,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#5E5245",
+        "ratio": 23,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#9A886E",
+        "ratio": 8,
+        "name": "雾驼灰"
+      },
+      {
+        "hex": "#E2E9F2",
+        "ratio": 7,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#B2B1A5",
+        "ratio": 3,
+        "name": "柔雾白"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以暗驼灰（35%）与纯黑暗部（24%）奠定主调，辅以柔白高光（7%）形成层次对比。"
+  },
+  {
+    "id": "37",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/37-jie-tou-ju-zi.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "近乎垂直的俯拍全景，湿润沥青路面占满画幅并呈对角线分割：左下是路缘与下水井盖，右上是翻倒的水果摊与木桶；数十颗橙色橘子散落在深灰路面上成为唯一暖色亮点群；阴天漫射光无方向阴影，整体压成蓝灰暗调，倒地者贴在画面下缘车头上只露半身。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国剧情片剧照，近乎垂直的高空俯拍，雨后湿润的深灰沥青街道占满画面并呈对角线分割，右上翻倒的水果摊、木桶与木箱，数十颗橙色橘子散落在路面成为唯一暖色亮点，左下路缘与铁格栅下水口，两名黑衣男子站在街心，下缘一辆黑色轿车车头、一名男子倒伏其上只露半身，阴天漫射光无方向阴影，整体蓝灰压暗色调，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1970s American crime drama, near-vertical overhead shot looking straight down on a wet asphalt street filling the whole frame in a diagonal split, an overturned fruit cart with wooden barrels and crates in the upper right, dozens of bright oranges scattered across the dark grey road as the only warm accents, a kerb and iron drainage grate at lower left, two men in dark coats standing mid-street, the nose of a black car at the bottom edge with a man slumped over it half out of frame, flat overcast diffuse light with no directional shadow, desaturated blue-grey grade, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#15110B",
+        "ratio": 48,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2F3132",
+        "ratio": 43,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#412C1E",
+        "ratio": 4,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#5B5858",
+        "ratio": 3,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#66402A",
+        "ratio": 1,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#8E644C",
+        "ratio": 1,
+        "name": "浅暖棕褐"
+      }
+    ],
+    "colorNote": "中性均衡 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（48%）与暗岩灰（43%）奠定主调，辅以浅暖棕褐（1%）形成层次对比。"
+  },
+  {
+    "id": "38",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/38-chang-zhuo-hui-yi.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视全景，反光长会议桌自右下向左上呈对角线纵深构图。十余名西装男子围坐或侍立两侧，右侧站立者手势发言。吊灯与壁灯投射暖黄顶光，人物眼窝与暗部沉入浓黑，呈高反差琥珀棕黑调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片质感，平视全景。古典会议室抛光红木长桌呈对角线延伸，十余名穿复古西装的中老年男子围坐或侍立两侧，右侧一名西装男子站立张手发言，后墙绘有巨幅蒸汽火车风景壁画，吊灯与壁灯投下暖金顶光，浓黑暗部高反差油画棕黑配色，1.85:1电影宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, eye-level wide shot of a dim boardroom where a polished mahogany table recedes diagonally from lower right to upper left, set with glassware and ashtrays. Over a dozen older men in 1940s tailored suits sit around the table or stand along the walls, while one man on the right stands gesturing mid-speech. Overhead brass chandelier and wall sconces cast dramatic warm amber top light with deep chiaroscuro shadows before a large vintage locomotive landscape mural, rich sepia-black palette, 1.85:1 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0A0B0A",
+        "ratio": 58,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#30231B",
+        "ratio": 24,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#503928",
+        "ratio": 11,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#6E4B31",
+        "ratio": 4,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#926542",
+        "ratio": 2,
+        "name": "浅暖棕褐"
+      },
+      {
+        "hex": "#C39877",
+        "ratio": 1,
+        "name": "浅驼橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（58%）与暗驼灰（24%）奠定主调，辅以浅驼橙（1%）形成层次对比。"
+  },
+  {
+    "id": "39",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/39-lu-wei-hei-che.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "横向三段式风景远景构图：上段为无云青蓝天，中段是金黄芦苇带，下段为深色泥地；黑色轿车停在中段偏左的芦苇缺口处、只占画面宽度四分之一，远景左上方塑像极小；低角度夕阳侧光把芦苇照成金红、车身压成纯黑剪影，右侧人物半隐芦苇丛中仅露轮廓。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国剧情片剧照，黄昏荒原风景大远景，画面横向分三段：上方无云的青蓝色天空、中段金黄色芦苇带、下段深色泥泞空地，一辆1940年代黑色轿车停在芦苇缺口处只占画面四分之一，远景左上方自由女神像小小矗立，低角度夕阳侧光把芦苇照成金红色，车身压成纯黑剪影，一名男子半隐在右侧芦苇丛中只露轮廓，环境远大于人物，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1970s American crime drama, wide landscape shot at dusk built in three horizontal bands: clear cyan-blue sky above, a belt of golden reeds in the middle, dark muddy ground below, a black 1940s sedan parked in a gap in the reeds occupying only a quarter of the frame width, the Statue of Liberty tiny on the horizon at upper left, low raking sunset side light turning the reeds copper-gold while the car falls to a pure black silhouette, a man's figure half-hidden in the reeds at right, landscape overwhelming the human presence, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#5A7885",
+        "ratio": 31,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#5F4535",
+        "ratio": 21,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#40322B",
+        "ratio": 21,
+        "name": "暗褐灰"
+      },
+      {
+        "hex": "#251E1B",
+        "ratio": 13,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#78553E",
+        "ratio": 9,
+        "name": "浅暖棕褐"
+      },
+      {
+        "hex": "#5B5A58",
+        "ratio": 5,
+        "name": "中调灰"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 柔和低饱和 —— 以雾青灰（31%）为主导色，向暗褐灰（21%）自然过渡。"
+  },
+  {
+    "id": "40",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/40-shu-fang-men-kuang.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中景，前景两侧失焦门框构成画中画遮挡构图。居中偏右的白衬衫背带男子被三名深色西装男子半围拢，顶侧柔光提亮主体，左后百叶窗透出暖黄逆光条纹，暗部大面积欠曝呈浓重棕黑调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片颗粒质感，平视中景。前景两侧失焦木门框形成竖向框式构图，深色护墙板书房内，穿白衬衫系背带灰领带的黑发青年居中偏右，被三名深色西装男子半围拢握手，低照度顶侧光提亮白衫，左后百叶窗透出暖黄逆光，高反差棕黑暗调配色，16:9宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, eye-level medium shot framed between out-of-focus dark wooden doorframes on both sides. Inside a paneled study, a young dark-haired man in a white shirt, suspenders, and grey tie stands right of center, shaking hands while surrounded by three men in dark suits. Low-key overhead side light highlights the white shirt while deep underexposed shadows fill the room, warm amber stripes glowing through wooden venetian blinds behind, rich dark brown chiaroscuro palette, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0B0502",
+        "ratio": 54,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2A190D",
+        "ratio": 41,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#473E3C",
+        "ratio": 2,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#6F6765",
+        "ratio": 1,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#5F4A39",
+        "ratio": 1,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#939092",
+        "ratio": 1,
+        "name": "浅云灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（54%）与暗驼灰（41%）奠定主调，辅以浅云灰（1%）形成层次对比。"
+  },
+  {
+    "id": "41",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/41-men-nei-wen-shou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视机位，前景两侧虚化门框构成框中框纵深构图。门内左侧西装背影遮挡，右部中心白衣背带青年微低头，黑西装老者躬身亲吻其手背。采用顶侧低调布光与百叶窗透光，呈浓郁琥珀暗褐色调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片35mm胶片静帧，中景平视框中框构图，透过前景虚化深色木门框向书房内观看。右侧白衬衫配灰背带的黑发青年微低头站立，身前谢顶黑西装老者弯腰亲吻其手背，左侧黑西装背影伫立，最右棕西装男子旁观。百叶窗透暖金光，顶侧低调光配深琥珀暗部，2.20:1宽银幕电影画幅。",
+        "en": "1970s American crime drama 35mm film still, eye-level medium shot framed through an out-of-focus dark wooden doorway in both foreground sides. Inside a dimly lit wood-paneled study, a young dark-haired man in a white dress shirt and grey suspenders stands on the right as a balding older man in a black suit bows deeply to kiss his hand, flanked by a dark-suited back view on the left and a man in a brown suit at far right. Golden light pierces Venetian blinds under moody overhead chiaroscuro lighting, amber-brown shadows, 2.20:1 widescreen aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0D0C03",
+        "ratio": 57,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3C2309",
+        "ratio": 36,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#3B2B1B",
+        "ratio": 4,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#7C634D",
+        "ratio": 1,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#683711",
+        "ratio": 1,
+        "name": "红棕褐"
+      },
+      {
+        "hex": "#B19984",
+        "ratio": 1,
+        "name": "雾驼灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 暗调高反差 · 柔和低饱和 —— 以纯黑暗部（57%）与深赭褐（36%）奠定主调，辅以雾驼灰（1%）形成层次对比。"
+  },
+  {
+    "id": "42",
+    "film": "《教父》（The Godfather，1972，弗朗西斯·福特·科波拉）",
+    "image": "images/42-ceng-die-men-dong.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "平视纵深构图，焦点落于远景。左前景金发女子侧脸大幅失焦占据左半画幅，右侧由拱门与房门层叠框出书房，白衬衫背带男子独立桌前，顶侧光与百叶窗暖逆光局部照明，整体呈低照度暖棕暗调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片质感，平视纵深构图，焦点落于远景。左前景穿米色衬衫的金发女子侧脸大幅失焦虚化，右侧透过昏暗拱门与房门框，可见远景书房内穿白衬衫背带的黑发男子立于书桌前望向门外，左后百叶窗透出暖黄逆光，低照度暖棕暗调配色，16:9宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, split-depth composition with sharp focus on the distant background. In the close left foreground, a blonde woman in a beige blouse stands in soft out-of-focus profile looking downward, occupying half the frame. On the right, nested dark hallway archways and a study doorway frame a young dark-haired man in a white shirt and suspenders standing alone before a mahogany desk, illuminated by soft overhead light and warm amber venetian blind backlight, muted warm brown low-key palette, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#110A06",
+        "ratio": 45,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#38271B",
+        "ratio": 27,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#584537",
+        "ratio": 15,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#523724",
+        "ratio": 7,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#736055",
+        "ratio": 4,
+        "name": "浅驼灰"
+      },
+      {
+        "hex": "#785540",
+        "ratio": 2,
+        "name": "暖棕褐"
+      }
+    ],
+    "colorNote": "暖调主导 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（45%）与暗驼灰（27%）奠定主调，辅以浅驼灰（4%）形成层次对比。"
+  },
+  {
+    "id": "43",
+    "film": "《教父2》（The Godfather Part II，1974，弗朗西斯·福特·科波拉）",
+    "image": "images/43-men-hou-kui-shi.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "大特写平视机位，采用垂直遮挡分割构图：左侧三分之一为青灰色门框，精准切分主体面部中轴，仅在中左区露出单侧眉眼与棕衣领口，右侧大面积留黑。侧前暖光勾勒肤色与眼神光，明暗光比强烈。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片35mm胶片静帧，大特写平视镜头，左侧三分之一被青灰色木门边缘垂直遮挡，门缝右侧仅露出棕色短发青年男子的半张脸，单眼凝视前方，穿深棕色毛呢翻领大衣与条纹衬衫。右半部沉入纯黑虚化暗部，侧前暖柔光打亮肤色与眼神光，高反差低调布光，2.20:1宽银幕电影画幅。",
+        "en": "1970s American crime drama 35mm film still, tight eye-level close-up using stark vertical occlusion framing. A muted slate-green wooden doorframe occupies the left third of the image, slicing cleanly down the center of a young brown-haired man's face so only one dark eye, cheekbone, striped collar, and dark brown wool overcoat lapel appear right of the edge. The entire right half dissolves into pitch-black out-of-focus negative space. Warm directional key light illuminates his exposed skin and sharp catchlight against deep chiaroscuro shadows, rich analog grain, 2.20:1 widescreen aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#070608",
+        "ratio": 51,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1E2823",
+        "ratio": 35,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#2E1B10",
+        "ratio": 4,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#503113",
+        "ratio": 4,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#BA7F40",
+        "ratio": 3,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#8D5116",
+        "ratio": 3,
+        "name": "暖砖橙"
+      }
+    ],
+    "colorNote": "偏暖色调 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（51%）与深炭黑（35%）奠定主调，辅以夕阳金橙（3%）形成层次对比。"
+  },
+  {
+    "id": "44",
+    "film": "《教父2》（The Godfather Part II，1974，弗朗西斯·福特·科波拉）",
+    "image": "images/44-ge-chuang-xue-jing.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "室内向窗外平视全景，黑色枝纹格窗分割画幅，前景书桌欠曝呈纯黑剪影。窗外漫射天光映亮白桦雪地，偏左穿灰大衣黑礼帽男子垂首立于覆雪红玩具车旁，右上暖橙灯罩与室外冷白鲜红反差强烈。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片质感，从暗室向窗外平视全景。黑色树枝纹落地格窗构成网格构图，前景书桌呈纯黑剪影，右上悬暖橙灯罩。窗外白桦林积雪皑皑，偏左穿灰大衣戴黑礼帽的男子低头立于覆雪红色玩具跑车旁，阴天冷白漫射光与室内浓黑高反差冷暖配色，1.85:1电影宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, eye-level wide shot looking out from a pitch-dark study through a large decorative branch-patterned black window grid. Foreground desk objects form pure black silhouettes beneath a warm amber lampshade at top right. Outside in diffuse overcast winter daylight, deep snow covers birch trees and black sedans, while a man in a grey overcoat and black fedora stands left of center gazing down at a snow-covered red toy convertible, stark contrast of cold white, crimson, and dark interior, 1.85:1 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#060505",
+        "ratio": 47,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#686A73",
+        "ratio": 15,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#25262B",
+        "ratio": 13,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#45444D",
+        "ratio": 12,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#B6C8CC",
+        "ratio": 10,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#4E1507",
+        "ratio": 3,
+        "name": "暗绯红"
+      }
+    ],
+    "colorNote": "偏冷色调 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（47%）与冷铅灰（15%）奠定主调，辅以暗绯红（3%）形成层次对比。"
+  },
+  {
+    "id": "45",
+    "film": "《教父2》（The Godfather Part II，1974，弗朗西斯·福特·科波拉）",
+    "image": "images/45-hu-mian-chui-diao.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "远景平视机位，水平三分构图分割晚霞、远山与开阔湖面。小船与两名戴帽持竿男子置于右下视觉重心。采用黄昏自然逆光照明，人物与船体呈高反差纯黑剪影，冷青水面与天际暖橙霞光形成冷暖互补。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片35mm胶片静帧，远景平视构图，深青蓝色微澜湖面右下方停泊带尾挂马达的小艇，两名戴礼帽穿深色外套男子坐船持竿垂钓。远景横亘深蓝山脉，天际透出橙金晚霞与灰紫云层，黄昏强逆光将人物与船身压成纯黑剪影，冷暖色调高反差对比，1.85:1宽画幅。",
+        "en": "1970s American crime drama 35mm film still, wide eye-level shot across a vast dark slate-blue rippling lake at dusk. Positioned in the lower right foreground, two men wearing fedoras and dark heavy coats sit in a small aluminum motorboat holding thin fishing rods. Continuous dark mountain silhouettes stretch across the upper background beneath a glowing amber-orange sunset sky with grey clouds. Strong natural backlighting renders the boat and figures in high-contrast black silhouette, pairing cool cyan-blue water with warm golden horizon reflections, fine film grain, 1.85:1 widescreen aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#465960",
+        "ratio": 46,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#273747",
+        "ratio": 33,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#090A0E",
+        "ratio": 8,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#FBBE77",
+        "ratio": 6,
+        "name": "暖杏橙"
+      },
+      {
+        "hex": "#968882",
+        "ratio": 4,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#D39F7C",
+        "ratio": 3,
+        "name": "浅驼橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 柔和低饱和 —— 以深青灰（46%）与暗黛蓝（33%）奠定主调，辅以暖杏橙（6%）形成层次对比。"
+  },
+  {
+    "id": "46",
+    "film": "《教父2》（The Godfather Part II，1974，弗朗西斯·福特·科波拉）",
+    "image": "images/46-hu-shang-xiao-chuan.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "极远景横向三层构图：上半幅是层层堆积的铅灰色云层，中段一道粉橙色暮光带压在远山剪影之上，下半幅是深蓝湖面；小船只占画面右下角不到二十分之一，船上两人为纯黑剪影；日落后余晖自然光，无人工光源，呈蓝灰至粉霞的暮色渐变。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国剧情片剧照，黄昏湖面极远景，画面横向分三层：上半幅层层堆积的铅灰色云层，中段一道粉橙色暮光压在远山剪影之上，下半幅深蓝色湖面波光粼粼，右下角一条小小的机动渔船只占画面二十分之一，船上两人是纯黑剪影，日落后余晖自然光，蓝灰到粉霞的暮色渐变，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1970s American crime drama, extreme wide shot of a lake at dusk in three horizontal layers: heavy leaden-grey clouds filling the upper half, a band of pink-orange afterglow resting on a silhouetted mountain ridge, deep blue rippling water below, a tiny motor fishing boat at the lower right occupying barely a twentieth of the frame with two figures aboard in pure black silhouette, natural post-sunset light, a dusk gradient from blue-grey to rose, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#3F465B",
+        "ratio": 34,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#272E3E",
+        "ratio": 26,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#565C78",
+        "ratio": 19,
+        "name": "浅黛蓝"
+      },
+      {
+        "hex": "#7D7490",
+        "ratio": 10,
+        "name": "雾紫灰"
+      },
+      {
+        "hex": "#B194A7",
+        "ratio": 6,
+        "name": "雾藕灰"
+      },
+      {
+        "hex": "#E9C1BB",
+        "ratio": 5,
+        "name": "暖粉白"
+      }
+    ],
+    "colorNote": "清冷基调 · 中低明度 · 柔和低饱和 —— 以深黛蓝（34%）与暗黛蓝（26%）奠定主调，辅以暖粉白（5%）形成层次对比。"
+  },
+  {
+    "id": "47",
+    "film": "《教父2》（The Godfather Part II，1974，弗朗西斯·福特·科波拉）",
+    "image": "images/47-can-zhuo-du-zuo.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "平视中全景，白桌布长餐桌自左下向中央纵深延伸，前景椅背呈剪影遮挡。右侧浅色西装男子侧身独坐托腮吸烟，柔和顶光提亮桌面与衣背，后景门洞百叶窗透出暖橙逆光，四周墙面沉入暖棕暗调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1970年代美国犯罪片剧照，35mm胶片质感，平视中全景。昏暗复古餐厅内，铺白桌布的凌乱长餐桌纵深延伸，前景木椅背呈黑色剪影。穿米色西装的黑发青年独自侧坐桌右托腮吸烟，柔和顶光打亮桌布餐具与西装，后景门洞百叶窗透出暖金逆光，怀旧琥珀暖棕暗调配色，1.85:1电影宽画幅。",
+        "en": "Cinematic still from a 1970s American crime drama, 35mm film grain texture, eye-level medium-wide shot inside a dim 1940s dining room. A long table with a white tablecloth cluttered with stacked plates, bread, and glass decanters recedes toward center, framed by a carved chair silhouette in the foreground. A young dark-haired man in a cream suit sits alone in profile on the right, leaning forward smoking a cigarette. Soft top light brightens the table while warm amber light glows through distant wooden venetian blinds, nostalgic warm sepia palette, 1.85:1 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1F1A16",
+        "ratio": 65,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#39291F",
+        "ratio": 15,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#5C402D",
+        "ratio": 8,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#CCA589",
+        "ratio": 5,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#865B3E",
+        "ratio": 4,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#AF7C57",
+        "ratio": 3,
+        "name": "深驼橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 暗调高反差 · 低饱和克制 —— 以深炭黑（65%）与暗驼灰（15%）奠定主调，辅以浅驼橙（5%）形成层次对比。"
+  },
+  {
+    "id": "48",
+    "film": "《教父3》（The Godfather Part III，1990，弗朗西斯·福特·科波拉）",
+    "image": "images/48-jiao-tang-yi-shi.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "严格中轴对称的教堂内景全景：中央走道自画面下缘直通祭坛，左右两排长椅与人群形成透视引导线，祭坛上方巨幅圣像居正中，两侧雕像龛位对称排列；光线来自祭坛两侧烛光与高窗弱光，整体压成暗褐金调，前景人群沉入近黑，仅祭坛区被暖光托起。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年美国剧情片剧照，哥特式教堂内部仪式全景，严格中轴对称构图，中央走道从画面下缘直通祭坛，两排长椅与会众形成透视引导线，祭坛上方复活基督巨像居正中、两侧圣像龛位对称排列，神职人员列于祭坛前，烛光与高窗弱光把祭坛区托成暖金色，前景人群沉入近黑，整体暗褐压暗，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1990 American crime drama, wide shot of a ceremony inside a Gothic church in strict central symmetry, the main aisle running from the bottom of the frame to the altar, rows of pews and congregation forming converging perspective lines, a large painting of the resurrected Christ centred above the altar flanked by symmetric statue niches, clergy lined across the altar steps, candlelight and faint high-window light lifting the altar into warm gold while the foreground congregation sinks to near black, dark umber grade, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#180F0E",
+        "ratio": 74,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3F221B",
+        "ratio": 17,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#57291A",
+        "ratio": 5,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#722D16",
+        "ratio": 2,
+        "name": "红棕褐"
+      },
+      {
+        "hex": "#8D706A",
+        "ratio": 1,
+        "name": "雾褐灰"
+      },
+      {
+        "hex": "#986148",
+        "ratio": 1,
+        "name": "暖棕褐"
+      }
+    ],
+    "colorNote": "偏暖色调 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（74%）与暗绯红（17%）奠定主调，辅以雾褐灰（1%）形成层次对比。"
+  },
+  {
+    "id": "49",
+    "film": "《教父3》（The Godfather Part III，1990，弗朗西斯·福特·科波拉）",
+    "image": "images/49-hong-hua-shu-xia.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "双人前后景中景构图：青年男子占左半幅前景、面部清晰，老者在其右后方半步处同样对焦，两人之间隔着一株开满红花的树，红色花簇在头顶与肩侧形成色彩帘幕；阴天漫射柔光均匀无硬影，远景左缘两株深绿柏树竖立，整体褐调中红花为最强高饱和色点。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年美国剧情片剧照，西西里户外双人中景，青年男子穿深色西装居左半幅前景、面部清晰，白发老者站在其右后方半步处同样对焦，两人身后一株开满红花的树把红色花簇铺在两人头顶与肩侧，远景左缘两株深绿柏树竖立，阴天柔和漫射光、面部无硬阴影，整体褐色调中红花为最强饱和点，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1990 American crime drama, outdoor medium two-shot in Sicily, a young man in a dark suit in sharp focus filling the left foreground, a white-haired elderly man standing half a step behind him at right also in focus, a tree covered in red blossom spreading its flowers above and between them like a curtain, two dark cypresses at the far left edge, soft overcast diffuse light with no hard shadows on the faces, an umber palette with the red blossom as the strongest saturation point, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1A1414",
+        "ratio": 38,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3B2B27",
+        "ratio": 35,
+        "name": "暗褐灰"
+      },
+      {
+        "hex": "#592B25",
+        "ratio": 14,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#F5E9D6",
+        "ratio": 6,
+        "name": "暖米白"
+      },
+      {
+        "hex": "#967B74",
+        "ratio": 5,
+        "name": "雾褐灰"
+      },
+      {
+        "hex": "#934D46",
+        "ratio": 2,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "偏暖色调 · 暗调高反差 · 低饱和克制 —— 以深炭黑（38%）与暗褐灰（35%）奠定主调，辅以暖米白（6%）形成层次对比。"
+  },
+  {
+    "id": "50",
+    "film": "《教父3》（The Godfather Part III，1990，弗朗西斯·福特·科波拉）",
+    "image": "images/50-ting-yuan-du-zuo.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "极远景大留白构图：斑驳旧宅立面占满上半幅与右半幅，中央前景是一口石砌水井，老人独坐左下角矮凳、手拄拐杖、身旁卧一小狗，人物仅占画面极小比例；黄昏低角度暖光斜打在土黄地面与墙面上，长影拉向右侧，整体呈暗赭褐色调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年美国剧情片剧照，西西里旧宅庭院极远景，斑驳剥落的老宅立面占满画面上半幅，中央前景一口石砌水井与几只石臼，左下角一名戴帽老人独坐矮凳、手拄拐杖、身旁一条小狗，人物只占画面极小比例，黄昏低角度暖光斜打在土黄地面与墙面、拉出长影，整体赭褐压暗色调，胶片质感，16:9宽画幅",
+        "en": "Cinematic still from a 1990 American crime drama, extreme wide shot of an old Sicilian villa courtyard, the weathered peeling façade filling the upper frame, a stone well and millstones at centre foreground, at the lower left an elderly man in a hat sitting alone on a small chair with a cane and a small dog beside him, the figure occupying a tiny fraction of the frame, low warm dusk light raking across the ochre ground and walls and throwing long shadows, dark ochre grade, film texture, 16:9 widescreen"
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#221818",
+        "ratio": 68,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#8F5644",
+        "ratio": 17,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#412D26",
+        "ratio": 7,
+        "name": "暗褐灰"
+      },
+      {
+        "hex": "#5B3B32",
+        "ratio": 5,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#E7C5A4",
+        "ratio": 2,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#C18F72",
+        "ratio": 1,
+        "name": "深驼橙"
+      }
+    ],
+    "colorNote": "偏暖色调 · 暗调高反差 · 柔和低饱和 —— 以深炭黑（68%）与暖棕褐（17%）奠定主调，辅以浅驼橙（2%）形成层次对比。"
+  },
+  {
+    "id": "51",
+    "film": "《落水狗》（Reservoir Dogs，1992，昆汀·塔伦蒂诺）",
+    "image": "images/51-san-ren-yang-pai.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "中近景极低机位广角仰拍，三名黑西装白衬衫男子呈放射状三角构图俯视镜头，左侧人物抬臂延伸纵向线条，右上后备箱盖与电线强化透视。晴天强逆光勾勒发丝亮边，黑白服饰与浅蓝天空高反差对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代美国独立犯罪片35mm胶片静帧，广角极低机位大仰角仰拍，三名穿黑西装白衬衫配松垮黑领带的男子并排俯视镜头，左侧男子高举右臂衣摆敞开，中间男子微抿嘴下视，右侧蓄胡男子前倾凝视。右上角露掀起的后备箱盖与交错电线，晴朗浅蓝天空强逆光勾勒发丝金边，2.35:1宽银幕电影画幅。",
+        "en": "1990s American independent crime film 35mm still, extreme low-angle wide-lens POV shot looking steeply upward at three men in black suits, white dress shirts, and loose black skinny ties staring down into the camera. The man on the left raises his right arm overhead with his jacket open, the tousled-haired man in the center smirks downward, and the goatee-wearing man on the right leans in tensely. An open metal car trunk lid juts from the top right corner against overhead power lines and a clear pale-blue sky, crisp daylight rim lighting, 2.35:1 widescreen aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0E0908",
+        "ratio": 38,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#9CABC7",
+        "ratio": 24,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#C1C9D4",
+        "ratio": 18,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#6B5F63",
+        "ratio": 8,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#39281F",
+        "ratio": 8,
+        "name": "暗褐灰"
+      },
+      {
+        "hex": "#694034",
+        "ratio": 4,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 低饱和克制 —— 以纯黑暗部（38%）与晴空蓝（24%）奠定主调，辅以暖绛红（4%）形成层次对比。"
+  },
+  {
+    "id": "52",
+    "film": "《落水狗》（Reservoir Dogs，1992，昆汀·塔伦蒂诺）",
+    "image": "images/52-cang-ku-dui-zhi.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "全景广角深焦平视，借仓库纵深构建三角构图：左前景紫蓝夹克侧背影、中景白衣老者与右侧黑西装男子举枪互指，右下卧地人影平衡重心。漫射顶光结合右侧自然光，灰绿空间点缀蓝紫与暗红色块。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代美国独立犯罪片35mm胶片静帧，广角深焦全景平视，破旧工业仓库内三人持枪互指：左前景蓝紫拼色夹克男子侧背向举枪指右，中景光头白衣老者双手举枪，右侧黑西装白衬衫男子单臂举枪回指，右下地面横躺黑衣人与暗红血迹。木梁悬垂铁链，顶光配右侧自然光，2.35:1宽银幕电影画幅。",
+        "en": "1990s American independent crime film 35mm still, deep-focus wide-angle full shot of a three-way armed standoff inside a cavernous rundown industrial warehouse. In the left foreground, a man in a purple-and-blue windbreaker stands in three-quarter back view aiming a pistol right; in the left-center midground, a bald older man in a white jacket aims forward; on the right, a man in a black suit points a handgun left beside a bloodied figure lying in dark crimson on the concrete floor. Exposed ceiling trusses, hanging chains, plastic sheeting, muted grey-green walls, diffused daylight, 2.35:1 widescreen aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#261D11",
+        "ratio": 27,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#38322E",
+        "ratio": 27,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#584F52",
+        "ratio": 24,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#0D0907",
+        "ratio": 19,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1A1F32",
+        "ratio": 2,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#463E6F",
+        "ratio": 1,
+        "name": "深靛紫"
+      }
+    ],
+    "colorNote": "暖调主导 · 低明度暗调 · 低饱和克制 —— 以暗驼灰（27%）为主导色，辅以深靛紫（1%）形成层次对比。"
   }
 ]
