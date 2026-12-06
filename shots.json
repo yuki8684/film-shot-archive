@@ -2692,5 +2692,2753 @@
       }
     ],
     "colorNote": "暖调主导 · 低明度暗调 · 低饱和克制 —— 以暗驼灰（27%）为主导色，辅以深靛紫（1%）形成层次对比。"
+  },
+  {
+    "id": "53",
+    "film": "《美国精神病人》（American Psycho，2000，玛丽·哈伦）",
+    "image": "images/53-lou-ti-jing-fu-pai.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "垂直顶拍远景，多层深木阶梯与白色栏杆向内收敛成螺旋几何框中框。底层浅灰平台受顶光提亮，白衣俯卧人体与电锯居中，外围阶梯沉入深暗阴影，米白、深褐与暗红构成高反差明暗及色点对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "2000年美国都市惊悚片35mm胶片摄影质感，垂直顶拍远景，多层深褐木楼梯与白色栏杆向内收束成几何框中框。底层浅灰平台俯卧白衣金发女性，一臂伸展，旁置金属电锯与暗红血泊。外围阶梯压暗带条形阴影，中心顶光提亮，高光比冷褐与深红配色，细腻颗粒，2.35:1宽银幕电影画幅。",
+        "en": "2000 American urban thriller 35mm film still, vertical top-down wide shot looking straight down a residential stairwell. Dark wooden stairs and white railings spiral inward into a geometric frame-within-a-frame. On the pale central landing, a blonde woman in a white satin slip lies face down with one arm extended beside a metallic chainsaw and dark red blood pool. Overhead light highlights the center while upper stairs drop into deep slatted shadows, high-contrast brown, gray, and crimson palette, fine film grain, 2.35:1 anamorphic widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#140D08",
+        "ratio": 40,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#281E16",
+        "ratio": 26,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#3C3830",
+        "ratio": 20,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#595654",
+        "ratio": 11,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#827F7D",
+        "ratio": 2,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#797A88",
+        "ratio": 1,
+        "name": "银青灰"
+      }
+    ],
+    "colorNote": "偏暖色调 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（40%）与暗驼灰（26%）奠定主调，辅以银青灰（1%）形成层次对比。"
+  },
+  {
+    "id": "54",
+    "film": "《美国精神病人》（American Psycho，2000，玛丽·哈伦）",
+    "image": "images/54-xue-mian-xi-zhuang.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "平视近景，棕发西装男性居画面中左并微向右转，浅景深虚化冷灰墙面与右侧黑框黑白挂画构成几何分割。右前侧光在湿润血迹表面勾出高光，左颊略暗，极简灰白基调与鲜红血面及红领带形成强烈色彩反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "2000年美国都市惊悚片35mm胶片摄影质感，平视近景，棕发白人男性居画面中左微向右望，穿深蓝条纹西装、白领蓝衬衫与红领带，面部沾满湿润鲜红血迹。浅景深背景为冷灰白墙与右侧虚化黑框黑白挂画。右前侧柔光在血面打出高光，冷灰黑白与鲜红强烈对比，2.35:1宽银幕电影画幅。",
+        "en": "2000 American urban thriller 35mm film still, eye-level close-up of a young man with tousled brown hair positioned slightly left of center, gazing right. He wears a navy pinstripe suit, white-collared blue shirt, and red patterned tie, his face smeared with glossy crimson blood. Shallow depth of field blurs a cool gray wall and a black-framed monochrome wall print on the right. Soft front-right lighting draws wet specular highlights across the face, stark contrast between cool monochrome tones and bright red, subtle film grain, 2.35:1 anamorphic widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#A1A2A5",
+        "ratio": 31,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#6D6A76",
+        "ratio": 30,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#0C0504",
+        "ratio": 22,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#39333E",
+        "ratio": 8,
+        "name": "暗紫灰"
+      },
+      {
+        "hex": "#431009",
+        "ratio": 6,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#92231B",
+        "ratio": 3,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 低饱和克制 —— 以浅云灰（31%）与冷铅灰（30%）奠定主调，辅以暖绛红（3%）形成层次对比。"
+  },
+  {
+    "id": "55",
+    "film": "《美国精神病人》（American Psycho，2000，玛丽·哈伦）",
+    "image": "images/55-sha-fa-dian-xue-jia.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "低机位广角全景，前景横卧深色西装躯体与皮鞋压住下缘形成纵深。中景血面黑西装男性居中坐于白布沙发点火，背景左门暗洞与黑白挂画构成几何平衡。均匀冷白漫射光强化黑白色块反差，局部血迹成红点。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "2000年美国都市惊悚片35mm胶片摄影质感，低机位广角全景。前景横卧深色西装躯体与皮鞋占下缘，右露血渍蓝衬衫。中景血面黑西装棕发男性居中坐于白布沙发，双手持打火机点雪茄。背景为冷灰白墙、敞开白门暗洞与黑白挂画。均匀冷白漫射光，黑白高反差配局部暗红，2.35:1宽银幕电影画幅。",
+        "en": "2000 American urban thriller 35mm film still, low-angle wide shot in a minimalist white living room. Across the bottom foreground, a body in a dark pinstripe suit with leather shoe soles lies horizontally beside a blood-spotted blue shirt. Centered in midground, a blood-streaked man in a dark suit sits on a white-draped sofa, lighting a cigar with a metal lighter. Cool white walls, a dark open doorway on the left, and a monochrome framed print behind. Even diffused cool lighting, stark black-and-white contrast with crimson accents, subtle film grain, 2.35:1 anamorphic widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#6A6561",
+        "ratio": 33,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#0D0807",
+        "ratio": 23,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#89807B",
+        "ratio": 18,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#2A201E",
+        "ratio": 10,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#4B433D",
+        "ratio": 9,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#A89F9C",
+        "ratio": 7,
+        "name": "亮云灰"
+      }
+    ],
+    "colorNote": "中性均衡 · 中低明度 · 低饱和克制 —— 以中调灰（33%）与纯黑暗部（23%）奠定主调，向浅云灰（18%）自然过渡。"
+  },
+  {
+    "id": "56",
+    "film": "《美国精神病人》（American Psycho，2000，玛丽·哈伦）",
+    "image": "images/56-zhe-dang-ban-lian.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "平视极浅景深特写，左下失焦前景物遮挡主体半脸，右侧垂直暗影压边收窄视觉通道。焦点锁定居中裸肩棕发男性的右脸与单眼，柔侧光塑形并叠映斜向冷蓝反光，暖肤、暗红与冷蓝暗部构成低饱和反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "2000年美国都市惊悚片35mm胶片摄影质感，平视极浅景深特写。左下由重度失焦的灰白与暗红前景物遮挡半脸，右侧垂直暗影压边。焦点锁定居中裸肩棕发男性的右脸与单眼，碎发垂落眼际直视镜头。柔和侧光叠映斜向冷蓝反光，暗调低饱和暖肤与冷蓝对比，细腻颗粒，2.35:1宽银幕电影画幅。",
+        "en": "2000 American urban thriller 35mm film still, eye-level ultra-shallow depth of field close-up. Heavily blurred dark, gray, and crimson foreground elements obscure the lower left, while vertical black shadows frame the right edge. Sharp focus isolates the right half of a bare-shouldered young man's face in the center, loose brown hair strands falling across his eye as he gazes straight ahead. Soft side lighting models the skin beneath a diagonal cool blue reflection across his brow and cheek, low-saturation warm skin against dark shadows, fine film grain, 2.35:1 anamorphic widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#302921",
+        "ratio": 32,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#0F0A06",
+        "ratio": 26,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#6C645A",
+        "ratio": 19,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#504640",
+        "ratio": 13,
+        "name": "浅岩灰"
+      },
+      {
+        "hex": "#363341",
+        "ratio": 7,
+        "name": "暗黛蓝"
+      },
+      {
+        "hex": "#2C0A05",
+        "ratio": 3,
+        "name": "暗绯红"
+      }
+    ],
+    "colorNote": "中性均衡 · 低明度暗调 · 低饱和克制 —— 以暗岩灰（32%）与纯黑暗部（26%）奠定主调，辅以中调灰（19%）形成层次对比。"
+  },
+  {
+    "id": "57",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/57-qing-guang-guan-tou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "室内平视近景，右侧冰箱门形成竖向冷蓝反光窄框，左下前景排布反光金属罐头顶盖。黑发男子居右低头持勺舀取罐头，后景厨房冷青绿荧光背光勾勒发丝与肩线，与暗暖低照度肤色形成色温对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与青绿荧光色偏。深夜窄小室内平视近景，右侧冰箱门边缘形成冷蓝反光竖框，左下前景排列金属罐头顶盖。黑发男子穿深色竖条纹衬衫居右低头持勺舀取凤梨罐头，暗处毛绒玩偶与冷绿厨房荧光背光勾勒发梢，浅景深，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy cyan-green fluorescent cast. Eye-level close-up in a dim narrow apartment at night, vertical fridge edge on the right catching cool blue reflections, tin can lids lined along the lower left foreground. A young dark-haired man in a dark striped shirt sits right with head lowered, holding a pineapple can and scooping with a spoon. Softly blurred green-lit kitchen doorway behind rims his hair against muted warm shadow skin tones, shallow depth of field, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#080E08",
+        "ratio": 78,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1A3321",
+        "ratio": 7,
+        "name": "暗墨绿"
+      },
+      {
+        "hex": "#6C9D82",
+        "ratio": 5,
+        "name": "鲜明草绿"
+      },
+      {
+        "hex": "#391814",
+        "ratio": 5,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#406B4D",
+        "ratio": 3,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#3E6875",
+        "ratio": 2,
+        "name": "青碧色"
+      }
+    ],
+    "colorNote": "中性均衡 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（78%）与暗墨绿（7%）奠定主调，辅以鲜明草绿（5%）形成层次对比。"
+  },
+  {
+    "id": "58",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/58-lan-tian-bai-chen-shan.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "低角度大幅仰拍远景，底部边缘压低纳入水泥天台矮墙与纵横电视天线。对角细晾衣绳悬挂居中偏左的肩章白衬衫，左上方低空客机斜向掠过并带轻微动态模糊，晴朗直射日光强化钴蓝晴空与白织物反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与高饱和色彩。极低角度仰拍天台远景，底端压低呈现斑驳水泥墙与纵横鱼骨电视天线。对角细晾衣绳悬挂居中偏左的肩章白短袖制服衬衫迎风微鼓，左上方绿条纹客机低空斜飞略带动态模糊，直射日光突显钴蓝晴空与白云，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, saturated analog colors. Extreme low-angle wide shot from a weathered urban rooftop, concrete parapets and tangled TV antennas lining the bottom edge. A diagonal dark clothesline spans the frame holding a single crisp white short-sleeve uniform shirt with dark epaulets gently billowed by wind. In the upper left, a green-striped airliner climbs low across a deep cobalt blue sky with subtle motion blur, fluffy low clouds, bright direct sunlight, wide-angle lens, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#367FA8",
+        "ratio": 28,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#0E518C",
+        "ratio": 27,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#146BA2",
+        "ratio": 22,
+        "name": "荧光钴蓝"
+      },
+      {
+        "hex": "#406980",
+        "ratio": 12,
+        "name": "深钢青蓝"
+      },
+      {
+        "hex": "#3B3B33",
+        "ratio": 8,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#C7CCC3",
+        "ratio": 3,
+        "name": "柔雾白"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 自然适中饱和 —— 以钢青蓝（28%）与深靛蓝（27%）奠定主调，辅以柔雾白（3%）形成层次对比。"
+  },
+  {
+    "id": "59",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/59-ge-wen-shan-nan-zi.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "室内平视中近景，浅景深虚化后景冷柜门与左侧红白商品货架。红蓝格纹衬衫男子居中偏左伏案垂目，底端露出三枚绿色调料瓶尖端作为前景。冷青绿荧光环境光笼罩背景，柔和顶前光在鼻梁与脸颊形成暖棕高光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与冷青绿荧光色偏。快餐店平视中近景，短黑发男子居中偏左，穿敞领卷袖红蓝白格纹衬衫，双肘支台垂目微扬嘴角，底端中央露出三只绿瓶嘴前景。背景大光圈虚化呈现浅绿框冷藏柜与彩色货架，冷绿环境光对比暖棕面部高光，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-green fluorescent tint. Eye-level medium close-up inside a late-night snack shop, a young short-haired man slightly left of center in an open-collar red, blue, and white plaid shirt with rolled sleeves, leaning forward with downcast eyes and a subtle smile. Tips of three green condiment bottles peek at bottom center. Bokeh-blurred pale green glass coolers and colorful shelves fill the background, cool fluorescent ambiance contrasting with warm facial highlights, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#8FABAB",
+        "ratio": 22,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#29292C",
+        "ratio": 19,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#4F838D",
+        "ratio": 18,
+        "name": "湖青色"
+      },
+      {
+        "hex": "#668A76",
+        "ratio": 17,
+        "name": "雾苔灰"
+      },
+      {
+        "hex": "#2B5466",
+        "ratio": 13,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#654241",
+        "ratio": 11,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "清冷基调 · 中间调 · 柔和低饱和 —— 以雾青灰（22%）为主导色，向湖青色（18%）自然过渡。"
+  },
+  {
+    "id": "60",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/60-po-dao-ben-pao.png",
+    "tags": [
+      "构图",
+      "运镜",
+      "场景",
+      "配色"
+    ],
+    "analysis": "高角度长焦俯拍中全景，前景底部以虚焦红白中文店铺招牌与铁杆形成横贯框景。灰白水泥坡道上，右侧蓝衣制服男子持帽奔跑带抽帧慢门虚影，左侧米色西装女子迎面下行，冷灰阴天散射光突显红蓝点缀色。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与抽帧慢门动态模糊。高角度长焦俯拍街道中全景，底部由虚焦白底红字与红底白字铁杆店铺招牌遮挡成前框。灰白水泥斜坡上，右侧浅蓝制服黑斜挎带男子拎帽奔跑带运动残影，左侧米色西装长发女子下行，阴天冷灰散射光，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, subtle step-printed slow-shutter motion blur. High-angle telephoto medium-wide shot down a steep gray concrete street, bottom foreground framed by out-of-focus red-and-white storefront signs on dark iron rods. On the right slope, a young man in a light blue short-sleeve uniform with black cross-strap and dark trousers sprints forward holding his cap with blurred limbs; on the left, a long-haired woman in a beige blazer walks downhill. Even overcast cool gray daylight, muted tones with red and blue accents, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#8B98A4",
+        "ratio": 58,
+        "name": "雾黛蓝"
+      },
+      {
+        "hex": "#646F7B",
+        "ratio": 14,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#B0B5B9",
+        "ratio": 11,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#3B454E",
+        "ratio": 7,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#693133",
+        "ratio": 6,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#181B1E",
+        "ratio": 4,
+        "name": "冷炭黑"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中间调 · 低饱和克制 —— 以雾黛蓝（58%）与深黛蓝（14%）奠定主调，辅以暖绛红（6%）形成层次对比。"
+  },
+  {
+    "id": "61",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/61-fan-ye-zhong-ling-yi.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "正面微偏角极特写，复古机械翻页钟铺满画幅。左侧纯黑窗口呈现带水平中缝的白色数字“01”，右侧白色壳面印黑色英文标识且边缘浅景深微虚，冷蓝青弱环境光与四周暗角强化极简几何明暗反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与深邃冷蓝青色调。极近正面微斜特写，复古白色机械翻页石英钟铺满画面：左侧纯黑矩形视窗显示巨大白色翻页数字“01”与水平中缝，右侧白壳印黑色英文字样与金属钉孔，浅景深边缘微虚，弱冷蓝环境光配柔和暗角，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, deep cool blue-cyan color cast. Extreme macro close-up filling the entire frame with a retro mechanical flip quartz clock. On the left, a matte black rectangular window displays bold white split-flap numerals reading 01 divided by a crisp horizontal seam; on the right, the smooth pale casing shows small dark printed lettering and a tiny metal pin hole, softly falling out of focus. Low-key cool blue ambient light with gentle vignetting, minimalist graphic contrast, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#010104",
+        "ratio": 45,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#266D88",
+        "ratio": 21,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#0B375F",
+        "ratio": 14,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#09253A",
+        "ratio": 10,
+        "name": "深夜蓝"
+      },
+      {
+        "hex": "#155171",
+        "ratio": 9,
+        "name": "浅靛蓝"
+      },
+      {
+        "hex": "#3F8C9C",
+        "ratio": 1,
+        "name": "湖青色"
+      }
+    ],
+    "colorNote": "清冷基调 · 低明度暗调 · 柔和低饱和 —— 以纯黑暗部（45%）与钢青蓝（21%）奠定主调，辅以深靛蓝（14%）形成层次对比。"
+  },
+  {
+    "id": "62",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/62-qing-lv-fu-ti.png",
+    "tags": [
+      "构图",
+      "运镜",
+      "光影",
+      "场景"
+    ],
+    "analysis": "夜间手持倾斜广角俯拍远景，具明显抽帧慢门运动拖影。两侧青绿廊柱、护栏与点状白灯形成深邃向心透视，右上虚焦荧光灯管斜切入画。中央扶梯上披米色外套的背影奔跑拖出虚影，冷青绿光主导暗夜空间。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒、强烈抽帧慢门拖影与青绿荧光色偏。深夜户外有盖半山自动扶梯内大幅左倾手持广角俯拍，两侧青绿金属廊柱、护栏与点状白地灯汇聚成隧道透视。右上虚焦冷白灯管斜切，中央披米色外套背影向上奔跑拖出重影，冷青绿顶灯主导暗夜，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy step-printed slow-shutter motion blur and intense cyan-green fluorescent tint. Dramatic Dutch-angle handheld wide shot along a covered outdoor urban escalator tunnel at night. Rows of dark teal-green columns, steel handrails, and dotted white step lights form strong converging lines. An out-of-focus white fluorescent tube slashes the upper right foreground while a blurred figure in a beige coat runs up the dark center leaving streaking trails, cold green lighting with tiny distant warm glow, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#06100F",
+        "ratio": 38,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#0C2426",
+        "ratio": 31,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#1A3949",
+        "ratio": 12,
+        "name": "浅青灰"
+      },
+      {
+        "hex": "#134149",
+        "ratio": 11,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#38667D",
+        "ratio": 5,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#99B8C7",
+        "ratio": 3,
+        "name": "亮青灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（38%）与暗青灰（31%）奠定主调，辅以亮青灰（3%）形成层次对比。"
+  },
+  {
+    "id": "63",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/63-sha-fa-chou-yan.png",
+    "tags": [
+      "构图",
+      "运镜",
+      "光影",
+      "配色"
+    ],
+    "analysis": "极端斜角浅景深近景，机位大幅旋转使棕色皮沙发斜贯右侧与后景。前景左下穿淡蓝肩章制服男子仰躺闭目叼烟，焦平面紧锁侧脸与上升白烟；后景躺卧女子完全虚化，暖黄壁面与冷蓝制服形成冷暖反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与暖黄冷蓝撞色。室内极端斜角浅景深近景，前景左下穿浅蓝黑肩章制服的年轻男子仰面侧躺闭目，嘴角叼燃着香烟，细白烟雾垂直升腾，焦平面锐利锁定面部高光。后景棕色皮沙发斜贯画面，躺卧的白衣短发女子极度虚化，暖黄室内灯光映照，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm tungsten indoor cast contrasting with cool uniform blue. Extreme Dutch-angle close-up with ultra-shallow depth of field inside a compact apartment. In the lower left foreground, a young man in a light blue shirt with black epaulets lies back with closed eyes and a lit cigarette between his lips, white smoke curling upward in sharp focus. Behind him, a brown leather sofa angles diagonally where a short-haired woman in white lies deeply blurred, warm yellow wall glow, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#121718",
+        "ratio": 36,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#33281D",
+        "ratio": 20,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#5C402D",
+        "ratio": 16,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#DEBB94",
+        "ratio": 10,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#415252",
+        "ratio": 9,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#8F7F68",
+        "ratio": 9,
+        "name": "雾驼灰"
+      }
+    ],
+    "colorNote": "暖调主导 · 强明暗反差 · 低饱和克制 —— 以深炭黑（36%）与暗驼灰（20%）奠定主调，辅以浅驼橙（10%）形成层次对比。"
+  },
+  {
+    "id": "64",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/64-kuai-can-dian-dian-hua.png",
+    "tags": [
+      "构图",
+      "光影",
+      "场景",
+      "情绪"
+    ],
+    "analysis": "快餐店平视浅景深近景，最左侧白瓷砖柱竖直切边。左半部浅米灰立领风衣男子侧背低头贴耳握持深棕色话筒，焦平面清晰；右半部背景大幅虚化，排布彩色挤酱瓶与柜台后店员，顶灯冷白荧光与暖木灯箱交织。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与冷暖荧光混合色偏。快餐店室内平视浅景深近景，最左侧贴边白瓷砖柱切边。左半部黑发年轻男子穿浅米灰立领风衣，侧背低头将深棕色老式话筒紧贴耳畔，侧脸与手指清晰。右半部背景虚化呈一排彩色挤酱瓶与白衣店员，顶灯冷白与暖黄交织，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, mixed fluorescent and warm tungsten tint. Eye-level close-up inside a retro Hong Kong snack shop, a narrow white tiled pillar framing the far left. On the left, a dark-haired young man in a pale beige collared trench coat turns slightly away, head bowed holding a dark brown vintage telephone receiver tightly to his ear in sharp focus. The right background melts into soft bokeh of colorful plastic sauce bottles on a steel counter and a white-shirted clerk behind, cool fluorescent and warm wood-grid ceiling lights, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#595A59",
+        "ratio": 29,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#1F2322",
+        "ratio": 27,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#938B8B",
+        "ratio": 24,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#5A4135",
+        "ratio": 9,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#DEDADE",
+        "ratio": 6,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#996445",
+        "ratio": 5,
+        "name": "暖棕褐"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以中调灰（29%）与深炭黑（27%）奠定主调，辅以柔白高光（6%）形成层次对比。"
+  },
+  {
+    "id": "65",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/65-kuai-can-gui-tai.png",
+    "tags": [
+      "构图",
+      "运镜",
+      "光影",
+      "场景"
+    ],
+    "analysis": "正面平视中全景，左侧黑板边框切边，横向玻璃柜台分割下景。左前方浅灰风衣男子捧红纸杯轮廓清晰偏暗，右后柜台内穿白衣店员端托盘移动呈现慢门拖影，木格栅暖调与高亮冷白灯箱在白瓷砖间形成色温分层。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒、局部慢门拖影与冷暖荧光分层。快餐店正面平视中全景，左侧黑板菜单切边，浅灰风衣红领带黑发男子倚台低头捧红纸杯，轮廓偏暗清晰。中右玻璃柜台摆满彩色酱瓶，白衣店员端托盘移动带明显残影，白瓷砖配蓝叶台扇与木格栅冷白灯箱，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, localized slow-shutter motion blur, mixed fluorescent and warm wood lighting. Front-facing eye-level medium-wide shot of a late-night takeaway counter, chalk menu board framing the left edge. Sharp and slightly shadowed on the left, a young man in a beige trench coat and red tie leans holding a red paper cup with straw. Across center-right, colorful sauce bottles top a glass counter while a white-shirted clerk moves behind with a metal tray in motion blur, white tile walls, desk fan, bright fluorescent panels in warm wooden ceiling grids, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#191B17",
+        "ratio": 26,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#7F888D",
+        "ratio": 21,
+        "name": "银青灰"
+      },
+      {
+        "hex": "#3B4A4C",
+        "ratio": 17,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#C2C6CC",
+        "ratio": 17,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#584D3E",
+        "ratio": 14,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#96633C",
+        "ratio": 5,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 低饱和克制 —— 以深炭黑（26%）为主导色，辅以夕阳金橙（5%）形成层次对比。"
+  },
+  {
+    "id": "66",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/66-jing-mian-shuang-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "室内框中框平视中景，左右虚焦白柜与货架压成窄竖框，中央竖镜斜切出双重镜像。镜内外同现白衬衫短发女子坐棕色皮沙发托腮望窗，右侧暖金窗光映亮黄墙与反光红砖地，冷灰前景与暖调内景反差鲜明。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁胶片颗粒与午后暖金窗光。公寓室内框中框平视中景，左右两侧大幅虚化的冷灰白冰箱门与货架夹出窄竖视窗。中央斜立穿衣镜分隔出双重对称镜像，短发白衬衫深蓝裤女子坐棕色皮沙发托腮望向亮窗，暖金日光映亮鹅黄墙壁与湿润反光暗红瓷砖及哑铃，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm golden afternoon window light contrasting with cool foreground shadows. Frame-within-a-frame eye-level medium shot peering into a compact apartment through a narrow gap flanked by heavily blurred white cabinet edges and shelf clutter. Inside, an angled tall mirror splits the room into doubled reflections of a short-haired woman in a white shirt and dark trousers sitting on a brown leather sofa, chin in hand gazing toward a sunlit latticed window. Warm daylight illuminates pale yellow walls, potted plants, a metal dumbbell, and glossy wet red floor tiles, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#787773",
+        "ratio": 45,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#21211E",
+        "ratio": 15,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3E4646",
+        "ratio": 13,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#A28464",
+        "ratio": 12,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#5D3C34",
+        "ratio": 11,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#F2DCC2",
+        "ratio": 4,
+        "name": "暖米白"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以浅云灰（45%）与深炭黑（15%）奠定主调，辅以暖米白（4%）形成层次对比。"
+  },
+  {
+    "id": "67",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/67-men-feng-sha-fa.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中全景，前景失焦蓝灰门框与中央竖向隔断形成双重框景。偏左浅蓝短袖男子侧立于橙绿花纹窗帘前，右侧短发白衣女子斜靠棕色沙发。米黄墙面与窗边暖光同前景冷暗部构成冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与暖黄冷蓝荧光色偏，平视中全景框构图。前景失焦蓝灰门框与中央竖缝切割公寓客厅，偏左浅蓝短袖男子立于橙绿热带花纹窗帘旁，右侧米黄墙前短发白T恤女子斜靠棕色沙发抬臂遮面，桌置报纸与水罐，窗边暖光与前景冷灰暗部冷暖对比鲜明，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm amber and cool blue-gray color cast, eye-level medium wide shot framed through a heavily blurred slate-blue doorframe and central vertical divider. Inside a cluttered apartment, a man in a light blue short-sleeve shirt stands near orange-green tropical floral curtains on the left, while a short-haired woman in a white t-shirt reclines on a brown sofa against a warm yellow wall on the right, newspapers on a foreground table, soft daylight at window edges, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#4F6267",
+        "ratio": 30,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#C89E6A",
+        "ratio": 20,
+        "name": "暖杏橙"
+      },
+      {
+        "hex": "#685037",
+        "ratio": 15,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#212319",
+        "ratio": 14,
+        "name": "暗橄榄灰"
+      },
+      {
+        "hex": "#273A3A",
+        "ratio": 13,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#A0673A",
+        "ratio": 8,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 柔和低饱和 —— 以深青灰（30%）为主导色，辅以暗橄榄灰（14%）形成层次对比。"
+  },
+  {
+    "id": "68",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/68-bian-li-dian-bei-ying.jpg",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中景，隔便利店玻璃拍摄，底部深黑窗台与右侧边框形成遮挡。偏左穿浅粉橙夹克的男子背对镜头，右臂斜伸握绿玻璃瓶。冷青白顶置荧光灯照亮后景冰柜与货架，与暖色外套、黄电话构成色温对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷青荧光色偏，平视中景隔窗构图。底部黑窗台与右边框构成遮挡，偏左短发男子穿浅粉橙夹克背对镜头，右臂斜伸握绿玻璃瓶。后景为冷饮冰柜、红色货架、杂志架与黄色公用电话，顶置冷白荧光灯管通明，冷青光与暖橙衣着对比鲜明，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-green fluorescent color cast, eye-level medium shot viewed through a convenience store glass window with a dark horizontal counter ledge and right frame edge in the foreground. Slightly left of center, a dark-haired man in a wrinkled peach-orange jacket stands with his back turned, right arm extended holding a green glass bottle. Bright overhead fluorescent tubes illuminate beverage coolers, red snack shelves, magazine racks, and a yellow payphone in the background, vivid cool-warm contrast, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#303E47",
+        "ratio": 23,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#7A9BB3",
+        "ratio": 21,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#0E1113",
+        "ratio": 19,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#48647A",
+        "ratio": 17,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#5D4139",
+        "ratio": 12,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#6C6340",
+        "ratio": 8,
+        "name": "琥珀金"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 柔和低饱和 —— 以深青灰（23%）为主导色，辅以琥珀金（8%）形成层次对比。"
+  },
+  {
+    "id": "69",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/69-xia-feng-gui-tai.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中近景，左右大面积深色与失焦竖柱构成极窄狭缝框景，结合过肩构图聚焦中景。前景虚化浅黄衬衫背影偏左，焦点落在后方浅蓝制服、黑肩章的前倾男子面部，旁置橙红酱汁瓶，顶侧光勾勒面部高光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷暗微青色偏，平视中近景狭缝过肩构图。左右深黑与失焦竖柱挤压出中央窄视窗，前景虚化浅黄衬衫背影偏左，焦点落在后方浅蓝制服、黑肩章短发男子微笑前倾的面庞，旁立金属柜台与橙红酱汁瓶，顶侧光带出柔和面部高光，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool dark fluorescent color cast, eye-level medium close-up with extreme dark vertical obstructions and blurred pillars squeezing the frame into a narrow central slit. Over the out-of-focus shoulder of a man in a pale yellow shirt in the lower-left foreground, sharp focus lands on a short-haired man in a light blue uniform shirt with black epaulets and dark tie leaning forward with a smile behind a stainless steel counter, an orange-red squeeze bottle beside him, soft overhead key light, shallow depth of field, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0E120F",
+        "ratio": 57,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2F424C",
+        "ratio": 20,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#938975",
+        "ratio": 10,
+        "name": "雾驼灰"
+      },
+      {
+        "hex": "#E6CEB4",
+        "ratio": 7,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#584B3C",
+        "ratio": 5,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#C1844E",
+        "ratio": 1,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（57%）与深青灰（20%）奠定主调，辅以浅驼橙（7%）形成层次对比。"
+  },
+  {
+    "id": "70",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/70-mo-bu-ce-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "配色"
+    ],
+    "analysis": "平视近景，采用极浅景深与前景过肩遮挡构图。右侧短发白衣女子的侧颈轮廓占据前景，左下角伸出握白布的手，偏左细白竖线切割画面。后景蓝制服坐姿男子重度虚化，冷青窗光在前景边缘勾出柔和逆光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷青蓝日光色偏，平视近景极浅景深构图。右侧前景为短发白T恤女子的后颈与低垂侧颜，左下角手握白抹布，偏左细白竖线切割画面。后景冷白窗光前蓝制服黑领带男子坐姿重度虚化，柔和冷调逆光勾勒前景轮廓，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-blue daylight color cast, eye-level close-up with ultra-shallow depth of field. In the right foreground, the sharp dark profile, ear, and neck of a short-haired woman in a white crew-neck t-shirt face away while a hand holding a white cloth enters from the lower left, sliced by a thin vertical white line. In the heavily blurred bright background, a seated man in a blue uniform shirt and black tie dissolves into soft bokeh, gentle cool backlighting along her silhouette, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1D4751",
+        "ratio": 33,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#212D2A",
+        "ratio": 19,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#54767D",
+        "ratio": 19,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#0F1515",
+        "ratio": 16,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#8BA4A5",
+        "ratio": 7,
+        "name": "浅青灰"
+      },
+      {
+        "hex": "#C5C6C0",
+        "ratio": 6,
+        "name": "柔雾白"
+      }
+    ],
+    "colorNote": "清冷基调 · 强明暗反差 · 低饱和克制 —— 以深青灰（33%）为主导色，辅以柔雾白（6%）形成层次对比。"
+  },
+  {
+    "id": "71",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/71-fu-ti-jing-xiang.png",
+    "tags": [
+      "构图",
+      "运镜",
+      "场景",
+      "配色"
+    ],
+    "analysis": "微俯中景，偏右竖向镜面边缘将画面一分为二，构成实像与倒影构图。左侧拥挤扶梯人群中穿黄碎花衬衫、戴墨镜的短发女子清晰，右侧金属反光面映出横向扭曲与运动模糊重影，户外冷调散射日光照明。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与户外冷青色偏，微俯中景镜像二分构图。竖向不锈钢反光墙将城市扶梯一分为二，左侧拥挤人群中短发戴墨镜、穿浅黄碎花衬衫背黑包的女子正面清晰，右侧反光面映出她与黄衣路人的横向扭曲与动态模糊重影，自然散射日光，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, slightly cool daylight color cast, slightly high-angle medium shot split vertically by a reflective metallic escalator wall. On the left, a short-haired woman wearing dark oval sunglasses, a pale yellow floral short-sleeve shirt, and a black shoulder bag stands crisp amidst a dense crowd of commuters descending an urban escalator. On the right, the wavy stainless-steel panel casts a horizontally stretched, motion-blurred reflection of her and a yellow-shirted passerby, diffused natural daylight, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#ABA29B",
+        "ratio": 26,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#41474E",
+        "ratio": 22,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#685C47",
+        "ratio": 20,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#1B2426",
+        "ratio": 15,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#717782",
+        "ratio": 14,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#B88A46",
+        "ratio": 3,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中间调 · 低饱和克制 —— 以浅云灰（26%）为主导色，辅以夕阳金橙（3%）形成层次对比。"
+  },
+  {
+    "id": "72",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/72-chu-chuang-yin-shui.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中近景，隔玻璃橱窗拍摄，顶框与左下大盆绿菜构成前景遮挡。偏左黄碎花衬衫短发女子呈右侧面，右手抵额、左手举杯饮水，背景为手写黑板。右侧冷青荧光反光斜切画面，与面光形成冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷青荧光色偏，平视中近景隔窗构图。顶框与左下大盆绿菜构成前景遮挡，偏左短发黄碎花衬衫女子呈右侧面，右手抵额左手举玻璃杯喝深色饮料，背景为彩色粉笔英文黑板菜单，右侧玻璃漫射冷青荧光斜向反光，暗部深邃，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-teal fluorescent color cast, eye-level medium close-up shot through a snack bar glass counter. Framed by a dark top bar and a large stainless bowl of chopped greens in the lower-left foreground, a short-haired woman in a pale yellow floral shirt sits in right profile resting her temple on her right hand while sipping dark liquid from a glass with her left, chalkboard menus with colorful English lettering behind her, misty cyan reflections across the right glass, deep shadows, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0F1E21",
+        "ratio": 36,
+        "name": "冷炭黑"
+      },
+      {
+        "hex": "#25444F",
+        "ratio": 35,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#2C332C",
+        "ratio": 15,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#477781",
+        "ratio": 8,
+        "name": "湖青色"
+      },
+      {
+        "hex": "#515750",
+        "ratio": 5,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#BFB2AC",
+        "ratio": 1,
+        "name": "柔雾白"
+      }
+    ],
+    "colorNote": "清冷基调 · 暗调高反差 · 低饱和克制 —— 以冷炭黑（36%）与深青灰（35%）奠定主调，辅以柔雾白（1%）形成层次对比。"
+  },
+  {
+    "id": "73",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/73-guan-tou-xiao-gou.png",
+    "tags": [
+      "光影",
+      "构图",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中近景，左下虚化成排罐头构成前景遮挡。中景左右对望构图，左侧暗台蹲坐垂耳犬，右侧条纹衬衫男子呈左侧面半剪影，手捧罐头持勺举食。后景白瓷砖墙受冷绿荧光逆光照亮，勾勒出人物与犬只轮廓。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷绿荧光色偏，平视中近景低调逆光构图。左下失焦金属罐头构成前景遮挡，昏暗厨房左侧台面蹲坐棕白垂耳犬，右侧深条纹衬衫男子呈左侧面半剪影，手端罐头持勺举起果块，后方白瓷砖墙与抽油烟机沐浴强冷绿荧光，逆光勾勒轮廓，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy emerald-green fluorescent color cast, eye-level low-key backlit medium close-up. Out-of-focus metallic tin cans line the lower-left foreground. Inside a dim narrow kitchen, a brown-and-white floppy-eared dog sits on the left counter facing a dark-haired man in a dark striped shirt in left-profile semi-silhouette on the right, holding an open can and lifting a spoonful of pale fruit. Intense cold green fluorescent light washes the white tiled wall and range hood behind them, carving crisp rim silhouettes, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0A0B07",
+        "ratio": 62,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#1A2219",
+        "ratio": 12,
+        "name": "暗苔灰"
+      },
+      {
+        "hex": "#2A4430",
+        "ratio": 8,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#6E9E7C",
+        "ratio": 7,
+        "name": "鲜明草绿"
+      },
+      {
+        "hex": "#507B5B",
+        "ratio": 7,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#97BFA8",
+        "ratio": 4,
+        "name": "浅薄荷绿"
+      }
+    ],
+    "colorNote": "中性均衡 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（62%）与暗苔灰（12%）奠定主调，辅以浅薄荷绿（4%）形成层次对比。"
+  },
+  {
+    "id": "74",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/74-shuang-ren-ce-lian.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "情绪"
+    ],
+    "analysis": "平视双人大特写，左右对称侧面对视配极浅景深。左侧男子右侧脸居焦平面，眉眼与皮肤纹理锐利；右侧短发女子左侧面重度虚化，虚实反差强烈。柔和散射光衬出微暖肤色，与冷青白背景形成色温对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷青白荧光色偏，平视双人侧脸大特写与极浅景深。左右对称构图，左侧黑发男子右侧面精准合焦，眉眼与皮肤纹理锐利；右侧短发女子左侧面微微前倾重度虚化，两人面庞紧邻，中缝虚化背景隐见红盖瓶与冷白光斑，柔和散射光呈现微暖肤色，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-white fluorescent color cast, eye-level extreme close-up with razor-thin depth of field. Symmetrical profile composition: on the left, a dark-haired man's right profile is in crisp focus showing natural skin texture and steady gaze; on the right, a short-haired woman's left profile leans close in heavy soft blur. Between their faces, a blurred red-capped bottle and pale bokeh appear in the background, soft diffused lighting rendering warm skin tones against cool grays, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#7B6964",
+        "ratio": 26,
+        "name": "雾褐灰"
+      },
+      {
+        "hex": "#111414",
+        "ratio": 24,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#4D443F",
+        "ratio": 23,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#4A5A66",
+        "ratio": 16,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#738799",
+        "ratio": 7,
+        "name": "雾黛蓝"
+      },
+      {
+        "hex": "#9FAABC",
+        "ratio": 4,
+        "name": "浅黛蓝"
+      }
+    ],
+    "colorNote": "偏冷色调 · 中低明度 · 低饱和克制 —— 以雾褐灰（26%）为主导色，辅以浅黛蓝（4%）形成层次对比。"
+  },
+  {
+    "id": "75",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/75-lv-qiang-men-ban.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "场景"
+    ],
+    "analysis": "平视中近景，偏左竖向门板分割前后双空间，浅景深拉开层次。右侧薄荷绿墙前穿多色条纹T恤的短发女子低眸合焦；左侧门后蓝制服男子扶门处于焦外，冷绿青前景与后方暖橘墙面、粉吊灯形成撞色。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与薄荷绿荧光色偏，平视中近景二分构图与浅景深。偏左灰白门板切割室内，右侧薄荷绿墙前短发穿多色横条纹T恤女子倚墙低眸合焦，左侧门后蓝制服男子扶门侧望虚化，后景见深青柜、暖橘墙与粉吊灯，冷暖撞色浓郁，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, mint-green fluorescent color cast, eye-level medium close-up split vertically by a light gray apartment door. In the right foreground, a short-haired woman in a multicolored horizontal striped t-shirt leans against a mint-green wall looking downward in sharp focus, soft side shadows on the wall. Behind the open door on the left, a man in a light blue uniform shirt and black tie stands out of focus by a teal cabinet beneath a warm orange wall and pink chandelier, vivid warm-cool color blocking, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#9BB2AD",
+        "ratio": 24,
+        "name": "浅青灰"
+      },
+      {
+        "hex": "#3A413C",
+        "ratio": 21,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#191B1C",
+        "ratio": 19,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#496175",
+        "ratio": 17,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#79594E",
+        "ratio": 10,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#5C8A76",
+        "ratio": 9,
+        "name": "浓郁翠绿"
+      }
+    ],
+    "colorNote": "清冷基调 · 中低明度 · 低饱和克制 —— 以浅青灰（24%）为主导色，向深炭黑（19%）自然过渡。"
+  },
+  {
+    "id": "76",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/76-hong-bei-tong-hua.png",
+    "tags": [
+      "构图",
+      "配色",
+      "光影",
+      "场景"
+    ],
+    "analysis": "平视中景，左半画幅被失焦银色饮料机与叠放红纸杯大面积遮挡。右侧焦平面内，卡其风衣红领带男子倚白瓷砖墙与金属柜台，持听筒朝左通话。冷白荧光照亮白砖与侧脸，鲜红前景与冷银暗部对比强烈。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁胶片颗粒与冷白荧光色偏，平视中景不对称遮挡构图。左半画幅被失焦银色方格饮料机与成摞鲜红纸杯占据，右侧焦平面内短发男子穿卡其风衣配红领带，背靠白瓷砖墙倚金属柜台，持黑听筒朝左通话，后景深暗，鲜红与冷银对比强烈，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool white fluorescent color cast, eye-level asymmetrical medium shot with heavy foreground obstruction. The entire left half is filled by an out-of-focus silver checkered soda dispenser with a bold red logo and stacked bright red paper cups. In sharp focus on the right, a dark-haired man in a beige trench coat, gray shirt, and red tie leans against a white tiled wall and stainless glass counter holding a black telephone handset to his ear facing left, deep dark backdrop behind him, striking red-and-silver contrast, 16:9 widescreen."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1D2022",
+        "ratio": 34,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3C5561",
+        "ratio": 26,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#ABB5BE",
+        "ratio": 17,
+        "name": "冷霜白"
+      },
+      {
+        "hex": "#748D99",
+        "ratio": 13,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#9E6762",
+        "ratio": 6,
+        "name": "珊瑚红"
+      },
+      {
+        "hex": "#9F3F38",
+        "ratio": 4,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 低饱和克制 —— 以深炭黑（34%）与深青灰（26%）奠定主调，辅以暖绛红（4%）形成层次对比。"
+  },
+  {
+    "id": "77",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/77-yu-gang-tai-deng.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视室内空镜，两侧失焦墙体构成窄缝式前景框景。右侧黑箱上方的玻璃鱼缸与左下暖橘色台灯形成对角视觉重心；窗外过曝冷白自然光与桌面局部钨丝暖光在青灰阴影间构成鲜明冷暖色温对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片摄影质感，浓郁胶片颗粒与青绿暗部色偏。中景平视狭小公寓室内，两侧虚化门框形成前景框景。右侧黑箱上放蓝盖玻璃鱼缸，内有水草与小鱼；左下木桌堆放蓝筒零食与书报，亮起的暖橘台灯照亮桌面。背景房门半掩，后窗透入过曝冷白日光，冷暖对比强烈，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, muted teal shadows and warm halation. Medium eye-level shot inside a cramped apartment, framed through heavily out-of-focus foreground doorway edges on both sides. On the right, a blue-topped glass aquarium with small tropical fish and aquatic plants sits atop stacked black trunks beneath an overexposed white window. Lower left, a cluttered wooden desk holds a blue snack canister, papers, and a glowing warm-orange desk lamp creating localized tungsten warmth against cool ambient daylight, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#6E5F4D",
+        "ratio": 23,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#47524B",
+        "ratio": 20,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#838880",
+        "ratio": 19,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#191D19",
+        "ratio": 18,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#2D372F",
+        "ratio": 13,
+        "name": "暗苔灰"
+      },
+      {
+        "hex": "#E6D9C2",
+        "ratio": 7,
+        "name": "暖米白"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以深驼灰（23%）为主导色，辅以暖米白（7%）形成层次对比。"
+  },
+  {
+    "id": "78",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/78-bing-gui-ge-shan-nan.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视拍摄，右侧大面积失焦货架与左下虚化瓶罐形成不对称前景遮挡。男子居左三分之一处侧身右望，手持易拉罐；背景冷饮柜金属竖框与层架构成几何底纹，顶置冷白荧光灯勾勒人物侧面。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与荧光青色偏。中景平视便利店，右侧大片虚化铁丝货架形成前景遮挡。画面左侧，黑短发年轻亚洲男子穿卷袖红蓝格纹衬衫配浅灰长裤，手握易拉罐侧身右望。背景是陈列彩色饮料罐与蓝色价签的明亮冷藏柜，顶置冷白荧光灯照明，浅景深，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool fluorescent cyan-green tint. Medium eye-level shot inside a convenience store, right half heavily obstructed by out-of-focus wire merchandise racks and dark foreground bokeh. Standing in the left third, a short-haired young Asian man wearing a rolled-sleeve red-and-blue plaid shirt and light grey trousers holds a beverage can, looking toward the right in three-quarter profile. Brightly lit glass beverage coolers stocked with colorful cans and blue price tags form the background under overhead fluorescent light, shallow depth of field, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#686B71",
+        "ratio": 28,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#3B393E",
+        "ratio": 22,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#7D5A4A",
+        "ratio": 15,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#140F0D",
+        "ratio": 15,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#B4AAA1",
+        "ratio": 14,
+        "name": "柔雾白"
+      },
+      {
+        "hex": "#C0946E",
+        "ratio": 6,
+        "name": "浅驼橙"
+      }
+    ],
+    "colorNote": "偏暖色调 · 强明暗反差 · 低饱和克制 —— 以冷铅灰（28%）为主导色，辅以浅驼橙（6%）形成层次对比。"
+  },
+  {
+    "id": "79",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/79-bo-li-tuo-sai-nan.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中近景平视隔窗构图，中轴线将画面一分为二：左侧为多层金属玻璃保温柜，右侧男子伏案单手托腮，前景三瓶红酱形成低位遮挡。玻璃表面水痕与青蓝色店景反光叠印于主体，整体笼罩浓郁冷青荧光色偏。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与强烈青蓝色偏。中近景平视隔着反光玻璃拍摄快餐店吧台。左侧半幅是放着少量包点的金属保温柜；右侧穿红蓝格纹衬衫的年轻亚洲男子戴表托腮伏案，前景白架插着三瓶红调料瓶。玻璃叠印水渍与冷青店景反光，幽暗侧光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, intense cyan-blue fluorescent cast. Medium close-up eye-level shot photographed through streaked, reflective diner glass. The left half features a dark metal-framed glass food warmer holding a few buns on wire racks; on the right, a short-haired young Asian man in a red-and-blue plaid shirt leans on the counter, resting his cheek on his watch-wearing left hand behind three foreground red sauce bottles in a white holder. Cool blue shop reflections overlay the glass under dim side lighting, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#201C17",
+        "ratio": 43,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3E4144",
+        "ratio": 14,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#326075",
+        "ratio": 14,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#538DA3",
+        "ratio": 11,
+        "name": "浅钢青蓝"
+      },
+      {
+        "hex": "#1F4053",
+        "ratio": 11,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#49665B",
+        "ratio": 7,
+        "name": "深苔灰"
+      }
+    ],
+    "colorNote": "偏冷色调 · 低明度暗调 · 低饱和克制 —— 以深炭黑（43%）与深铁灰（14%）奠定主调，辅以浅钢青蓝（11%）形成层次对比。"
+  },
+  {
+    "id": "80",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/80-yu-gang-bao-wan-ou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中近景平视拍摄，左前与底部失焦暗部构成框景。白背心男子居右斜倚，后脑抵靠鱼缸，怀抱左侧大型玩偶形成左右呼应。顶部柔光照亮肩额，与右侧鱼缸粉紫荧光及青黑暗部形成强烈色彩对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与深青暗部色偏。暗夜室内中近景平视，左前与底部有虚化暗影遮挡。白背心短发年轻亚洲男子居右斜倚，后脑贴着亮粉紫灯光的玻璃鱼缸，怀抱左侧大型橘白毛绒猫玩偶对视。鱼缸内神仙鱼呈剪影，微弱顶光照亮肩额，粉紫荧光与青黑阴影强烈对比，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, deep dark-teal shadows and neon-magenta glow. Nighttime interior medium close-up, framed past heavily blurred dark vertical foreground obstructions on the lower left. Seated right of center, a short-haired young Asian man in a white sleeveless undershirt leans back with his head resting against a glowing pink-purple aquarium filled with silhouetted angelfish, cradling a large orange-and-white plush cat wearing a white t-shirt on the left. Soft overhead light catches his shoulder and profile against moody darkness, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#141912",
+        "ratio": 68,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#3B322C",
+        "ratio": 14,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#78404A",
+        "ratio": 8,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#674F3C",
+        "ratio": 4,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#ED9A70",
+        "ratio": 3,
+        "name": "暖杏橙"
+      },
+      {
+        "hex": "#A67F6B",
+        "ratio": 3,
+        "name": "浅驼橙"
+      }
+    ],
+    "colorNote": "偏暖色调 · 暗调高反差 · 低饱和克制 —— 以深炭黑（68%）与暗岩灰（14%）奠定主调，辅以暖杏橙（3%）形成层次对比。"
+  },
+  {
+    "id": "81",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/81-dian-chang-ji-man-men.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "中近景微俯拍摄，以低速快门营造动静反差。格衫男子居左偏中静止俯身点唱机旁，轮廓清晰；背后行经路人被慢门拖曳成虚幻残影。左侧冷青蓝荧光与右侧木吧台暖琥珀灯带构成冷暖对冲。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与低速快门动静对比。暗调酒吧中近景微俯拍，左侧前景为散发冷青蓝光的玻璃点唱机。红蓝格纹衬衫年轻亚洲男子静止俯身台面，伸手按向点唱机，主体清晰；身后走过的路人被慢门拖出虚幻残影。背景木吧台泛起暖琥珀灯带光，冷青与暖橘强烈对冲，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, step-printed slow-shutter motion contrast. High-angle medium close-up inside a dim bar, with the curved chrome-and-glass edge of a jukebox glowing cool cyan-blue on the left. Left of center, a short-haired young Asian man in a rolled-sleeve red-and-blue plaid shirt leans sharply forward over the counter, reaching toward the jukebox in crisp stillness, while a passerby behind him smears into ghostly motion blur. Warm amber under-counter lighting illuminates the wooden bar and bottles, clashing against cool cyan light, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1A1F1E",
+        "ratio": 42,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#443628",
+        "ratio": 25,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#2C4F68",
+        "ratio": 15,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#8D491F",
+        "ratio": 9,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#8C7C73",
+        "ratio": 7,
+        "name": "雾褐灰"
+      },
+      {
+        "hex": "#6BADC1",
+        "ratio": 2,
+        "name": "湖青色"
+      }
+    ],
+    "colorNote": "冷暖对比 · 低明度暗调 · 柔和低饱和 —— 以深炭黑（42%）与暗驼灰（25%）奠定主调，辅以湖青色（2%）形成层次对比。"
+  },
+  {
+    "id": "82",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/82-chu-chuang-die-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "夜间隔橱窗中近景平视，焦点前置锁定玻璃反光，使后方居中的格衫男子严重失焦虚化，形成虚实倒置的叠印空间。窗面清晰映出深色轿车黄牌、左下红灯摩托与货架光斑，深青绿夜调中点缀红黄点光源。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与深青夜色偏。夜间隔橱窗玻璃中近景平视，焦点前置在玻璃反光层，玻璃后方居中低头的红蓝格衫年轻亚洲男子严重虚化。窗面清晰叠印街景：中下深色轿车带黄色车牌，左下亮红尾灯摩托，右上白车与左上货架光斑交织，冷青蓝配暖黄红点光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, dense dark cyan-green nocturnal cast. Medium close-up shot through a convenience store window at night, with focal plane locked onto the glass reflections so the young Asian man in a red-and-blue plaid shirt centered behind the glass dissolves into heavy blur. Crisp double-exposure reflections overlay his silhouette: a dark sedan rear with a bright yellow license plate below, a parked motorcycle with glowing red taillight on the left, a white car on the right, and sparkling shelf highlights above, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#1A2724",
+        "ratio": 60,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#1A3A4A",
+        "ratio": 18,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#332C29",
+        "ratio": 11,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#41402A",
+        "ratio": 5,
+        "name": "深橄榄灰"
+      },
+      {
+        "hex": "#4E505B",
+        "ratio": 5,
+        "name": "冷铅灰"
+      },
+      {
+        "hex": "#997D72",
+        "ratio": 1,
+        "name": "雾褐灰"
+      }
+    ],
+    "colorNote": "清冷基调 · 低明度暗调 · 低饱和克制 —— 以深炭黑（60%）与暗青灰（18%）奠定主调，辅以雾褐灰（1%）形成层次对比。"
+  },
+  {
+    "id": "83",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/83-can-ting-da-dian-hua.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "双人中近景平视，前后交错站位压缩纵深。右侧黄白格衫男子居前持听筒通话，电话线斜切右下；左后方短发墨镜女子向左上高举双臂形成对角呼应。顶置荧光灯与柔和侧光提亮面部，背景粉墙食客虚化。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与荧光黄绿色偏。香港快餐店内双人中近景平视：右侧前景黑短发年轻亚洲男子穿黄白格短袖，持米白听筒通话，螺旋线斜垂身前；左后方短发女子戴暗红墨镜、穿白衬衫向左上高举双臂。背景粉红墙面、虚化食客与顶部日光灯管，柔和侧光，浅景深，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm amber tones with faint fluorescent green cast. Medium close-up two-shot inside a Hong Kong fast-food diner. Right foreground, a short-haired young Asian man in a yellow-and-white plaid shirt holds a cream telephone receiver to his ear, coiled cord draping diagonally. Directly behind on the left, a pixie-cut woman in dark oval sunglasses and rolled-sleeve white shirt raises both arms toward the upper left. Overhead fluorescent tubes, pink walls, and blurred diners fill the shallow-focus background, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#894B35",
+        "ratio": 26,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#8B6D44",
+        "ratio": 20,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#231C19",
+        "ratio": 19,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#CEB18D",
+        "ratio": 15,
+        "name": "亮驼橙"
+      },
+      {
+        "hex": "#CFA65E",
+        "ratio": 12,
+        "name": "暖金黄"
+      },
+      {
+        "hex": "#D9D3CF",
+        "ratio": 8,
+        "name": "柔雾白"
+      }
+    ],
+    "colorNote": "暖调主导 · 强明暗反差 · 自然适中饱和 —— 以暖砖橙（26%）为主导色，辅以柔雾白（8%）形成层次对比。"
+  },
+  {
+    "id": "84",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/84-ye-jie-dui-wang.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "夜间街头双人中景微仰拍，利用前景后景错位拉开纵深。左侧蓝制服戴帽男子居前景右望，右侧金发墨镜风衣女子居中景回眸，斜向廊檐构成透视引导。冷白廊光与街区暖黄霓虹红光交织，胶片颗粒粗粝。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，粗粝高感颗粒与霓虹暖黄晕光。香港夜街双人中景微仰拍：左侧前景亚洲男子穿蓝灰制服配大檐帽与黑领带侧首右望；右侧中景金发卷发墨镜女子穿卡其风衣、挽白手包回眸左视。背景为高耸夜楼、红黄霓虹招牌、栏杆与车灯，冷白廊光与暖黄街灯交融，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy high-ISO texture, warm sodium-yellow and neon halation. Low-angle medium two-shot on a bustling Hong Kong night street. Left foreground, a young Asian man in a light blue-grey uniform shirt, black tie, utility belt, and peaked cap turns his head right. Midground right, an Asian woman wearing a voluminous blonde curly wig, dark sunglasses, khaki trench coat, and carrying a white bucket bag glances back left. Towering tenement buildings, glowing red-and-yellow neon signs, railings, and headlights crowd the nocturnal background, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#C2884F",
+        "ratio": 30,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#684C41",
+        "ratio": 18,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#302A2D",
+        "ratio": 17,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#985F42",
+        "ratio": 17,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#8A7B97",
+        "ratio": 9,
+        "name": "雾紫灰"
+      },
+      {
+        "hex": "#DDC1A3",
+        "ratio": 9,
+        "name": "浅驼橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 中间调 · 自然适中饱和 —— 以夕阳金橙（30%）为主导色，辅以雾紫灰（9%）形成层次对比。"
+  },
+  {
+    "id": "85",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/85-ren-chao-ben-pao.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "中景平视横向慢门跟拍，低速快门配合摇镜将奔跑中的米白外套男子锁定于画面中央，面部相对清晰；前后景人群、深色栏杆与商铺全被拉成剧烈水平拖影，高饱和青绿、湛蓝与绯红色块在暗调中剧烈碰撞。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与慢门摇拍动态模糊。拥挤街区中景平视跟拍，画面中央黑短发年轻亚洲男子穿米白外套、灰衬衫与红领带急速奔跑，挥臂张口，面部相对清晰。前景暗影行人、底部金属栏杆及背景蓝衣路人与红绿商铺全被拉成剧烈水平拖影，青绿、湛蓝与绯红激烈碰撞，16:9宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, dramatic slow-shutter panning motion blur. Medium eye-level tracking shot in a crowded urban arcade: dead center, a short-haired young Asian man in an open cream jacket, grey shirt, and red tie sprints urgently, arms pumping and mouth open, his face remaining relatively sharp while everything around him streaks horizontally. Dark silhouetted passersby, a foreground railing, a blue-shirted pedestrian, and vibrant crimson and cyan-green storefronts smear into sweeping horizontal speed trails under moody nocturnal lighting, 16:9 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0F0E0C",
+        "ratio": 41,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#142D2B",
+        "ratio": 21,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#748B7D",
+        "ratio": 14,
+        "name": "雾苔灰"
+      },
+      {
+        "hex": "#215458",
+        "ratio": 12,
+        "name": "青碧色"
+      },
+      {
+        "hex": "#6B281B",
+        "ratio": 9,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#143467",
+        "ratio": 3,
+        "name": "深靛蓝"
+      }
+    ],
+    "colorNote": "冷暖对比 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（41%）与暗青灰（21%）奠定主调，辅以暗绯红（9%）形成层次对比。"
+  },
+  {
+    "id": "86",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/86-dian-hua-wei-xiao.png",
+    "tags": [
+      "构图",
+      "光影",
+      "场景"
+    ],
+    "analysis": "中近景平视机位，前景左侧虚化招牌与瓷砖柱形成纵向遮挡。青年居中偏右，执黑色电话听筒贴耳微侧向左，浅景深虚化右后景人影。顶侧冷白荧光与暖黄灯具混光，面颊受柔和漫射光，左侧呈低照度暗部。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片摄影质感，浓郁胶片颗粒与青黄荧光色偏。中近景平视，左侧前景失焦闪电纹招牌与白瓷砖柱遮挡。短发青年穿米灰风衣、条纹衬衫配暗红领带，右手举黑色听筒贴耳微笑望向左前，螺旋线垂落，右后景虚化白衣店员与暖灯。混合冷暖侧顶光，暗部浓郁，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, subtle green-yellow fluorescent cast. Medium close-up at eye level framed on the left by an out-of-focus lightning-pattern sign and white tiled pillar. A short-haired young Asian man in a beige trench coat, striped shirt, and dark red tie holds a black telephone handset with a coiled cord to his ear, smiling slightly toward the left. Shallow depth of field softens a blurred figure and warm lamps in the snack shop background. Mixed cool and warm overhead lighting, deep shadows, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0E1110",
+        "ratio": 34,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#383C36",
+        "ratio": 24,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#422E20",
+        "ratio": 16,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#636667",
+        "ratio": 14,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#979799",
+        "ratio": 7,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#674419",
+        "ratio": 5,
+        "name": "暖砖橙"
+      }
+    ],
+    "colorNote": "偏暖色调 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（34%）与暗岩灰（24%）奠定主调，辅以浅云灰（7%）形成层次对比。"
+  },
+  {
+    "id": "87",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/87-bian-li-dian-chu-chuang.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "正面平视全景对称构图，四周纯黑夜色包裹中央发光灯箱与矩形玻璃橱窗，形成规整画中画框景。上方高饱和红紫横向灯箱，与下方冷白荧光照亮的货架、冰柜及两名室内身影构成强烈明暗与冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与霓虹荧光色偏。夜间便利店正面平视对称全景，纯黑外墙包裹中央宽矩形橱窗与红橙紫三色招牌。店内冷白荧光通明，饮料冰柜与货架密集，右侧穿米灰风衣青年怀抱纸箱，后方穿紫橙花衬衫男子背立。强烈明暗反差，红紫与冷青撞色，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, vivid neon and fluorescent color cast. Symmetrical front-facing night wide shot of a convenience store framed like a glowing box inside pitch-black walls. Above the wide glass window shines a saturated red, orange, and magenta backlit signboard with a centered circular K emblem. Inside under cool white fluorescent tubes stand packed shelves, beverage coolers, a young man in a beige trench coat holding a cardboard box, and another customer in a purple-orange patterned shirt. High contrast, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0E0A0D",
+        "ratio": 42,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3A3E47",
+        "ratio": 22,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#717BA0",
+        "ratio": 16,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#931816",
+        "ratio": 9,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#9123CA",
+        "ratio": 6,
+        "name": "深靛紫"
+      },
+      {
+        "hex": "#E71B06",
+        "ratio": 5,
+        "name": "珊瑚红"
+      }
+    ],
+    "colorNote": "冷暖对比 · 低明度暗调 · 自然适中饱和 —— 以纯黑暗部（42%）与深铁灰（22%）奠定主调，辅以珊瑚红（5%）形成层次对比。"
+  },
+  {
+    "id": "88",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/88-gui-tai-tong-hua.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "配色"
+    ],
+    "analysis": "低机位荷兰角倾斜中景，顶部半降卷帘门斜向压框。左侧墙角青年蜷蹲，手肘支膝执听筒呈右侧面。右下玻璃柜内置冷蓝紫荧光灯管，强逆光将人物压为暗剪影，仅在鼻梁与衣缘勾出冷白边光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与冷蓝紫荧光色偏。夜晚快餐店低机位荷兰角倾斜中景，顶部半降金属卷帘门斜向压框。左侧瓷砖墙边穿米灰风衣青年蜷膝蹲坐，举垂线听筒贴耳呈侧影。右下倾斜玻璃展柜内强冷紫荧光泛出光晕，后方见挂壁电扇，强逆光暗剪影勾勒锐利边光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy cool blue-violet fluorescent color cast. Low-angle Dutch-tilt medium shot outside a late-night snack bar with a half-lowered metal shutter slicing diagonally across the top frame. On the left against dark tiles, a short-haired young man in a beige trench coat squats with elbow on knee, holding a dangling telephone handset in side profile. Bright fluorescent tubes inside the tilted glass counter bloom behind him alongside a wall fan, casting him into deep backlit silhouette with crisp cool rim light, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0F120F",
+        "ratio": 64,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3C4349",
+        "ratio": 13,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#616884",
+        "ratio": 7,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#ADA6EC",
+        "ratio": 6,
+        "name": "淡霞紫"
+      },
+      {
+        "hex": "#8E8CBA",
+        "ratio": 6,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#E4DBEC",
+        "ratio": 4,
+        "name": "淡紫灰"
+      }
+    ],
+    "colorNote": "冷暖对比 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（64%）与深铁灰（13%）奠定主调，辅以淡紫灰（4%）形成层次对比。"
+  },
+  {
+    "id": "89",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/89-fu-an-jiu-bei.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "贴近桌面近景机位，前景成排玻璃酒杯与叠放杯身遮挡下半脸。青年居中偏右，伏案枕臂垂视杯面。黄绿与暖琥珀底光透过玻璃照亮鼻梁及眼部，头发与后景沉入浓黑，左后泛出虚化品红光斑。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与霓虹色偏。昏暗酒吧贴桌近景，前景底排满透明玻璃酒杯，中央叠放一只盛酒杯挡住下巴。穿条纹长袖衬衫的短发青年居中偏右伏案枕臂，双眼垂视杯面。黄绿与暖琥珀底光照亮玻璃折射与眉眼鼻梁，背景深黑散落品红虚化光斑，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, moody neon color cast. Table-level close-up inside a dim bar, foreground lined with clustered clear glass tumblers and a stacked half-full drink glass partially obscuring the subject's lower face. Positioned right of center, a short-haired young Asian man in a striped long-sleeve shirt rests his head on folded arms, gazing down at the glasses. Warm amber and chartreuse underlighting refracts through the glassware onto his eyes and nose bridge, while hair and background sink into deep black with soft magenta bokeh, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#110809",
+        "ratio": 73,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#50230E",
+        "ratio": 12,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#644C0B",
+        "ratio": 7,
+        "name": "琥珀金"
+      },
+      {
+        "hex": "#817110",
+        "ratio": 4,
+        "name": "浅琥珀金"
+      },
+      {
+        "hex": "#A49914",
+        "ratio": 2,
+        "name": "暖金黄"
+      },
+      {
+        "hex": "#9C4908",
+        "ratio": 2,
+        "name": "暖砖橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 暗调高反差 · 柔和低饱和 —— 以纯黑暗部（73%）与深赭褐（12%）奠定主调，辅以暖金黄（2%）形成层次对比。"
+  },
+  {
+    "id": "90",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/90-huo-jia-guan-tou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "平视中近景侧面构图，右侧斜向纵深货架与左侧金框冷柜夹出窄道。青年蹲坐画面左侧、侧身向右，双手捧罐头低头查看。顶部冷白荧光漫射，整体偏青蓝冷调，低垂面颊落入柔和暗部。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与冷青荧光色偏。便利店窄道平视中近景侧面，右侧多层金属货架斜向延伸，摆满零食与罐头，左后方为金框玻璃冷柜。穿米灰风衣、条纹衬衫配暗红领带的短发青年蹲坐左侧，双手捧起罐头低头端详。冷白顶光均匀漫射，面部呈柔和阴影，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-blue fluorescent tint. Eye-level medium close-up in profile inside a narrow convenience store aisle. On the right, angled wire shelves packed with snacks and canned goods recede in perspective; behind on the left stand brass-framed glass beverage coolers. Squatting on the left side facing right, a short-haired young Asian man in a beige trench coat, striped shirt, and dark red tie holds a tin can with both hands, looking down intently. Even overhead fluorescent light casts soft shadow across his profile, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#3B4A59",
+        "ratio": 30,
+        "name": "深黛蓝"
+      },
+      {
+        "hex": "#242E33",
+        "ratio": 18,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#0F1416",
+        "ratio": 17,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#55708C",
+        "ratio": 16,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#65654F",
+        "ratio": 12,
+        "name": "深橄榄灰"
+      },
+      {
+        "hex": "#86A8BA",
+        "ratio": 7,
+        "name": "雾青灰"
+      }
+    ],
+    "colorNote": "偏冷色调 · 中低明度 · 低饱和克制 —— 以深黛蓝（30%）为主导色，辅以雾青灰（7%）形成层次对比。"
+  },
+  {
+    "id": "91",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/91-zhao-pai-jian-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "平视中近景构图，左侧深色竖框收边，微虚的巨幅红底黄拱灯箱铺满中右背景。青年居中偏右，手托吸管杯呈纯黑左侧面剪影。灯箱强逆光隐去人物正面细节，形成红黄、暗绿与纯黑的高反差色块。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与暗绿红黄色偏。快餐店平视中近景，左侧深色竖框收边，微虚的巨幅红底明黄拱形发光灯箱铺满背景。短发青年居中偏右呈纯黑左侧面剪影，发梢与鼻梁轮廓锐利，下方手托带吸管纸杯。强背光极高反差，红黄暗绿与纯黑撞色，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, deep emerald-green and saturated red-yellow cast. Eye-level medium close-up backlit silhouette inside a fast-food restaurant. Dark vertical window framing lines the left edge while a giant softly blurred red backlit signboard with bright yellow arches fills the background. Positioned right of center, a short-haired young Asian man appears in pure black left-facing profile silhouette with crisp facial contour, holding a drink cup with a straw near the lower edge. Extreme silhouette contrast, bold crimson, yellow, muted green, and black tones, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#070908",
+        "ratio": 37,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#2E351F",
+        "ratio": 23,
+        "name": "暗橄榄灰"
+      },
+      {
+        "hex": "#72110B",
+        "ratio": 17,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#625940",
+        "ratio": 15,
+        "name": "深驼灰"
+      },
+      {
+        "hex": "#AD830E",
+        "ratio": 6,
+        "name": "暖金黄"
+      },
+      {
+        "hex": "#8A4D11",
+        "ratio": 2,
+        "name": "暖砖橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 低明度暗调 · 自然适中饱和 —— 以纯黑暗部（37%）与暗橄榄灰（23%）奠定主调，辅以暖金黄（6%）形成层次对比。"
+  },
+  {
+    "id": "92",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/92-jiang-ping-hou-tuo-sai.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "平视近景偏右构图，左侧虚化冷蓝遮挡与底部四只塑料调味瓶组成双层前景。青年居中偏右，右手托腮微倾仰视。柔和中性前光均匀照亮面颊，与冷蓝前景、墨绿虚化背景及暖红光斑形成冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与青绿色偏。快餐店平视近景，左侧大块极度虚化的冷蓝前景遮挡，底端并排四只白橙塑料挤压调味瓶。穿米灰风衣与条纹衬衫的短发青年居中偏右，右手托腮微倾头部并抬眼上望。柔和正面漫射光照亮脸庞，墨绿虚化背景透出红黄光斑，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool teal-blue and muted green cast. Off-center eye-level close-up inside a snack shop. The left third is blocked by a heavily blurred cool blue foreground mass, while four white, orange, and brown plastic squeeze condiment bottles line the bottom edge. Positioned on the right, a short-haired young Asian man in a beige trench coat and striped shirt props his cheek on his right hand, gazing upward. Soft neutral front light illuminates his face against a dark blurred green background with warm red-amber bokeh, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#141712",
+        "ratio": 29,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#162B30",
+        "ratio": 26,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#355A6D",
+        "ratio": 20,
+        "name": "深靛蓝"
+      },
+      {
+        "hex": "#644A39",
+        "ratio": 10,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#A08170",
+        "ratio": 8,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#B4B8BE",
+        "ratio": 7,
+        "name": "冷霜白"
+      }
+    ],
+    "colorNote": "冷暖对比 · 强明暗反差 · 低饱和克制 —— 以深炭黑（29%）与暗青灰（26%）奠定主调，辅以冷霜白（7%）形成层次对比。"
+  },
+  {
+    "id": "93",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/93-zhao-pai-qian-duan-bei.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "平视中景微柔焦构图，左侧竖窗框收边，正中巨幅红底黄拱灯箱铺满背景。青年位于右侧前景，手持吸管杯、另一手抬至口边。强逆光压暗面部，风衣受冷青反光勾边，与饱和红黄招牌形成鲜明冷暖反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，粗粝颗粒、微柔焦与红黄青色偏。快餐店平视中景，左侧深色竖窗框收边，中央巨幅红底明黄双拱灯箱泛出光晕。右侧前景穿米灰风衣配暗红领带的短发青年面向镜头，右手端白色吸管杯，左手抬至嘴边。强逆光压暗面部，风衣边缘泛冷青反光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, coarse film grain, slight soft focus, bold red-yellow and cool cyan cast. Eye-level medium shot inside a fast-food restaurant, dark vertical window frame along the left edge, a massive glowing red signboard with bright yellow double arches filling the center background. In the right foreground, a short-haired young Asian man in a beige trench coat and dark red tie faces forward, holding a white straw cup while raising his other hand to his mouth. Strong backlighting darkens his face with cool blue-gray rim highlights on his coat, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#851406",
+        "ratio": 27,
+        "name": "暖绛红"
+      },
+      {
+        "hex": "#211E13",
+        "ratio": 27,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#435148",
+        "ratio": 24,
+        "name": "深苔灰"
+      },
+      {
+        "hex": "#724833",
+        "ratio": 10,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#E4A70F",
+        "ratio": 9,
+        "name": "浅鹅黄"
+      },
+      {
+        "hex": "#96A0C2",
+        "ratio": 3,
+        "name": "晴空蓝"
+      }
+    ],
+    "colorNote": "暖调主导 · 中低明度 · 高饱和浓郁 —— 以暖绛红（27%）为主导色，辅以浅鹅黄（9%）形成层次对比。"
+  },
+  {
+    "id": "94",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/94-fan-ye-gua-zhong.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "斜侧特写机位，复古白色翻页日历挂钟紧贴左侧前景占半幅，清晰显示“SUN 30 APR”与“12 00”字牌。浅景深虚化右侧昏暗柜台与顶棚冷白灯板，低照度青蓝光在透明钟罩圆角勾出锐利反光。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与冷青荧光色偏。斜侧特写静物构图，左侧木柱挂复古白壳翻页日历挂钟，透明罩内显示“SUN 星期日 30 APR 四月”与“12 00”。右侧浅景深虚化昏暗长柜台与顶棚冷白灯板。低照度冷青光在钟罩边角折射高光，暗部深沉，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, dim cool cyan-blue fluorescent cast. Angled close-up still life with a retro white plastic flip calendar clock mounted on a dark wooden post filling the left foreground; behind its clear acrylic cover, black flip tiles clearly read \"SUN 30 APR\" with bilingual Chinese characters and \"12 00\". Shallow depth of field softens a dark interior room, long counter, and two glowing rectangular ceiling fluorescent panels on the right. Low-key blue-teal lighting catches crisp specular reflections along the curved plastic casing, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#050E0C",
+        "ratio": 46,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#17424D",
+        "ratio": 21,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#0A2227",
+        "ratio": 19,
+        "name": "暗青灰"
+      },
+      {
+        "hex": "#275E6B",
+        "ratio": 10,
+        "name": "青碧色"
+      },
+      {
+        "hex": "#3B7D88",
+        "ratio": 3,
+        "name": "湖青色"
+      },
+      {
+        "hex": "#5F9EA2",
+        "ratio": 1,
+        "name": "浅湖青色"
+      }
+    ],
+    "colorNote": "清冷基调 · 低明度暗调 · 低饱和克制 —— 以纯黑暗部（46%）与深青灰（21%）奠定主调，辅以浅湖青色（1%）形成层次对比。"
+  },
+  {
+    "id": "95",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/95-wan-ju-dian-chu-chuang.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "正面平视全景，橱窗竖框分隔左右空间。左侧明亮店内短发女子抱巨型橙色毛绒玩偶步出，右侧玻璃外金发风衣女子立于暗影。室内冷白强光照亮密集模型玩偶，与室外昏暗街面形成内外明暗反差。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片质感，浓郁颗粒与霓虹荧光色偏。夜晚玩具店正面平视全景，明亮玻璃橱窗挂满玩偶、直升机与卡车模型及海报。左侧店门内黑短发灰裙女子抱巨型橙色毛绒猫步出；右侧橱窗外戴蓬松金发墨镜、穿卡其风衣高跟鞋女子立于暗影中。内外强明暗对比，色彩浓烈，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, vibrant fluorescent and night-street color cast. Front-facing eye-level night wide shot of a packed toy shop storefront divided by glass window frames. Inside the brightly lit display hang colorful plush figures, a tilted model helicopter, toy trucks, and racing posters. On the left, a short-haired woman in a black top and gray skirt exits carrying a giant orange striped plush cat. On the right outside the glass, a woman in a blonde wig, sunglasses, khaki trench coat, and heels stands in dim shadow. Strong interior-exterior contrast, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#16120C",
+        "ratio": 33,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#3D332E",
+        "ratio": 29,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#6F6062",
+        "ratio": 19,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#5B3019",
+        "ratio": 9,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#A19EBE",
+        "ratio": 7,
+        "name": "暮色蓝紫"
+      },
+      {
+        "hex": "#926835",
+        "ratio": 3,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 暗调高反差 · 低饱和克制 —— 以纯黑暗部（33%）与暗岩灰（29%）奠定主调，辅以暮色蓝紫（7%）形成层次对比。"
+  },
+  {
+    "id": "96",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/96-yu-gang-guan-tou.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色"
+    ],
+    "analysis": "近景平视，右侧玻璃鱼缸占三分之一画幅并形成镜像。左侧青年举起罐头靠近脸侧闭眼微倾，缸面倒映其面容，前景虚化游鱼呈橙色色块。背景冷绿荧光与鱼缸青白顶灯照亮面部暖色调，冷暖对比鲜明。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与荧光冷绿色偏。近景平视，左侧穿深色条纹衬衫的年轻男子右手举起凤梨罐头靠在脸侧，微倾头闭眼；右侧玻璃鱼缸占三分之一画幅，缸壁清晰倒映人脸，前景虚化橙色金鱼色块。顶部青白荧光灯与冷绿墙面衬出暖调肤色，浅景深，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy fluorescent green color cast. Eye-level close-up composition: on the left, a young East Asian man in a dark striped shirt holds a tin can of sliced pineapple beside his cheek, head tilted with eyes closed. On the right, a glass aquarium fills a third of the frame, reflecting his face while a blurred orange goldfish drifts in the foreground. Cool cyan tank light and emerald walls contrast with warm skin tones, shallow depth of field, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#17251A",
+        "ratio": 40,
+        "name": "暗苔灰"
+      },
+      {
+        "hex": "#0A0C06",
+        "ratio": 32,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#95BAAD",
+        "ratio": 9,
+        "name": "浅苔灰"
+      },
+      {
+        "hex": "#3D1E17",
+        "ratio": 8,
+        "name": "暗绯红"
+      },
+      {
+        "hex": "#4B7D6D",
+        "ratio": 6,
+        "name": "湖青色"
+      },
+      {
+        "hex": "#69505C",
+        "ratio": 5,
+        "name": "深藕灰"
+      }
+    ],
+    "colorNote": "暖意青绿 · 暗调高反差 · 低饱和克制 —— 以暗苔灰（40%）与纯黑暗部（32%）奠定主调，辅以浅苔灰（9%）形成层次对比。"
+  },
+  {
+    "id": "97",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/97-chu-fang-chi-guan.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视，借两侧暗墙与反光瓷砖构成窄幅框景，左下虚化瓶罐作前景遮挡。条纹衬衫青年坐于窄厨房木凳，双腿直蹬对墙低头进食。全画浸染荧光冷绿，仅油烟机暖黄灯与台面黄瓶构成局部冷暖对比。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与荧光暗绿色偏。中景平视框式构图，两侧暗墙与反光白瓷砖夹出狭小厨房，左下虚化瓶罐作前景。穿条纹衬衫与牛仔裤的年轻男子坐木凳，双腿直蹬对墙低头吃罐头，台面立黄色洗洁精瓶。油烟机下暖黄顶光照亮局部，冷绿阴影深沉，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, pervasive fluorescent dark green color cast. Eye-level medium shot using tight architectural framing between shadowy walls and glossy tiled kitchen partitions, with out-of-focus cans in the lower-left foreground. Inside the cramped kitchen, a young East Asian man in a striped shirt and jeans sits on a wooden stool, legs braced straight against the opposite tiled wall while eating from a can. Warm amber light glows under the range hood beside a yellow detergent bottle, deep emerald shadows, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0A1107",
+        "ratio": 33,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#122715",
+        "ratio": 31,
+        "name": "暗墨绿"
+      },
+      {
+        "hex": "#25472D",
+        "ratio": 14,
+        "name": "深墨绿"
+      },
+      {
+        "hex": "#648E72",
+        "ratio": 10,
+        "name": "雾苔灰"
+      },
+      {
+        "hex": "#3E6648",
+        "ratio": 9,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#9EB8B0",
+        "ratio": 3,
+        "name": "浅青灰"
+      }
+    ],
+    "colorNote": "自然绿调 · 暗调高反差 · 柔和低饱和 —— 以纯黑暗部（33%）与暗墨绿（31%）奠定主调，辅以浅青灰（3%）形成层次对比。"
+  },
+  {
+    "id": "98",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/98-kuai-can-zhao-pai.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景微仰拍摄快餐店门面，呈上下水平分割构图。上方橙黄与正红发光灯箱占三分之一画幅；下方店内由格栅冷白顶灯照明，浅色风衣男子背身立于左下角通话，柜台置风扇与菜单，上下冷暖色块对比强烈。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与鲜明霓虹荧光色偏。中景微仰构图，夜间街头快餐店上下分割：上方饱和橙黄与正红灯箱招牌发亮，印有复古英文标识；下方敞开店面顶棚密布木格栅与冷白荧光灯板，左下角浅卡其风衣男子背身于黑板旁通话，台面放白色电风扇，上下冷暖撞色，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, vivid neon and fluorescent color contrast. Slightly low-angle medium shot of a late-night fast-food storefront split horizontally. Across the upper third, brightly backlit orange-yellow and crimson red signboard panels glow with retro English lettering and beverage logos. Below, the open interior features a wooden ceiling grid with stark cool-white fluorescent panels, a white desk fan and handwritten menus on the counter, and a man in a beige trench coat seen from behind on the lower left talking on the phone, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#3A494B",
+        "ratio": 29,
+        "name": "深铁灰"
+      },
+      {
+        "hex": "#191610",
+        "ratio": 21,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#A7A6A4",
+        "ratio": 19,
+        "name": "浅云灰"
+      },
+      {
+        "hex": "#C48815",
+        "ratio": 15,
+        "name": "暖金黄"
+      },
+      {
+        "hex": "#6F492B",
+        "ratio": 8,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#A91F0D",
+        "ratio": 8,
+        "name": "暖绛红"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 自然适中饱和 —— 以深铁灰（29%）为主导色，辅以暖金黄（15%）形成层次对比。"
+  },
+  {
+    "id": "99",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/99-ba-tai-jiu-bei.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "情绪"
+    ],
+    "analysis": "低机位贴桌特写，前景密集玻璃杯与虚化遮挡铺满下沿。条纹衬衫青年居画幅中右，伏臂垂眸，一只酒杯紧贴面庞正前。背景坠入深黑，暖橙侧光照亮面部与袖口，下方杯群折射荧光黄绿反光，冷暖暗调对比强烈。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与暗调荧光色偏。贴桌低机位特写，下沿密排透明玻璃矮杯与虚化暗影，中央一只残酒玻璃杯紧贴人脸前方。中右侧穿条纹衬衫的年轻男子伏臂垂眸，背景纯黑带微弱紫红散景。暖橙侧光照亮面部，下方杯群折射荧光黄绿光斑，极浅景深，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, moody low-key lighting. Tabletop close-up shot with a dense cluster of empty glass tumblers and dark out-of-focus shapes crowding the lower foreground. Center-right, a young East Asian man in a striped shirt rests his head on his folded arm with downcast eyes, a half-full shot glass positioned right in front of his face against a pitch-black bar background with faint magenta bokeh. Warm amber side light illuminates his face while the glassware catches eerie fluorescent yellow-green reflections, shallow depth of field, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#0E0C08",
+        "ratio": 68,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#5A4F0B",
+        "ratio": 11,
+        "name": "琥珀金"
+      },
+      {
+        "hex": "#381D0D",
+        "ratio": 9,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#5C2D0C",
+        "ratio": 5,
+        "name": "红棕褐"
+      },
+      {
+        "hex": "#913F0D",
+        "ratio": 4,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#988F18",
+        "ratio": 3,
+        "name": "暖金黄"
+      }
+    ],
+    "colorNote": "偏暖色调 · 低明度暗调 · 柔和低饱和 —— 以纯黑暗部（68%）与琥珀金（11%）奠定主调，辅以暖砖橙（4%）形成层次对比。"
+  },
+  {
+    "id": "100",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/100-jing-mian-chong-ying.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "运镜"
+    ],
+    "analysis": "俯拍倾斜机位，借多面镜将画面切割为多重斜角镜像。戴金卷发墨镜的风衣女子与条纹衬衫青年在碎片倒影中重复交错，呈倒置构图。全画由高饱和琥珀橙红光与深黑硬阴影主导，明暗反差极强。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与深琥珀橙红色偏。倾斜俯拍实验构图，多面镜折射将画面切分为交错几何重影。镜中反复映出戴金卷发、墨镜红唇穿风衣的女子与条纹衬衫青年，主体斜置倒影交叠。浓烈橙红定向光打亮面部，四周沉入大面积纯黑阴影，高反差光影，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, intense amber-orange and deep black color palette. Tilted overhead experimental composition fractured through angled mirrors into kaleidoscopic multiple reflections. Repeated inverted reflections show a woman in a blonde curly wig, dark sunglasses, red lipstick, and beige trench coat alongside a young man in a striped shirt touching his glasses. Dramatic directional orange-red lighting carves out faces against vast pitch-black shadows, high-contrast noir texture, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#110A00",
+        "ratio": 60,
+        "name": "纯黑暗部"
+      },
+      {
+        "hex": "#271101",
+        "ratio": 12,
+        "name": "暗驼灰"
+      },
+      {
+        "hex": "#5B1E04",
+        "ratio": 12,
+        "name": "红棕褐"
+      },
+      {
+        "hex": "#3A1602",
+        "ratio": 10,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#8B2B05",
+        "ratio": 4,
+        "name": "暖砖橙"
+      },
+      {
+        "hex": "#CC4D08",
+        "ratio": 2,
+        "name": "夕阳金橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 低明度暗调 · 柔和低饱和 —— 以纯黑暗部（60%）与暗驼灰（12%）奠定主调，辅以夕阳金橙（2%）形成层次对比。"
+  },
+  {
+    "id": "101",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/101-gui-tai-dui-wang.png",
+    "tags": [
+      "构图",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视双人构图，不锈钢柜台横贯下方。左侧蓝制服男子倚台举杯饮水，右侧短发白衣女子交臂伏台侧望，中间成排酱料瓶形成隔断。冷白荧光灯照亮青灰瓷砖，红色饮料标识与黄褐酱瓶点缀冷调。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与冷青白荧光色偏。中景平视，快餐店不锈钢柜台横贯下沿，台面排满红黄白褐塑料酱料瓶。左侧浅蓝短袖制服男子倚台举纸杯喝水，右侧短发穿蓝心白T恤的女子交臂伏台侧望。背景青灰旧瓷砖墙配红色饮料机与叠放红杯，冷白漫射光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, cool cyan-white fluorescent lighting. Eye-level medium two-shot across a horizontal stainless-steel fast-food counter lined with a neat row of eight colorful plastic squeeze sauce bottles. On the left, a man in a light blue short-sleeve uniform with a black cross-strap leans against the counter drinking from a paper cup; on the right, a pixie-cut woman in a white t-shirt with a blue heart rests her chin on crossed arms looking left. Pale blue-grey tiled kitchen wall, red soda dispenser and stacked red cups behind, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#8295A2",
+        "ratio": 25,
+        "name": "雾青灰"
+      },
+      {
+        "hex": "#656C6D",
+        "ratio": 24,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#202B27",
+        "ratio": 16,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#BAB6B5",
+        "ratio": 13,
+        "name": "柔雾白"
+      },
+      {
+        "hex": "#3A5564",
+        "ratio": 13,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#86624E",
+        "ratio": 9,
+        "name": "暖棕褐"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中间调 · 低饱和克制 —— 以雾青灰（25%）为主导色，辅以暗岩灰（16%）形成层次对比。"
+  },
+  {
+    "id": "102",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/102-xie-jing-ke-ting.png",
+    "tags": [
+      "构图",
+      "光影",
+      "运镜",
+      "场景"
+    ],
+    "analysis": "大幅倾斜俯拍，前景灰白边沿斜向遮挡，借拼接镜面将客厅切分为双重视角。镜中红棕地砖与皮沙发斜向延展，浅衣女子与蓝衫男子于亮窗边对坐。前景冷灰阴影与室内暖黄逆光及地砖反光对比鲜明。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与胶片暖调光晕。45度倾斜俯拍，前景灰白暗框斜切画面，透过黑缝拼接墙镜呈现客厅双重镜像。镜中反光红棕地砖旁置哑铃与棕色皮沙发，短发浅衣女子与蓝衬衫男子于过曝亮窗边对坐。强烈暖白逆光在地砖拉出高光，与前景冷灰阴影对比，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm daylight halation. Steeply tilted Dutch-angle high shot looking into segmented black-framed wall mirrors, with cool grey out-of-focus edges framing diagonal corners. Double mirror reflections reveal a Hong Kong apartment living room with glossy reddish-brown tiled floors, dumbbells, and a brown leather sofa; a short-haired woman in a pale shirt and a man in a light blue shirt sit facing each other beside a brightly overexposed sunlit window. Warm sunlight flares across the tiles, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#747572",
+        "ratio": 39,
+        "name": "中调灰"
+      },
+      {
+        "hex": "#222722",
+        "ratio": 23,
+        "name": "深炭黑"
+      },
+      {
+        "hex": "#48362C",
+        "ratio": 15,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#714535",
+        "ratio": 12,
+        "name": "暖棕褐"
+      },
+      {
+        "hex": "#8E735C",
+        "ratio": 8,
+        "name": "浅驼橙"
+      },
+      {
+        "hex": "#E8D2B7",
+        "ratio": 3,
+        "name": "亮驼橙"
+      }
+    ],
+    "colorNote": "暖调主导 · 强明暗反差 · 低饱和克制 —— 以中调灰（39%）与深炭黑（23%）奠定主调，辅以亮驼橙（3%）形成层次对比。"
+  },
+  {
+    "id": "103",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/103-men-feng-shuang-ren.png",
+    "tags": [
+      "构图",
+      "光影",
+      "配色",
+      "场景"
+    ],
+    "analysis": "中景平视，虚化冷蓝灰门框与居中竖影将室内一分为二。左格蓝衫男子侧立橙黄花纹窗帘前，右格短发女子卧于暖黄墙下棕色沙发掩面休憩，桌置报纸水罐。冷灰前景与室内暖黄色彩对比鲜明。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与复古暖黄色偏。中景平视窥视构图，虚化冷蓝灰门框与中央竖影将客厅一分为二。左格蓝短袖衬衫男子侧立于橙黄绿热带花纹窗帘前；右格暖黄墙下短发白衣女子卧在棕色沙发抬臂掩面沉睡，桌置报纸与透明鱼罐。冷灰前景框住温暖室内漫射光，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, warm nostalgic interior glow. Eye-level medium voyeuristic shot framed through heavily blurred cool blue-grey door jambs and a soft vertical divider splitting the living room in two. On the left, a man in a light blue short-sleeve shirt stands beside vibrant orange-and-green tropical patterned curtains; on the right against a warm ochre wall, a short-haired woman in a white t-shirt sleeps on a brown sofa with her arm across her face, newspapers and a plastic fish jar on the table, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#4B5E62",
+        "ratio": 33,
+        "name": "深青灰"
+      },
+      {
+        "hex": "#1F2920",
+        "ratio": 21,
+        "name": "暗苔灰"
+      },
+      {
+        "hex": "#C99E67",
+        "ratio": 19,
+        "name": "暖杏橙"
+      },
+      {
+        "hex": "#574328",
+        "ratio": 10,
+        "name": "深赭褐"
+      },
+      {
+        "hex": "#986335",
+        "ratio": 9,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#7E6D51",
+        "ratio": 8,
+        "name": "琥珀金"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 柔和低饱和 —— 以深青灰（33%）为主导色，辅以暖杏橙（19%）形成层次对比。"
+  },
+  {
+    "id": "104",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/104-cao-chang-dian-hua.png",
+    "tags": [
+      "构图",
+      "配色",
+      "场景"
+    ],
+    "analysis": "全景平视长焦构图，独立电话亭居左三分之一形成框中框。浅风衣青年侧身前倾，伸臂撑框举筒通话。背景虚化呈灰蓝楼群、绿树草坪与灯塔。阴天冷灰自然光下，亭内暖橘壁板形成醒目色温焦点。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒与阴天冷灰蓝色偏。全景平视长焦构图，左三分之一处一座孤立公共电话亭立于草地，银灰框配亮橘黄内壁。穿浅卡其风衣与牛仔裤的年轻男子前倾撑框举筒通话。背景长焦虚化灰蓝高楼群、深绿树林与球场灯柱，阴天冷光反衬亭内暖橘色，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, overcast cool slate-blue color cast. Eye-level telephoto wide shot with a solitary silver-framed public phone booth standing on an open green grass field at the left third, glowing with bright orange interior panels. Inside the booth, a young East Asian man in a loose beige trench coat and jeans leans forward with one arm braced against the frame, holding the receiver to his ear. Softly blurred high-rise apartment blocks, dark green trees, and stadium floodlights fill the background under diffused overcast light, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#D4E2DF",
+        "ratio": 33,
+        "name": "柔白高光"
+      },
+      {
+        "hex": "#83B0CB",
+        "ratio": 17,
+        "name": "晴空蓝"
+      },
+      {
+        "hex": "#454637",
+        "ratio": 15,
+        "name": "深橄榄灰"
+      },
+      {
+        "hex": "#576D4A",
+        "ratio": 14,
+        "name": "浓郁翠绿"
+      },
+      {
+        "hex": "#6890AB",
+        "ratio": 11,
+        "name": "钢青蓝"
+      },
+      {
+        "hex": "#607074",
+        "ratio": 10,
+        "name": "冷铅灰"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中高明度 · 柔和低饱和 —— 以柔白高光（33%）为主导色，辅以深橄榄灰（15%）形成层次对比。"
+  },
+  {
+    "id": "105",
+    "film": "《重庆森林》（Chungking Express，1994，王家卫）",
+    "image": "images/105-man-men-hui-mou.png",
+    "tags": [
+      "光影",
+      "配色",
+      "运镜",
+      "情绪"
+    ],
+    "analysis": "中近景手持慢门镜头，全画呈现显著动态拖影与失焦晕染。左中短发墨镜白衣女子侧肩回眸，身形化作柔和重影。居中竖向冷白光带分割背景，左上蓝红霓虹光斑与右侧大面积暖橘红光晕在暗部流动交融。",
+    "prompts": [
+      {
+        "label": "默认版本",
+        "zh": "1990年代香港电影35mm胶片剧照，浓郁颗粒、明显慢门拖影与全局失焦晕染。中近景手持运镜，左中短发戴墨镜、穿白衬衫的年轻女子侧肩回眸，身形在慢快门下呈朦胧重影。居中一道竖向冷白光带分割深暗背景，左上蓝粉霓虹光斑与右侧大面积暖橘红光雾交融，流动霓虹质感，1.66:1宽画幅。",
+        "en": "1990s Hong Kong cinema 35mm film still, rich film grain, heavy step-printed shutter drag, motion blur, and dreamy out-of-focus bloom. Handheld medium close-up of a short-haired East Asian woman in sunglasses and a white collared shirt turning back over her shoulder at center-left, her silhouette dissolving into soft streaked trails. A vertical cool white light streak splits the dark nocturnal background, with flashes of blue-pink neon at upper left and a lush wash of warm glowing orange-red bokeh across the right, 1.66:1 aspect ratio."
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#352D2C",
+        "ratio": 51,
+        "name": "暗岩灰"
+      },
+      {
+        "hex": "#6F6479",
+        "ratio": 17,
+        "name": "深紫灰"
+      },
+      {
+        "hex": "#6D4F47",
+        "ratio": 16,
+        "name": "深褐灰"
+      },
+      {
+        "hex": "#B68D8C",
+        "ratio": 8,
+        "name": "珊瑚红"
+      },
+      {
+        "hex": "#A0604B",
+        "ratio": 5,
+        "name": "夕阳金橙"
+      },
+      {
+        "hex": "#EF8260",
+        "ratio": 3,
+        "name": "暖杏橙"
+      }
+    ],
+    "colorNote": "冷暖对比 · 中低明度 · 柔和低饱和 —— 以暗岩灰（51%）与深紫灰（17%）奠定主调，辅以暖杏橙（3%）形成层次对比。"
   }
 ]
