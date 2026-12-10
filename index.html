@@ -1303,8 +1303,11 @@
         <div class="viewer-blocks" id="viewerBlocks">
           <div class="analysis-block">
             <div class="analysis-header">
-              <span class="analysis-label">构图与光影分析</span>
-              <button type="button" class="copy-btn" id="copyBtn">复制分析词</button>
+              <span class="analysis-label" id="analysisHeading">构图与光影分析</span>
+              <div class="prompt-actions">
+                <button type="button" class="copy-btn hidden" id="quickAddPromptBtn">+ 添加提示词</button>
+                <button type="button" class="copy-btn" id="copyBtn">复制分析词</button>
+              </div>
             </div>
             <p class="viewer-analysis" id="viewerAnalysis"></p>
           </div>
@@ -1468,6 +1471,8 @@
       const copyHexListBtn = document.getElementById('copyHexListBtn');
       const copyColorPromptBtn = document.getElementById('copyColorPromptBtn');
       const viewerBlocks = document.getElementById('viewerBlocks');
+      const analysisHeading = document.getElementById('analysisHeading');
+      const quickAddPromptBtn = document.getElementById('quickAddPromptBtn');
       const viewerAnalysis = document.getElementById('viewerAnalysis');
       const copyBtn = document.getElementById('copyBtn');
 
@@ -2316,6 +2321,21 @@
       function renderPromptSection(shot) {
         if (!shot) return;
         const list = shot.prompts || [];
+        const hideEmptyPromptPane = list.length === 0 && !isEditingPrompt;
+
+        viewerBlocks.classList.toggle('single', hideEmptyPromptPane);
+        promptBlock.classList.toggle('hidden', hideEmptyPromptPane);
+        quickAddPromptBtn.classList.toggle('hidden', !hideEmptyPromptPane);
+
+        const defaultCopyLabel = hideEmptyPromptPane ? '复制赏析' : '复制分析词';
+        analysisHeading.textContent = hideEmptyPromptPane ? '镜头赏析 · 为什么好' : '构图与光影分析';
+        copyBtn.dataset.defaultLabel = defaultCopyLabel;
+        copyBtn.textContent = defaultCopyLabel;
+
+        if (hideEmptyPromptPane) {
+          return;
+        }
+
         promptHeading.textContent = list.length > 1
           ? `生成提示词 (${list.length})`
           : '生成提示词';
@@ -2583,7 +2603,11 @@
 
       copyBtn.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
-        if (shot) copyText(shot.analysis, copyBtn, '复制分析词');
+        if (shot) copyText(shot.analysis, copyBtn, copyBtn.dataset.defaultLabel || '复制分析词');
+      });
+
+      quickAddPromptBtn.addEventListener('click', () => {
+        openPromptEditor(-1);
       });
 
       copyHexListBtn.addEventListener('click', () => {
