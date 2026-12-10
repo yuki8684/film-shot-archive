@@ -592,6 +592,10 @@
       grid-template-columns: 1fr;
     }
 
+    .viewer-blocks > .span-full {
+      grid-column: 1 / -1;
+    }
+
     .viewer-header-row {
       display: flex;
       align-items: center;
@@ -758,7 +762,8 @@
       color: var(--text-secondary);
     }
 
-    .analysis-block {
+    .analysis-block,
+    .why-good-block {
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -766,6 +771,10 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .why-good-label {
+      color: var(--accent);
     }
 
     .analysis-header {
@@ -1301,7 +1310,7 @@
           <p class="palette-note" id="paletteNote"></p>
         </div>
         <div class="viewer-blocks" id="viewerBlocks">
-          <div class="analysis-block">
+          <div class="analysis-block" id="analysisBlock">
             <div class="analysis-header">
               <span class="analysis-label" id="analysisHeading">构图与光影分析</span>
               <div class="prompt-actions">
@@ -1310,6 +1319,16 @@
               </div>
             </div>
             <p class="viewer-analysis" id="viewerAnalysis"></p>
+          </div>
+          <div class="why-good-block hidden" id="whyGoodBlock">
+            <div class="analysis-header">
+              <span class="analysis-label why-good-label" id="whyGoodHeading">镜头赏析 · 为什么好</span>
+              <div class="prompt-actions">
+                <button type="button" class="copy-btn hidden" id="whyGoodAddPromptBtn">+ 添加提示词</button>
+                <button type="button" class="copy-btn" id="copyWhyGoodBtn">复制赏析</button>
+              </div>
+            </div>
+            <p class="viewer-analysis" id="viewerWhyGood"></p>
           </div>
           <div class="prompt-block" id="promptBlock">
             <div class="analysis-header">
@@ -1475,6 +1494,11 @@
       const quickAddPromptBtn = document.getElementById('quickAddPromptBtn');
       const viewerAnalysis = document.getElementById('viewerAnalysis');
       const copyBtn = document.getElementById('copyBtn');
+
+      const whyGoodBlock = document.getElementById('whyGoodBlock');
+      const whyGoodAddPromptBtn = document.getElementById('whyGoodAddPromptBtn');
+      const viewerWhyGood = document.getElementById('viewerWhyGood');
+      const copyWhyGoodBtn = document.getElementById('copyWhyGoodBtn');
 
       const promptBlock = document.getElementById('promptBlock');
       const promptHeading = document.getElementById('promptHeading');
@@ -1916,6 +1940,7 @@
             thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
             tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
             analysis: String(item.analysis || ''),
+            whyGood: String(item.whyGood || '').trim(),
             palette,
             colorNote,
             prompts: normalizePromptsList(item)
@@ -1960,6 +1985,9 @@
             tags: s.tags,
             analysis: s.analysis
           };
+          if (s.whyGood) {
+            entry.whyGood = s.whyGood;
+          }
           if (s.thumb && s.thumb !== s.image) {
             entry.thumb = s.thumb;
           }
@@ -2084,6 +2112,7 @@
               shot.film,
               shot.tags.join(' '),
               shot.analysis,
+              shot.whyGood || '',
               colorText,
               promptText
             ].join(' ').toLowerCase();
@@ -2321,16 +2350,23 @@
       function renderPromptSection(shot) {
         if (!shot) return;
         const list = shot.prompts || [];
+        const hasWhyGood = Boolean(shot.whyGood && shot.whyGood.trim());
         const hideEmptyPromptPane = list.length === 0 && !isEditingPrompt;
+        const visibleCount = 1 + (hasWhyGood ? 1 : 0) + (hideEmptyPromptPane ? 0 : 1);
 
-        viewerBlocks.classList.toggle('single', hideEmptyPromptPane);
+        viewerBlocks.classList.toggle('single', visibleCount === 1);
+        whyGoodBlock.classList.toggle('hidden', !hasWhyGood);
         promptBlock.classList.toggle('hidden', hideEmptyPromptPane);
-        quickAddPromptBtn.classList.toggle('hidden', !hideEmptyPromptPane);
+        promptBlock.classList.toggle('span-full', hasWhyGood && !hideEmptyPromptPane);
 
-        const defaultCopyLabel = hideEmptyPromptPane ? '复制赏析' : '复制分析词';
-        analysisHeading.textContent = hideEmptyPromptPane ? '镜头赏析 · 为什么好' : '构图与光影分析';
-        copyBtn.dataset.defaultLabel = defaultCopyLabel;
-        copyBtn.textContent = defaultCopyLabel;
+        // 当无提示词时，在右侧卡片（有赏析放赏析块，无赏析放分析块）提供低调的「+ 添加提示词」入口
+        quickAddPromptBtn.classList.toggle('hidden', !(hideEmptyPromptPane && !hasWhyGood));
+        whyGoodAddPromptBtn.classList.toggle('hidden', !(hideEmptyPromptPane && hasWhyGood));
+
+        analysisHeading.textContent = '构图与光影分析';
+        copyBtn.dataset.defaultLabel = '复制分析词';
+        copyBtn.textContent = '复制分析词';
+        copyWhyGoodBtn.textContent = '复制赏析';
 
         if (hideEmptyPromptPane) {
           return;
@@ -2525,7 +2561,9 @@
 
         viewerFilm.textContent = shot.film;
         viewerAnalysis.textContent = shot.analysis;
+        viewerWhyGood.textContent = shot.whyGood || '';
         copyBtn.textContent = '复制分析词';
+        copyWhyGoodBtn.textContent = '复制赏析';
         renderPaletteSection(shot);
         renderPromptSection(shot);
 
@@ -2608,6 +2646,17 @@
 
       quickAddPromptBtn.addEventListener('click', () => {
         openPromptEditor(-1);
+      });
+
+      whyGoodAddPromptBtn.addEventListener('click', () => {
+        openPromptEditor(-1);
+      });
+
+      copyWhyGoodBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot && shot.whyGood) {
+          copyText(shot.whyGood, copyWhyGoodBtn, '复制赏析');
+        }
       });
 
       copyHexListBtn.addEventListener('click', () => {

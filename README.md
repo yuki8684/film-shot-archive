@@ -7,7 +7,7 @@
 ```text
 film-shot-archive/
 ├── index.html      # 网站界面、镜头色卡解析与提示词在线编辑逻辑
-├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、色卡数据、多条生成提示词）
+├── shots.json      # 全部镜头数据（电影名、图片路径、标签、构图光影分析、镜头赏析、色卡数据、可选提示词）
 └── images/         # 镜头原图文件夹（按 01、02…… 编号存放）
 ```
 
@@ -22,7 +22,8 @@ film-shot-archive/
     "film": "《电影名》（English Title，年份，导演）",
     "image": "images/11-xin-jing-tou.jpg",
     "tags": ["构图", "光影"],
-    "analysis": "构图与光影客观拆解……",
+    "analysis": "构图与光影客观拆解（景别、机位、构图几何、光源方向、明暗光比与色彩对比）……",
+    "whyGood": "这个镜头为什么好（空间隐喻、情绪张力与视听调度赏析，选填）……",
     "palette": [
       { "hex": "#161B22", "ratio": 42, "name": "冷炭黑" },
       { "hex": "#405B5F", "ratio": 24, "name": "深青灰" }
@@ -43,7 +44,7 @@ film-shot-archive/
   }
 ```
 
-> 说明：`palette` 与 `colorNote` 为选填字段；若手动添加新镜头时省略这两个字段，网页加载图片时会自动提取 6 色色卡并生成色彩解析。
+> 说明：`whyGood`、`palette`、`colorNote` 与 `prompts` 均为选填字段；若省略 `palette` 与 `colorNote`，网页加载图片时会自动提取 6 色色卡并生成色彩解析；若 `prompts` 为空数组，详情页会自动隐藏空的提示词面板，并在右上角保留「+ 添加提示词」入口。
 
 ## 在线编辑与同步提示词
 
