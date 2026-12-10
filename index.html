@@ -257,6 +257,115 @@
       flex-wrap: wrap;
     }
 
+    /* Film Navigation Bar */
+    .film-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .film-bar::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .film-bar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .film-bar::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    .film-bar::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .film-filter-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-right: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .film-btn {
+      height: 28px;
+      padding: 0 10px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .film-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .film-btn.active {
+      background-color: var(--accent-bg);
+      border-color: rgba(232, 226, 213, 0.42);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .film-btn .tag-num {
+      font-size: 11px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+    }
+
+    .view-btn.active {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .color-filter-bar {
       display: flex;
       align-items: center;
@@ -307,6 +416,94 @@
       max-width: 1440px;
       margin: 0 auto;
       padding: 24px;
+    }
+
+    .shot-wall {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .film-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .film-group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .film-group-title-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .film-group-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      transition: color 0.12s ease;
+    }
+
+    .film-group-title-btn:hover .film-group-title {
+      color: var(--accent);
+    }
+
+    .film-group-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .film-group-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .film-group-count {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .film-group-toggle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .film-group-toggle:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .film-group.collapsed .shot-grid {
+      display: none;
     }
 
     .shot-grid {
@@ -608,6 +805,12 @@
       font-size: 16px;
       font-weight: 600;
       color: var(--text);
+      cursor: pointer;
+      transition: color 0.12s ease;
+    }
+
+    .viewer-film:hover {
+      color: var(--accent);
     }
 
     .viewer-tags {
@@ -1116,6 +1319,10 @@
 
     /* Mobile Responsive */
     @media (max-width: 720px) {
+      .site-header {
+        position: static;
+      }
+
       .header-inner {
         padding: 12px 16px;
         gap: 10px;
@@ -1134,8 +1341,25 @@
         max-width: none;
       }
 
+      .filter-tools {
+        width: 100%;
+        justify-content: space-between;
+      }
+
       .main-container {
         padding: 16px;
+      }
+
+      .shot-wall {
+        gap: 24px;
+      }
+
+      .film-group-title {
+        font-size: 15.5px;
+      }
+
+      .film-group-sub {
+        font-size: 12px;
       }
 
       .shot-grid {
@@ -1239,15 +1463,22 @@
           <button type="button" id="randomBtn" class="btn btn-primary">随机灵感</button>
         </div>
       </div>
+      <nav class="film-bar" id="filmBar" aria-label="按电影筛选"></nav>
       <div class="filter-row">
         <nav class="filter-bar" id="tagBar" aria-label="按标签筛选"></nav>
-        <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
+        <div class="filter-tools">
+          <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
+          <div class="view-switch" id="viewModeSwitch" role="group" aria-label="展示方式">
+            <button type="button" class="view-btn active" data-view="grouped">按电影</button>
+            <button type="button" class="view-btn" data-view="flat">平铺</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="main-container">
-    <section class="shot-grid" id="shotGrid" aria-label="镜头预览墙"></section>
+    <section class="shot-wall" id="shotGrid" aria-label="镜头预览墙"></section>
 
     <div class="state-box" id="emptyState">
       <p class="state-title" id="emptyTitle">没有找到匹配的镜头</p>
@@ -1435,9 +1666,12 @@
       let serverShots = [];
       let allShots = [];
       let filteredShots = [];
+      let activeFilm = '全部';
       let activeTag = '全部';
       let activeColorGroup = '';
       let searchQuery = '';
+      let groupByFilm = true;
+      const collapsedFilms = new Set();
 
       // Viewer & Prompt Editor state
       let viewerList = [];
@@ -1457,8 +1691,11 @@
       const syncBtn = document.getElementById('syncBtn');
       const syncBtnText = document.getElementById('syncBtnText');
       const randomBtn = document.getElementById('randomBtn');
+      const filmBar = document.getElementById('filmBar');
       const tagBar = document.getElementById('tagBar');
       const colorFilterBar = document.getElementById('colorFilterBar');
+      const viewModeSwitch = document.getElementById('viewModeSwitch');
+      const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
       const shotGrid = document.getElementById('shotGrid');
       const emptyState = document.getElementById('emptyState');
       const emptyTitle = document.getElementById('emptyTitle');
@@ -2007,6 +2244,100 @@
         return JSON.stringify(clean, null, 2) + '\n';
       }
 
+      function parseFilmMeta(filmStr) {
+        const raw = String(filmStr || '').trim() || '未分类电影';
+        const m = raw.match(/^《([^》]+)》\s*[（(]([^）)]+)[）)]$/);
+        if (m) {
+          return {
+            raw,
+            shortName: m[1].trim(),
+            title: `《${m[1].trim()}》`,
+            subtitle: m[2].replace(/[，,]\s*/g, ' · ').trim()
+          };
+        }
+        const m2 = raw.match(/《([^》]+)》/);
+        if (m2) {
+          const rest = raw.replace(m2[0], '').replace(/^[（(\s]+|[）)\s]+$/g, '').trim();
+          return {
+            raw,
+            shortName: m2[1].trim(),
+            title: `《${m2[1].trim()}》`,
+            subtitle: rest.replace(/[，,]\s*/g, ' · ')
+          };
+        }
+        return {
+          raw,
+          shortName: raw,
+          title: raw,
+          subtitle: ''
+        };
+      }
+
+      function getOrderedFilms() {
+        const map = new Map();
+        allShots.forEach((shot) => {
+          const key = shot.film || '未分类电影';
+          if (!map.has(key)) {
+            map.set(key, {
+              film: key,
+              meta: parseFilmMeta(key),
+              totalCount: 0
+            });
+          }
+          map.get(key).totalCount += 1;
+        });
+        return Array.from(map.values());
+      }
+
+      function renderFilmBar() {
+        filmBar.innerHTML = '';
+        const films = getOrderedFilms();
+
+        const label = document.createElement('span');
+        label.className = 'film-filter-label';
+        label.textContent = '电影';
+        filmBar.appendChild(label);
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'film-btn' + (activeFilm === '全部' ? ' active' : '');
+        allBtn.innerHTML = `<span>全部</span><span class="tag-num">${allShots.length}</span>`;
+        allBtn.addEventListener('click', () => {
+          activeFilm = '全部';
+          applyFilters();
+        });
+        filmBar.appendChild(allBtn);
+
+        films.forEach(({ film, meta, totalCount }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'film-btn' + (activeFilm === film ? ' active' : '');
+          btn.title = film;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = meta.shortName;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tag-num';
+          numSpan.textContent = String(totalCount);
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener('click', () => {
+            activeFilm = activeFilm === film ? '全部' : film;
+            applyFilters();
+          });
+
+          filmBar.appendChild(btn);
+        });
+
+        const activeBtn = filmBar.querySelector('.film-btn.active');
+        if (activeBtn && activeFilm !== '全部' && typeof activeBtn.scrollIntoView === 'function') {
+          activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+        }
+      }
+
       function getOrderedTags() {
         const seen = new Set(PRESET_TAGS);
         const result = [...PRESET_TAGS];
@@ -2090,6 +2421,9 @@
           .filter(Boolean);
 
         filteredShots = allShots.filter((shot) => {
+          if (activeFilm !== '全部' && shot.film !== activeFilm) {
+            return false;
+          }
           if (activeTag !== '全部' && !shot.tags.includes(activeTag)) {
             return false;
           }
@@ -2121,9 +2455,116 @@
           return true;
         });
 
+        renderFilmBar();
         renderTagBar();
         renderColorFilterBar();
         renderGrid();
+      }
+
+      function groupShotsByFilm(shots) {
+        const groups = new Map();
+        shots.forEach((shot) => {
+          const key = shot.film || '未分类电影';
+          if (!groups.has(key)) {
+            groups.set(key, {
+              film: key,
+              meta: parseFilmMeta(key),
+              shots: []
+            });
+          }
+          groups.get(key).shots.push(shot);
+        });
+        return Array.from(groups.values());
+      }
+
+      function createShotCard(shot, viewerOrderedList, viewerIdx, showFilmMeta) {
+        const card = document.createElement('article');
+        card.className = 'shot-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'thumb-img';
+        img.src = shot.thumb;
+        img.alt = `${shot.film} - 镜头 ${shot.id}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        const idBadge = document.createElement('span');
+        idBadge.className = 'thumb-id';
+        idBadge.textContent = `#${shot.id}`;
+
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(idBadge);
+
+        const paletteStrip = document.createElement('div');
+        paletteStrip.className = 'card-palette-strip';
+        if (shot.palette && shot.palette.length > 0) {
+          populateStripSegments(paletteStrip, shot.palette);
+        } else {
+          img.addEventListener('load', () => {
+            if (!shot.palette || shot.palette.length === 0) {
+              const auto = extractPaletteFromImageElement(img);
+              if (auto) {
+                shot.palette = auto.palette;
+                shot.colorNote = auto.colorNote;
+                populateStripSegments(paletteStrip, shot.palette);
+              }
+            }
+          }, { once: true });
+        }
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        if (showFilmMeta) {
+          const meta = document.createElement('div');
+          meta.className = 'card-meta';
+
+          const filmEl = document.createElement('span');
+          filmEl.className = 'card-film';
+          filmEl.textContent = shot.film;
+
+          meta.appendChild(filmEl);
+          body.appendChild(meta);
+        }
+
+        const tagsWrap = document.createElement('div');
+        tagsWrap.className = 'card-tags';
+        shot.tags.forEach((t) => {
+          const chip = document.createElement('span');
+          chip.className = 'mini-tag';
+          chip.textContent = t;
+          tagsWrap.appendChild(chip);
+        });
+
+        const analysisEl = document.createElement('p');
+        analysisEl.className = 'card-analysis';
+        analysisEl.textContent = shot.analysis;
+
+        body.appendChild(tagsWrap);
+        body.appendChild(analysisEl);
+
+        card.appendChild(thumbWrap);
+        card.appendChild(paletteStrip);
+        card.appendChild(body);
+
+        card.addEventListener('click', () => {
+          openViewer(viewerOrderedList, viewerIdx, false);
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openViewer(viewerOrderedList, viewerIdx, false);
+          }
+        });
+
+        return card;
       }
 
       function populateStripSegments(stripEl, palette) {
@@ -2141,14 +2582,19 @@
       function renderGrid() {
         shotGrid.innerHTML = '';
 
-        const isFiltered = activeTag !== '全部' || Boolean(activeColorGroup) || searchQuery.trim() !== '';
+        const totalFilmCount = getOrderedFilms().length;
+        const isFiltered = activeFilm !== '全部'
+          || activeTag !== '全部'
+          || Boolean(activeColorGroup)
+          || searchQuery.trim() !== '';
+
         shotCountEl.textContent = isFiltered
           ? `筛选 ${filteredShots.length} / ${allShots.length} 帧`
-          : `共 ${allShots.length} 帧`;
+          : `共 ${allShots.length} 帧 · ${totalFilmCount} 部电影`;
 
         if (filteredShots.length === 0) {
           emptyTitle.textContent = '没有找到匹配的镜头';
-          emptyDesc.textContent = '可以尝试其他电影名、标签或构图光影关键词。';
+          emptyDesc.textContent = '可以尝试切换电影、标签或更换搜索关键词。';
           resetFilterBtn.style.display = 'inline-flex';
           localFileLabel.style.display = 'none';
           emptyState.classList.add('visible');
@@ -2157,92 +2603,115 @@
 
         emptyState.classList.remove('visible');
 
-        filteredShots.forEach((shot, index) => {
-          const card = document.createElement('article');
-          card.className = 'shot-card';
-          card.tabIndex = 0;
-          card.setAttribute('role', 'button');
-          card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
+        if (!groupByFilm) {
+          const flatGrid = document.createElement('div');
+          flatGrid.className = 'shot-grid';
+          filteredShots.forEach((shot, index) => {
+            flatGrid.appendChild(createShotCard(shot, filteredShots, index, true));
+          });
+          shotGrid.appendChild(flatGrid);
+          return;
+        }
 
-          const thumbWrap = document.createElement('div');
-          thumbWrap.className = 'thumb-wrap';
+        const groups = groupShotsByFilm(filteredShots);
+        const totalMap = new Map();
+        allShots.forEach((s) => {
+          const key = s.film || '未分类电影';
+          totalMap.set(key, (totalMap.get(key) || 0) + 1);
+        });
 
-          const img = document.createElement('img');
-          img.className = 'thumb-img';
-          img.src = shot.thumb;
-          img.alt = `${shot.film} - 镜头 ${shot.id}`;
-          img.loading = 'lazy';
-          img.decoding = 'async';
+        // 按电影分组后的扁平顺序，确保在详情页翻页时顺着同一部电影连续浏览
+        const orderedShots = [];
+        groups.forEach((g) => {
+          g.shots.forEach((s) => orderedShots.push(s));
+        });
 
-          const idBadge = document.createElement('span');
-          idBadge.className = 'thumb-id';
-          idBadge.textContent = `#${shot.id}`;
+        const showCollapseBtn = groups.length > 1;
+        let runningIndex = 0;
 
-          thumbWrap.appendChild(img);
-          thumbWrap.appendChild(idBadge);
-
-          const paletteStrip = document.createElement('div');
-          paletteStrip.className = 'card-palette-strip';
-          if (shot.palette && shot.palette.length > 0) {
-            populateStripSegments(paletteStrip, shot.palette);
-          } else {
-            img.addEventListener('load', () => {
-              if (!shot.palette || shot.palette.length === 0) {
-                const auto = extractPaletteFromImageElement(img);
-                if (auto) {
-                  shot.palette = auto.palette;
-                  shot.colorNote = auto.colorNote;
-                  populateStripSegments(paletteStrip, shot.palette);
-                }
-              }
-            }, { once: true });
+        groups.forEach((group) => {
+          const section = document.createElement('section');
+          section.className = 'film-group';
+          section.dataset.film = group.film;
+          const isCollapsed = showCollapseBtn && collapsedFilms.has(group.film);
+          if (isCollapsed) {
+            section.classList.add('collapsed');
           }
 
-          const body = document.createElement('div');
-          body.className = 'card-body';
+          const header = document.createElement('div');
+          header.className = 'film-group-header';
 
-          const meta = document.createElement('div');
-          meta.className = 'card-meta';
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'film-group-title-btn';
+          titleBtn.title = activeFilm === group.film
+            ? '点击返回查看全部电影'
+            : `仅查看${group.meta.title}的全部镜头`;
 
-          const filmEl = document.createElement('span');
-          filmEl.className = 'card-film';
-          filmEl.textContent = shot.film;
+          const titleEl = document.createElement('h2');
+          titleEl.className = 'film-group-title';
+          titleEl.textContent = group.meta.title;
+          titleBtn.appendChild(titleEl);
 
-          meta.appendChild(filmEl);
+          if (group.meta.subtitle) {
+            const subEl = document.createElement('span');
+            subEl.className = 'film-group-sub';
+            subEl.textContent = group.meta.subtitle;
+            titleBtn.appendChild(subEl);
+          }
 
-          const tagsWrap = document.createElement('div');
-          tagsWrap.className = 'card-tags';
-          shot.tags.forEach((t) => {
-            const chip = document.createElement('span');
-            chip.className = 'mini-tag';
-            chip.textContent = t;
-            tagsWrap.appendChild(chip);
+          titleBtn.addEventListener('click', () => {
+            activeFilm = activeFilm === group.film ? '全部' : group.film;
+            applyFilters();
           });
 
-          const analysisEl = document.createElement('p');
-          analysisEl.className = 'card-analysis';
-          analysisEl.textContent = shot.analysis;
+          const actions = document.createElement('div');
+          actions.className = 'film-group-actions';
 
-          body.appendChild(meta);
-          body.appendChild(tagsWrap);
-          body.appendChild(analysisEl);
+          const fullFilmTotal = totalMap.get(group.film) || group.shots.length;
+          const countEl = document.createElement('span');
+          countEl.className = 'film-group-count';
+          countEl.textContent = group.shots.length < fullFilmTotal
+            ? `命中 ${group.shots.length} / ${fullFilmTotal} 帧`
+            : `${group.shots.length} 帧`;
+          actions.appendChild(countEl);
 
-          card.appendChild(thumbWrap);
-          card.appendChild(paletteStrip);
-          card.appendChild(body);
+          if (showCollapseBtn) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'film-group-toggle';
+            toggleBtn.textContent = isCollapsed ? '展开' : '收起';
+            toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+            toggleBtn.addEventListener('click', () => {
+              if (collapsedFilms.has(group.film)) {
+                collapsedFilms.delete(group.film);
+                section.classList.remove('collapsed');
+                toggleBtn.textContent = '收起';
+                toggleBtn.setAttribute('aria-expanded', 'true');
+              } else {
+                collapsedFilms.add(group.film);
+                section.classList.add('collapsed');
+                toggleBtn.textContent = '展开';
+                toggleBtn.setAttribute('aria-expanded', 'false');
+              }
+            });
+            actions.appendChild(toggleBtn);
+          }
 
-          card.addEventListener('click', () => {
-            openViewer(filteredShots, index, false);
+          header.appendChild(titleBtn);
+          header.appendChild(actions);
+
+          const groupGrid = document.createElement('div');
+          groupGrid.className = 'shot-grid';
+
+          group.shots.forEach((shot) => {
+            const idxInOrdered = runningIndex++;
+            groupGrid.appendChild(createShotCard(shot, orderedShots, idxInOrdered, false));
           });
 
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openViewer(filteredShots, index, false);
-            }
-          });
-
-          shotGrid.appendChild(card);
+          section.appendChild(header);
+          section.appendChild(groupGrid);
+          shotGrid.appendChild(section);
         });
       }
 
@@ -2560,6 +3029,7 @@
         modalRandomBtn.textContent = isRandomMode ? '再抽一张' : '随机抽一张';
 
         viewerFilm.textContent = shot.film;
+        viewerFilm.title = '点击筛选该电影的全部镜头';
         viewerAnalysis.textContent = shot.analysis;
         viewerWhyGood.textContent = shot.whyGood || '';
         copyBtn.textContent = '复制分析词';
@@ -2611,12 +3081,40 @@
       });
 
       resetFilterBtn.addEventListener('click', () => {
+        activeFilm = '全部';
         activeTag = '全部';
         activeColorGroup = '';
         searchQuery = '';
         searchInput.value = '';
         searchClear.classList.remove('visible');
         applyFilters();
+      });
+
+      viewModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextGrouped = btn.dataset.view !== 'flat';
+          if (nextGrouped === groupByFilm) return;
+          groupByFilm = nextGrouped;
+          viewModeBtns.forEach((b) => {
+            b.classList.toggle('active', b.dataset.view === (groupByFilm ? 'grouped' : 'flat'));
+          });
+          renderGrid();
+        });
+      });
+
+      filmBar.addEventListener('wheel', (e) => {
+        if (filmBar.scrollWidth > filmBar.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          filmBar.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      viewerFilm.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (!shot) return;
+        activeFilm = shot.film;
+        applyFilters();
+        closeViewer();
       });
 
       randomBtn.addEventListener('click', () => {
