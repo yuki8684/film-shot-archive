@@ -2173,6 +2173,7 @@
           return {
             id: String(item.id != null ? item.id : String(idx + 1).padStart(2, '0')),
             film: String(item.film || ''),
+            series: String(item.series || '').trim(),
             image: String(item.image || ''),
             thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
             tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
@@ -2217,16 +2218,19 @@
         const clean = allShots.map((s) => {
           const entry = {
             id: s.id,
-            film: s.film,
-            image: s.image,
-            tags: s.tags,
-            analysis: s.analysis
+            film: s.film
           };
-          if (s.whyGood) {
-            entry.whyGood = s.whyGood;
+          if (s.series) {
+            entry.series = s.series;
           }
+          entry.image = s.image;
           if (s.thumb && s.thumb !== s.image) {
             entry.thumb = s.thumb;
+          }
+          entry.tags = s.tags;
+          entry.analysis = s.analysis;
+          if (s.whyGood) {
+            entry.whyGood = s.whyGood;
           }
           if (Array.isArray(s.palette) && s.palette.length > 0) {
             entry.palette = s.palette.map((sw) => ({
@@ -2248,50 +2252,120 @@
         const raw = String(filmStr || '').trim() || '未分类电影';
         const m = raw.match(/^《([^》]+)》\s*[（(]([^）)]+)[）)]$/);
         if (m) {
+          const inner = m[2].split(/[，,]/).map((s) => s.trim()).filter(Boolean);
+          const yearMatch = m[2].match(/\b(19\d{2}|20\d{2})\b/);
+          const year = yearMatch ? yearMatch[1] : '';
+          const director = inner.length >= 3 ? inner[inner.length - 1] : '';
           return {
             raw,
             shortName: m[1].trim(),
             title: `《${m[1].trim()}》`,
-            subtitle: m[2].replace(/[，,]\s*/g, ' · ').trim()
+            subtitle: m[2].replace(/[，,]\s*/g, ' · ').trim(),
+            year,
+            director
           };
         }
         const m2 = raw.match(/《([^》]+)》/);
         if (m2) {
           const rest = raw.replace(m2[0], '').replace(/^[（(\s]+|[）)\s]+$/g, '').trim();
+          const yearMatch = rest.match(/\b(19\d{2}|20\d{2})\b/);
           return {
             raw,
             shortName: m2[1].trim(),
             title: `《${m2[1].trim()}》`,
-            subtitle: rest.replace(/[，,]\s*/g, ' · ')
+            subtitle: rest.replace(/[，,]\s*/g, ' · '),
+            year: yearMatch ? yearMatch[1] : '',
+            director: ''
           };
         }
         return {
           raw,
           shortName: raw,
           title: raw,
-          subtitle: ''
+          subtitle: '',
+          year: '',
+          director: ''
         };
       }
 
-      function getOrderedFilms() {
+      // 构建自动系列归类索引：支持显式 series 字段，同时自动聚合如《沙丘》+《沙丘2》这类续集影片
+      function getAutoSeriesStemSet() {
+        const stemToFilms = new Map();
+        allShots.forEach((shot) => {
+          if (shot.series) return;
+          const meta = parseFilmMeta(shot.film);
+          const stem = meta.shortName.replace(/\s*(?:[2-9]|1[0-9]|II|III|IV|V|VI|下|上|终章)$/i, '').trim();
+          if (!stem) return;
+          if (!stemToFilms.has(stem)) stemToFilms.set(stem, new Set());
+          stemToFilms.get(stem).add(shot.film);
+        });
+        const multiStems = new Set();
+        stemToFilms.forEach((filmSet, stem) => {
+          if (filmSet.size > 1) multiStems.add(stem);
+        });
+        return multiStems;
+      }
+
+      function getShotCategory(shot, autoSeriesStems) {
+        const meta = parseFilmMeta(shot.film);
+        if (shot.series) {
+          const title = shot.series;
+          const shortName = title.replace(/[《》]/g, '').trim();
+          return { key: title, title, shortName, isSeries: true };
+        }
+        const stem = meta.shortName.replace(/\s*(?:[2-9]|1[0-9]|II|III|IV|V|VI|下|上|终章)$/i, '').trim();
+        if (autoSeriesStems && autoSeriesStems.has(stem)) {
+          const title = `《${stem}》系列`;
+          return { key: title, title, shortName: `${stem}系列`, isSeries: true };
+        }
+        return {
+          key: shot.film || '未分类电影',
+          title: meta.title,
+          shortName: meta.shortName,
+          isSeries: false
+        };
+      }
+
+      function buildSeriesSubtitle(partFilms) {
+        const metas = partFilms.map((f) => parseFilmMeta(f));
+        const titles = metas.map((m) => m.title).join('');
+        const years = metas.map((m) => m.year).filter(Boolean).sort();
+        const yearSpan = years.length >= 2 && years[0] !== years[years.length - 1]
+          ? `${years[0]}–${years[years.length - 1]}`
+          : (years[0] || '');
+        const directors = Array.from(new Set(metas.map((m) => m.director).filter(Boolean)));
+        return [titles, yearSpan, directors.join(' / ')].filter(Boolean).join(' · ');
+      }
+
+      function getOrderedFilmCategories() {
+        const autoStems = getAutoSeriesStemSet();
         const map = new Map();
         allShots.forEach((shot) => {
-          const key = shot.film || '未分类电影';
-          if (!map.has(key)) {
-            map.set(key, {
-              film: key,
-              meta: parseFilmMeta(key),
+          const cat = getShotCategory(shot, autoStems);
+          if (!map.has(cat.key)) {
+            map.set(cat.key, {
+              key: cat.key,
+              title: cat.title,
+              shortName: cat.shortName,
+              isSeries: cat.isSeries,
+              partFilms: new Set(),
               totalCount: 0
             });
           }
-          map.get(key).totalCount += 1;
+          const entry = map.get(cat.key);
+          entry.partFilms.add(shot.film);
+          entry.totalCount += 1;
         });
         return Array.from(map.values());
       }
 
+      function getDistinctFilmCount() {
+        return new Set(allShots.map((s) => s.film).filter(Boolean)).size;
+      }
+
       function renderFilmBar() {
         filmBar.innerHTML = '';
-        const films = getOrderedFilms();
+        const categories = getOrderedFilmCategories();
 
         const label = document.createElement('span');
         label.className = 'film-filter-label';
@@ -2308,24 +2382,26 @@
         });
         filmBar.appendChild(allBtn);
 
-        films.forEach(({ film, meta, totalCount }) => {
+        categories.forEach((cat) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'film-btn' + (activeFilm === film ? ' active' : '');
-          btn.title = film;
+          btn.className = 'film-btn' + (activeFilm === cat.key ? ' active' : '');
+          btn.title = cat.isSeries
+            ? `${cat.title}：${Array.from(cat.partFilms).join(' / ')}`
+            : cat.key;
 
           const nameSpan = document.createElement('span');
-          nameSpan.textContent = meta.shortName;
+          nameSpan.textContent = cat.shortName;
 
           const numSpan = document.createElement('span');
           numSpan.className = 'tag-num';
-          numSpan.textContent = String(totalCount);
+          numSpan.textContent = String(cat.totalCount);
 
           btn.appendChild(nameSpan);
           btn.appendChild(numSpan);
 
           btn.addEventListener('click', () => {
-            activeFilm = activeFilm === film ? '全部' : film;
+            activeFilm = activeFilm === cat.key ? '全部' : cat.key;
             applyFilters();
           });
 
@@ -2414,6 +2490,7 @@
       }
 
       function applyFilters() {
+        const autoStems = getAutoSeriesStemSet();
         const tokens = searchQuery
           .trim()
           .toLowerCase()
@@ -2421,7 +2498,8 @@
           .filter(Boolean);
 
         filteredShots = allShots.filter((shot) => {
-          if (activeFilm !== '全部' && shot.film !== activeFilm) {
+          const shotCat = getShotCategory(shot, autoStems);
+          if (activeFilm !== '全部' && shotCat.key !== activeFilm) {
             return false;
           }
           if (activeTag !== '全部' && !shot.tags.includes(activeTag)) {
@@ -2444,6 +2522,9 @@
             const haystack = [
               shot.id,
               shot.film,
+              shot.series || '',
+              shotCat.title,
+              shotCat.shortName,
               shot.tags.join(' '),
               shot.analysis,
               shot.whyGood || '',
@@ -2461,23 +2542,58 @@
         renderGrid();
       }
 
-      function groupShotsByFilm(shots) {
+      function groupShotsByCategory(shots) {
+        const autoStems = getAutoSeriesStemSet();
         const groups = new Map();
         shots.forEach((shot) => {
-          const key = shot.film || '未分类电影';
-          if (!groups.has(key)) {
-            groups.set(key, {
-              film: key,
-              meta: parseFilmMeta(key),
+          const cat = getShotCategory(shot, autoStems);
+          if (!groups.has(cat.key)) {
+            groups.set(cat.key, {
+              key: cat.key,
+              title: cat.title,
+              shortName: cat.shortName,
+              isSeries: cat.isSeries,
+              partBuckets: new Map(),
               shots: []
             });
           }
-          groups.get(key).shots.push(shot);
+          const g = groups.get(cat.key);
+          if (!g.partBuckets.has(shot.film)) {
+            g.partBuckets.set(shot.film, []);
+          }
+          g.partBuckets.get(shot.film).push(shot);
         });
-        return Array.from(groups.values());
+
+        // 同系列内部按分部片名自然归拢顺序排列（例如先放《沙丘》全部镜头，再放《沙丘2》全部镜头）
+        return Array.from(groups.values()).map((g) => {
+          const partFilms = Array.from(g.partBuckets.keys()).sort((a, b) => {
+            const ma = parseFilmMeta(a);
+            const mb = parseFilmMeta(b);
+            if (ma.year && mb.year && ma.year !== mb.year) {
+              return Number(ma.year) - Number(mb.year);
+            }
+            return ma.shortName.localeCompare(mb.shortName, 'zh-Hans-CN', { numeric: true });
+          });
+          const orderedGroupShots = [];
+          partFilms.forEach((pf) => {
+            g.partBuckets.get(pf).forEach((s) => orderedGroupShots.push(s));
+          });
+          const subtitle = g.isSeries
+            ? buildSeriesSubtitle(partFilms)
+            : parseFilmMeta(partFilms[0] || g.key).subtitle;
+          return {
+            key: g.key,
+            title: g.title,
+            shortName: g.shortName,
+            isSeries: g.isSeries,
+            partFilms,
+            subtitle,
+            shots: orderedGroupShots
+          };
+        });
       }
 
-      function createShotCard(shot, viewerOrderedList, viewerIdx, showFilmMeta) {
+      function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode) {
         const card = document.createElement('article');
         card.className = 'shot-card';
         card.tabIndex = 0;
@@ -2521,13 +2637,18 @@
         const body = document.createElement('div');
         body.className = 'card-body';
 
-        if (showFilmMeta) {
+        if (filmMetaMode === 'full' || filmMetaMode === 'part') {
           const meta = document.createElement('div');
           meta.className = 'card-meta';
 
           const filmEl = document.createElement('span');
           filmEl.className = 'card-film';
-          filmEl.textContent = shot.film;
+          if (filmMetaMode === 'part') {
+            const pm = parseFilmMeta(shot.film);
+            filmEl.textContent = pm.year ? `${pm.title} · ${pm.year}` : pm.title;
+          } else {
+            filmEl.textContent = shot.film;
+          }
 
           meta.appendChild(filmEl);
           body.appendChild(meta);
@@ -2582,7 +2703,7 @@
       function renderGrid() {
         shotGrid.innerHTML = '';
 
-        const totalFilmCount = getOrderedFilms().length;
+        const totalFilmCount = getDistinctFilmCount();
         const isFiltered = activeFilm !== '全部'
           || activeTag !== '全部'
           || Boolean(activeColorGroup)
@@ -2607,20 +2728,21 @@
           const flatGrid = document.createElement('div');
           flatGrid.className = 'shot-grid';
           filteredShots.forEach((shot, index) => {
-            flatGrid.appendChild(createShotCard(shot, filteredShots, index, true));
+            flatGrid.appendChild(createShotCard(shot, filteredShots, index, 'full'));
           });
           shotGrid.appendChild(flatGrid);
           return;
         }
 
-        const groups = groupShotsByFilm(filteredShots);
+        const groups = groupShotsByCategory(filteredShots);
+        const autoStems = getAutoSeriesStemSet();
         const totalMap = new Map();
         allShots.forEach((s) => {
-          const key = s.film || '未分类电影';
+          const key = getShotCategory(s, autoStems).key;
           totalMap.set(key, (totalMap.get(key) || 0) + 1);
         });
 
-        // 按电影分组后的扁平顺序，确保在详情页翻页时顺着同一部电影连续浏览
+        // 按电影/系列分组后的扁平顺序，确保在详情页翻页时顺着当前电影或系列顺序连续浏览
         const orderedShots = [];
         groups.forEach((g) => {
           g.shots.forEach((s) => orderedShots.push(s));
@@ -2632,8 +2754,8 @@
         groups.forEach((group) => {
           const section = document.createElement('section');
           section.className = 'film-group';
-          section.dataset.film = group.film;
-          const isCollapsed = showCollapseBtn && collapsedFilms.has(group.film);
+          section.dataset.film = group.key;
+          const isCollapsed = showCollapseBtn && collapsedFilms.has(group.key);
           if (isCollapsed) {
             section.classList.add('collapsed');
           }
@@ -2644,35 +2766,35 @@
           const titleBtn = document.createElement('button');
           titleBtn.type = 'button';
           titleBtn.className = 'film-group-title-btn';
-          titleBtn.title = activeFilm === group.film
+          titleBtn.title = activeFilm === group.key
             ? '点击返回查看全部电影'
-            : `仅查看${group.meta.title}的全部镜头`;
+            : `仅查看${group.title}的全部镜头`;
 
           const titleEl = document.createElement('h2');
           titleEl.className = 'film-group-title';
-          titleEl.textContent = group.meta.title;
+          titleEl.textContent = group.title;
           titleBtn.appendChild(titleEl);
 
-          if (group.meta.subtitle) {
+          if (group.subtitle) {
             const subEl = document.createElement('span');
             subEl.className = 'film-group-sub';
-            subEl.textContent = group.meta.subtitle;
+            subEl.textContent = group.subtitle;
             titleBtn.appendChild(subEl);
           }
 
           titleBtn.addEventListener('click', () => {
-            activeFilm = activeFilm === group.film ? '全部' : group.film;
+            activeFilm = activeFilm === group.key ? '全部' : group.key;
             applyFilters();
           });
 
           const actions = document.createElement('div');
           actions.className = 'film-group-actions';
 
-          const fullFilmTotal = totalMap.get(group.film) || group.shots.length;
+          const fullCategoryTotal = totalMap.get(group.key) || group.shots.length;
           const countEl = document.createElement('span');
           countEl.className = 'film-group-count';
-          countEl.textContent = group.shots.length < fullFilmTotal
-            ? `命中 ${group.shots.length} / ${fullFilmTotal} 帧`
+          countEl.textContent = group.shots.length < fullCategoryTotal
+            ? `命中 ${group.shots.length} / ${fullCategoryTotal} 帧`
             : `${group.shots.length} 帧`;
           actions.appendChild(countEl);
 
@@ -2683,13 +2805,13 @@
             toggleBtn.textContent = isCollapsed ? '展开' : '收起';
             toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
             toggleBtn.addEventListener('click', () => {
-              if (collapsedFilms.has(group.film)) {
-                collapsedFilms.delete(group.film);
+              if (collapsedFilms.has(group.key)) {
+                collapsedFilms.delete(group.key);
                 section.classList.remove('collapsed');
                 toggleBtn.textContent = '收起';
                 toggleBtn.setAttribute('aria-expanded', 'true');
               } else {
-                collapsedFilms.add(group.film);
+                collapsedFilms.add(group.key);
                 section.classList.add('collapsed');
                 toggleBtn.textContent = '展开';
                 toggleBtn.setAttribute('aria-expanded', 'false');
@@ -2704,9 +2826,11 @@
           const groupGrid = document.createElement('div');
           groupGrid.className = 'shot-grid';
 
+          // 系列分组内每张卡片展示极简分部标（如《沙丘2》· 2024），独立电影分组隐藏重复片名
+          const metaMode = group.isSeries ? 'part' : 'none';
           group.shots.forEach((shot) => {
             const idxInOrdered = runningIndex++;
-            groupGrid.appendChild(createShotCard(shot, orderedShots, idxInOrdered, false));
+            groupGrid.appendChild(createShotCard(shot, orderedShots, idxInOrdered, metaMode));
           });
 
           section.appendChild(header);
@@ -3112,7 +3236,8 @@
       viewerFilm.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
         if (!shot) return;
-        activeFilm = shot.film;
+        const autoStems = getAutoSeriesStemSet();
+        activeFilm = getShotCategory(shot, autoStems).key;
         applyFilters();
         closeViewer();
       });

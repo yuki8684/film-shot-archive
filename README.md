@@ -20,6 +20,7 @@ film-shot-archive/
   {
     "id": "11",
     "film": "《电影名》（English Title，年份，导演）",
+    "series": "《系列名》系列（仅系列片/续集填写，同系列自动归为一组）",
     "image": "images/11-xin-jing-tou.jpg",
     "tags": ["构图", "光影"],
     "analysis": "构图与光影客观拆解（景别、机位、构图几何、光源方向、明暗光比与色彩对比）……",
@@ -44,7 +45,7 @@ film-shot-archive/
   }
 ```
 
-> 说明：`whyGood`、`palette`、`colorNote` 与 `prompts` 均为选填字段；若省略 `palette` 与 `colorNote`，网页加载图片时会自动提取 6 色色卡并生成色彩解析；若 `prompts` 为空数组，详情页会自动隐藏空的提示词面板，并在右上角保留「+ 添加提示词」入口。
+> 说明：`series`、`whyGood`、`palette`、`colorNote` 与 `prompts` 均为选填字段；每张镜头必须准确填写 `film` 以自动按电影归类，同系列续集填写统一的 `series`（如 `"《教父》系列"`、`"《沙丘》系列"`）即可归拢在同一分类下；若省略 `palette` 与 `colorNote`，网页加载图片时会自动提取 6 色色卡并生成色彩解析；若 `prompts` 为空数组，详情页会自动隐藏空的提示词面板，并在右上角保留「+ 添加提示词」入口。
 
 ## 在线编辑与同步提示词
 
