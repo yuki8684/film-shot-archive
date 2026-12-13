@@ -35,6 +35,7 @@
       --text-muted: #6c6c78;
       --accent: #e8e2d5;
       --accent-bg: rgba(232, 226, 213, 0.12);
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
     }
 
     *, *::before, *::after {
@@ -100,9 +101,10 @@
     }
 
     .brand-title {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       color: var(--text);
       white-space: nowrap;
     }
@@ -356,19 +358,24 @@
 
     .view-switch {
       display: inline-flex;
+      height: 38px;
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
     }
 
     .view-btn {
+      height: 100%;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 13px;
+      padding: 0 11px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
       transition: background-color 0.12s ease, color 0.12s ease;
     }
@@ -428,6 +435,402 @@
       display: block;
     }
 
+    /* Collapsible Filter Drawer & Active Filter Pills */
+    .filter-toggle-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 12px;
+      gap: 6px;
+    }
+
+    .filter-toggle-btn.has-active {
+      border-color: rgba(232, 226, 213, 0.42);
+      color: var(--accent);
+      background-color: var(--accent-bg);
+    }
+
+    .filter-toggle-chevron {
+      font-size: 11px;
+      opacity: 0.78;
+      transition: transform 0.15s ease;
+    }
+
+    .filter-toggle-btn.open .filter-toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .filter-count-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #0b0b0d;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .filter-count-badge.visible {
+      display: inline-flex;
+    }
+
+    .filter-drawer {
+      display: none;
+      padding: 12px 14px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-drawer.open {
+      display: flex;
+    }
+
+    .filter-drawer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .filter-drawer-label {
+      flex: 0 0 38px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 28px;
+      white-space: nowrap;
+    }
+
+    .filter-drawer-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      flex-wrap: wrap;
+    }
+
+    .filter-drawer-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .director-btn,
+    .term-btn {
+      height: 28px;
+      padding: 0 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .director-btn:hover,
+    .term-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .director-btn.active,
+    .term-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #0b0b0d;
+      font-weight: 600;
+    }
+
+    .director-btn .tag-num,
+    .term-btn .tag-num {
+      font-size: 11px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .active-filter-pill {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 226, 213, 0.32);
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .active-filter-pill:hover {
+      background-color: rgba(232, 226, 213, 0.2);
+      border-color: rgba(232, 226, 213, 0.55);
+    }
+
+    .active-filter-clear {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .active-filter-clear:hover {
+      color: var(--text);
+    }
+
+    /* Compact Hero: Shot of the Day */
+    .hero-section {
+      margin-bottom: 28px;
+    }
+
+    .hero-section.hidden {
+      display: none;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      background: linear-gradient(135deg, #141419 0%, #101014 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-stage);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 310px;
+      background-color: var(--bg-stage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .hero-media:hover .hero-img {
+      transform: scale(1.015);
+    }
+
+    .hero-palette-strip {
+      display: flex;
+      width: 100%;
+      height: 5px;
+      background-color: var(--bg-stage);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-content {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-collapse-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .hero-collapse-btn:hover {
+      color: var(--text);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .hero-film {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      color: var(--text);
+      cursor: pointer;
+      transition: color 0.12s ease;
+    }
+
+    .hero-film:hover {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-quote {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 2px solid rgba(232, 226, 213, 0.32);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .hero-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-actions .btn {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    .hero-collapsed-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .hero-section.collapsed .hero-card {
+      display: none;
+    }
+
+    .hero-section.collapsed .hero-collapsed-bar {
+      display: flex;
+    }
+
+    .hero-collapsed-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .hero-collapsed-title {
+      font-family: var(--font-serif);
+      color: var(--text);
+      font-weight: 600;
+    }
+
     /* Main Grid Wall */
     .main-container {
       max-width: 1440px;
@@ -471,10 +874,11 @@
     }
 
     .film-group-title {
-      font-size: 17px;
+      font-family: var(--font-serif);
+      font-size: 19px;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       transition: color 0.12s ease;
     }
 
@@ -822,8 +1226,10 @@
     }
 
     .viewer-film {
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 18px;
       font-weight: 600;
+      letter-spacing: 0.03em;
       color: var(--text);
       cursor: pointer;
       transition: color 0.12s ease;
@@ -1324,6 +1730,16 @@
     }
 
     @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 16px 18px;
+      }
+
       .viewer-blocks {
         grid-template-columns: 1fr;
       }
@@ -1355,10 +1771,54 @@
       .controls {
         flex-basis: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
       .search-wrap {
         max-width: none;
+        flex: 1 1 100%;
+      }
+
+      .filter-drawer {
+        padding: 10px 12px;
+      }
+
+      .filter-drawer-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .filter-drawer-label {
+        flex: none;
+        line-height: 1.4;
+      }
+
+      .hero-section {
+        margin-bottom: 20px;
+      }
+
+      .hero-stage {
+        max-height: 220px;
+      }
+
+      .hero-content {
+        padding: 14px 16px;
+        gap: 10px;
+      }
+
+      .hero-film {
+        font-size: 18px;
+      }
+
+      .hero-quote {
+        font-size: 13px;
+        -webkit-line-clamp: 3;
+      }
+
+      .hero-actions {
+        width: 100%;
+        justify-content: flex-end;
       }
 
       .filter-tools {
@@ -1470,11 +1930,20 @@
               type="search"
               id="searchInput"
               class="search-input"
-              placeholder="搜索电影名、标签、色值或色彩关键词…"
+              placeholder="搜索电影、导演、构图词或色值…"
               autocomplete="off"
               aria-label="搜索镜头"
             >
             <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">×</button>
+          </div>
+          <button type="button" id="filterDrawerBtn" class="btn filter-toggle-btn" aria-expanded="false" aria-controls="filterDrawer">
+            <span>筛选</span>
+            <span class="filter-count-badge" id="filterCountBadge">0</span>
+            <span class="filter-toggle-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="view-switch" id="viewModeSwitch" role="group" aria-label="展示方式">
+            <button type="button" class="view-btn active" data-view="grouped">按电影</button>
+            <button type="button" class="view-btn" data-view="flat">平铺</button>
           </div>
           <button type="button" id="syncBtn" class="btn hidden" title="导出或同步修改后的 shots.json">
             <span class="sync-dot" aria-hidden="true"></span>
@@ -1484,20 +1953,77 @@
         </div>
       </div>
       <nav class="film-bar" id="filmBar" aria-label="按电影筛选"></nav>
-      <div class="filter-row">
-        <nav class="filter-bar" id="tagBar" aria-label="按标签筛选"></nav>
-        <div class="filter-tools">
-          <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
-          <div class="view-switch" id="viewModeSwitch" role="group" aria-label="展示方式">
-            <button type="button" class="view-btn active" data-view="grouped">按电影</button>
-            <button type="button" class="view-btn" data-view="flat">平铺</button>
+      <div class="active-filters-bar" id="activeFiltersBar" aria-label="当前已选筛选条件"></div>
+      <div class="filter-drawer" id="filterDrawer" aria-label="高级筛选面板">
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">导演</span>
+          <div class="filter-drawer-content" id="directorBar" role="group" aria-label="按导演筛选"></div>
+        </div>
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">构图</span>
+          <div class="filter-drawer-content" id="compositionBar" role="group" aria-label="构图快捷搜索词"></div>
+        </div>
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">标签</span>
+          <nav class="filter-drawer-content" id="tagBar" aria-label="按标签筛选"></nav>
+        </div>
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">色系</span>
+          <div class="filter-drawer-content">
+            <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
           </div>
+        </div>
+        <div class="filter-drawer-footer">
+          <span class="filter-drawer-hint">构图词将直接联动顶部搜索框，支持与导演、标签、色系组合筛选</span>
+          <button type="button" id="drawerResetBtn" class="btn btn-sm hidden">清空筛选</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="main-container">
+    <section class="hero-section hidden" id="heroSection" aria-label="今日镜头精选">
+      <div class="hero-card">
+        <div class="hero-media" id="heroMedia" role="button" tabindex="0" aria-label="查看今日镜头详情">
+          <div class="hero-stage">
+            <img class="hero-img" id="heroImg" src="" alt="" decoding="async" fetchpriority="high">
+            <span class="thumb-id" id="heroIdBadge"></span>
+          </div>
+          <div class="hero-palette-strip" id="heroPaletteStrip"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-top-meta">
+            <span class="hero-eyebrow">
+              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+              <span id="heroDateLabel">今日镜头</span>
+            </span>
+            <button type="button" class="hero-collapse-btn" id="heroCollapseBtn" title="收起今日镜头">收起</button>
+          </div>
+          <div class="hero-heading-group">
+            <h2 class="hero-film" id="heroFilm" title="点击筛选该电影"></h2>
+            <p class="hero-sub" id="heroSub"></p>
+          </div>
+          <p class="hero-quote" id="heroQuote"></p>
+          <div class="hero-footer">
+            <div class="hero-tags" id="heroTags"></div>
+            <div class="hero-actions">
+              <button type="button" class="btn" id="heroShuffleBtn">换一张</button>
+              <button type="button" class="btn btn-primary" id="heroDetailBtn">查看拉片详情</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-collapsed-bar" id="heroCollapsedBar">
+        <div class="hero-collapsed-info">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>今日镜头</span>
+          <span class="hero-collapsed-title" id="heroCollapsedTitle"></span>
+          <span id="heroCollapsedId"></span>
+        </div>
+        <button type="button" class="hero-collapse-btn" id="heroExpandBtn">展开</button>
+      </div>
+    </section>
+
     <section class="shot-wall" id="shotGrid" aria-label="镜头预览墙"></section>
 
     <noscript>
@@ -1679,6 +2205,21 @@
   <script>
     (function () {
       const PRESET_TAGS = ['构图', '光影', '配色', '运镜', '情绪', '场景'];
+      const COMPOSITION_TERMS = [
+        { label: '对称', query: '对称' },
+        { label: '框景', query: '框' },
+        { label: '纵深', query: '纵深' },
+        { label: '剪影', query: '剪影' },
+        { label: '逆光', query: '逆光' },
+        { label: '冷暖', query: '冷暖' },
+        { label: '前景', query: '前景' },
+        { label: '特写', query: '特写' },
+        { label: '远景', query: '远景' },
+        { label: '俯拍', query: '俯拍' },
+        { label: '仰拍', query: '仰拍' },
+        { label: '倒影', query: '倒影' },
+        { label: '留白', query: '留白' }
+      ];
       const COLOR_GROUPS = [
         { id: 'warm', label: '暖红 / 琥珀', bg: 'linear-gradient(135deg, #a83c32, #d49b42)' },
         { id: 'green', label: '翠绿 / 草木', bg: 'linear-gradient(135deg, #356822, #7aa33e)' },
@@ -1689,15 +2230,23 @@
       ];
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
+      const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
 
       let serverShots = [];
       let allShots = [];
       let filteredShots = [];
       let activeFilm = '全部';
+      let activeDirector = '全部';
       let activeTag = '全部';
       let activeColorGroup = '';
       let searchQuery = '';
       let groupByFilm = true;
+      let isFilterDrawerOpen = false;
+      let heroShot = null;
+      let isHeroCollapsed = false;
+      try {
+        isHeroCollapsed = localStorage.getItem(STORAGE_HERO_COLLAPSED_KEY) === '1';
+      } catch (_) {}
       const collapsedFilms = new Set();
 
       // Viewer & Prompt Editor state
@@ -1719,10 +2268,33 @@
       const syncBtnText = document.getElementById('syncBtnText');
       const randomBtn = document.getElementById('randomBtn');
       const filmBar = document.getElementById('filmBar');
+      const filterDrawerBtn = document.getElementById('filterDrawerBtn');
+      const filterCountBadge = document.getElementById('filterCountBadge');
+      const filterDrawer = document.getElementById('filterDrawer');
+      const activeFiltersBar = document.getElementById('activeFiltersBar');
+      const directorBar = document.getElementById('directorBar');
+      const compositionBar = document.getElementById('compositionBar');
+      const drawerResetBtn = document.getElementById('drawerResetBtn');
       const tagBar = document.getElementById('tagBar');
       const colorFilterBar = document.getElementById('colorFilterBar');
       const viewModeSwitch = document.getElementById('viewModeSwitch');
       const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
+      const heroSection = document.getElementById('heroSection');
+      const heroMedia = document.getElementById('heroMedia');
+      const heroImg = document.getElementById('heroImg');
+      const heroIdBadge = document.getElementById('heroIdBadge');
+      const heroPaletteStrip = document.getElementById('heroPaletteStrip');
+      const heroDateLabel = document.getElementById('heroDateLabel');
+      const heroCollapseBtn = document.getElementById('heroCollapseBtn');
+      const heroExpandBtn = document.getElementById('heroExpandBtn');
+      const heroFilm = document.getElementById('heroFilm');
+      const heroSub = document.getElementById('heroSub');
+      const heroQuote = document.getElementById('heroQuote');
+      const heroTags = document.getElementById('heroTags');
+      const heroShuffleBtn = document.getElementById('heroShuffleBtn');
+      const heroDetailBtn = document.getElementById('heroDetailBtn');
+      const heroCollapsedTitle = document.getElementById('heroCollapsedTitle');
+      const heroCollapsedId = document.getElementById('heroCollapsedId');
       const shotGrid = document.getElementById('shotGrid');
       const emptyState = document.getElementById('emptyState');
       const emptyTitle = document.getElementById('emptyTitle');
@@ -2428,7 +3000,16 @@
           btn.appendChild(numSpan);
 
           btn.addEventListener('click', () => {
-            activeFilm = activeFilm === cat.key ? '全部' : cat.key;
+            const nextFilm = activeFilm === cat.key ? '全部' : cat.key;
+            activeFilm = nextFilm;
+            if (activeFilm !== '全部' && activeDirector !== '全部') {
+              const autoStemsNow = getAutoSeriesStemSet();
+              const hasMatch = allShots.some((s) =>
+                getShotCategory(s, autoStemsNow).key === activeFilm
+                && parseFilmMeta(s.film).director === activeDirector
+              );
+              if (!hasMatch) activeDirector = '全部';
+            }
             applyFilters();
           });
 
@@ -2487,12 +3068,133 @@
         });
       }
 
+      function getOrderedDirectors() {
+        const map = new Map();
+        allShots.forEach((shot) => {
+          const dir = parseFilmMeta(shot.film).director;
+          if (!dir) return;
+          map.set(dir, (map.get(dir) || 0) + 1);
+        });
+        return Array.from(map.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'))
+          .map(([name, count]) => ({ name, count }));
+      }
+
+      function renderDirectorBar() {
+        directorBar.innerHTML = '';
+        const directors = getOrderedDirectors();
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'director-btn' + (activeDirector === '全部' ? ' active' : '');
+        allBtn.innerHTML = `<span>全部</span><span class="tag-num">${allShots.length}</span>`;
+        allBtn.addEventListener('click', () => {
+          activeDirector = '全部';
+          applyFilters();
+        });
+        directorBar.appendChild(allBtn);
+
+        directors.forEach((dir) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'director-btn' + (activeDirector === dir.name ? ' active' : '');
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = dir.name;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tag-num';
+          numSpan.textContent = String(dir.count);
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener('click', () => {
+            activeDirector = activeDirector === dir.name ? '全部' : dir.name;
+            if (activeDirector !== '全部' && activeFilm !== '全部') {
+              const autoStemsNow = getAutoSeriesStemSet();
+              const hasMatch = allShots.some((s) =>
+                getShotCategory(s, autoStemsNow).key === activeFilm
+                && parseFilmMeta(s.film).director === activeDirector
+              );
+              if (!hasMatch) activeFilm = '全部';
+            }
+            applyFilters();
+          });
+
+          directorBar.appendChild(btn);
+        });
+      }
+
+      function buildShotSearchHaystack(shot, shotCat) {
+        const promptText = (shot.prompts || [])
+          .map((p) => `${p.label} ${p.zh} ${p.en}`)
+          .join(' ');
+        const colorText = [
+          shot.colorNote || '',
+          ...(shot.palette || []).map((sw) => `${sw.hex} ${sw.name}`)
+        ].join(' ');
+        return [
+          shot.id,
+          shot.film,
+          shot.series || '',
+          shotCat ? shotCat.title : '',
+          shotCat ? shotCat.shortName : '',
+          shot.tags.join(' '),
+          shot.analysis,
+          shot.whyGood || '',
+          colorText,
+          promptText
+        ].join(' ').toLowerCase();
+      }
+
+      function renderCompositionBar() {
+        compositionBar.innerHTML = '';
+        const currentTrimmed = searchQuery.trim().toLowerCase();
+        const autoStems = getAutoSeriesStemSet();
+
+        COMPOSITION_TERMS.forEach((term) => {
+          const q = term.query.toLowerCase();
+          const count = allShots.filter((s) =>
+            buildShotSearchHaystack(s, getShotCategory(s, autoStems)).includes(q)
+          ).length;
+          if (count === 0) return;
+
+          const isActive = currentTrimmed === term.query.toLowerCase();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'term-btn' + (isActive ? ' active' : '');
+          btn.title = isActive ? `点击取消「${term.label}」检索` : `按「${term.label}」检索相关镜头`;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = term.label;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tag-num';
+          numSpan.textContent = String(count);
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener('click', () => {
+            if (isActive) {
+              searchQuery = '';
+              searchInput.value = '';
+              searchClear.classList.remove('visible');
+            } else {
+              searchQuery = term.query;
+              searchInput.value = term.query;
+              searchClear.classList.add('visible');
+            }
+            applyFilters();
+          });
+
+          compositionBar.appendChild(btn);
+        });
+      }
+
       function renderColorFilterBar() {
         colorFilterBar.innerHTML = '';
-        const label = document.createElement('span');
-        label.className = 'color-filter-label';
-        label.textContent = '色系';
-        colorFilterBar.appendChild(label);
 
         COLOR_GROUPS.forEach((grp) => {
           const btn = document.createElement('button');
@@ -2516,6 +3218,170 @@
         });
       }
 
+      function isAnyFilterActive() {
+        return activeFilm !== '全部'
+          || activeDirector !== '全部'
+          || activeTag !== '全部'
+          || Boolean(activeColorGroup)
+          || searchQuery.trim() !== '';
+      }
+
+      function updateFilterDrawerUI() {
+        const drawerItems = [];
+        if (activeDirector !== '全部') {
+          drawerItems.push({
+            label: `导演：${activeDirector}`,
+            clear: () => { activeDirector = '全部'; applyFilters(); }
+          });
+        }
+        if (activeTag !== '全部') {
+          drawerItems.push({
+            label: `标签：${activeTag}`,
+            clear: () => { activeTag = '全部'; applyFilters(); }
+          });
+        }
+        if (activeColorGroup) {
+          const grp = COLOR_GROUPS.find((g) => g.id === activeColorGroup);
+          drawerItems.push({
+            label: `色系：${grp ? grp.label : activeColorGroup}`,
+            clear: () => { activeColorGroup = ''; applyFilters(); }
+          });
+        }
+
+        const count = drawerItems.length;
+        filterCountBadge.textContent = String(count);
+        filterCountBadge.classList.toggle('visible', count > 0);
+        filterDrawerBtn.classList.toggle('has-active', count > 0);
+        filterDrawerBtn.classList.toggle('open', isFilterDrawerOpen);
+        filterDrawerBtn.setAttribute('aria-expanded', String(isFilterDrawerOpen));
+        filterDrawer.classList.toggle('open', isFilterDrawerOpen);
+        drawerResetBtn.classList.toggle('hidden', !isAnyFilterActive());
+
+        activeFiltersBar.innerHTML = '';
+        if (!isFilterDrawerOpen && count > 0) {
+          drawerItems.forEach((item) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'active-filter-pill';
+            pill.innerHTML = `<span>${item.label}</span><span aria-hidden="true">×</span>`;
+            pill.title = `移除 ${item.label}`;
+            pill.addEventListener('click', item.clear);
+            activeFiltersBar.appendChild(pill);
+          });
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'active-filter-clear';
+          clearBtn.textContent = '清空';
+          clearBtn.addEventListener('click', resetAllFilters);
+          activeFiltersBar.appendChild(clearBtn);
+          activeFiltersBar.classList.add('visible');
+        } else {
+          activeFiltersBar.classList.remove('visible');
+        }
+      }
+
+      function resetAllFilters() {
+        activeFilm = '全部';
+        activeDirector = '全部';
+        activeTag = '全部';
+        activeColorGroup = '';
+        searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        applyFilters();
+      }
+
+      function getTodayDateParts() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return { key: `${y}-${m}-${d}`, display: `${y}.${m}.${d}` };
+      }
+
+      function getHeroPool() {
+        const curated = allShots.filter((s) => s.whyGood && s.whyGood.trim().length > 0);
+        return curated.length > 0 ? curated : allShots;
+      }
+
+      function pickDailyHeroShot() {
+        const pool = getHeroPool();
+        if (!pool.length) return null;
+        const { key } = getTodayDateParts();
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) {
+          hash = ((hash * 31) + key.charCodeAt(i)) >>> 0;
+        }
+        return pool[hash % pool.length];
+      }
+
+      function cycleHeroShot() {
+        const pool = getHeroPool();
+        if (pool.length <= 1) return;
+        let next = heroShot;
+        for (let attempt = 0; attempt < 8 && next === heroShot; attempt++) {
+          next = pool[Math.floor(Math.random() * pool.length)];
+        }
+        if (next === heroShot) {
+          const curIdx = pool.indexOf(heroShot);
+          next = pool[(curIdx + 1) % pool.length];
+        }
+        heroShot = next;
+        renderHero();
+      }
+
+      function openHeroViewer() {
+        if (!heroShot) return;
+        const idx = allShots.findIndex((s) => s.id === heroShot.id);
+        if (idx >= 0) {
+          openViewer(allShots, idx, false);
+        } else {
+          openViewer([heroShot], 0, false);
+        }
+      }
+
+      function renderHero() {
+        if (!allShots.length || isAnyFilterActive()) {
+          heroSection.classList.add('hidden');
+          return;
+        }
+        if (!heroShot || !allShots.some((s) => s.id === heroShot.id)) {
+          heroShot = pickDailyHeroShot();
+        }
+        if (!heroShot) {
+          heroSection.classList.add('hidden');
+          return;
+        }
+
+        const meta = parseFilmMeta(heroShot.film);
+        const { display } = getTodayDateParts();
+        heroSection.classList.remove('hidden');
+        heroSection.classList.toggle('collapsed', isHeroCollapsed);
+
+        heroDateLabel.textContent = `今日镜头 · ${display}`;
+        heroImg.src = heroShot.image;
+        heroImg.alt = `${heroShot.film} - 今日镜头 #${heroShot.id}`;
+        heroIdBadge.textContent = `#${heroShot.id}`;
+        heroFilm.textContent = meta.title;
+        heroSub.textContent = meta.subtitle || heroShot.film;
+        heroQuote.textContent = (heroShot.whyGood && heroShot.whyGood.trim())
+          ? heroShot.whyGood.trim()
+          : heroShot.analysis;
+
+        heroCollapsedTitle.textContent = meta.title;
+        heroCollapsedId.textContent = `#${heroShot.id}`;
+
+        populateStripSegments(heroPaletteStrip, heroShot.palette || []);
+
+        heroTags.innerHTML = '';
+        (heroShot.tags || []).slice(0, 4).forEach((tag) => {
+          const chip = document.createElement('span');
+          chip.className = 'mini-tag';
+          chip.textContent = tag;
+          heroTags.appendChild(chip);
+        });
+      }
+
       function applyFilters() {
         const autoStems = getAutoSeriesStemSet();
         const tokens = searchQuery
@@ -2529,6 +3395,9 @@
           if (activeFilm !== '全部' && shotCat.key !== activeFilm) {
             return false;
           }
+          if (activeDirector !== '全部' && parseFilmMeta(shot.film).director !== activeDirector) {
+            return false;
+          }
           if (activeTag !== '全部' && !shot.tags.includes(activeTag)) {
             return false;
           }
@@ -2539,33 +3408,19 @@
             }
           }
           if (tokens.length > 0) {
-            const promptText = (shot.prompts || [])
-              .map((p) => `${p.label} ${p.zh} ${p.en}`)
-              .join(' ');
-            const colorText = [
-              shot.colorNote || '',
-              ...(shot.palette || []).map((sw) => `${sw.hex} ${sw.name}`)
-            ].join(' ');
-            const haystack = [
-              shot.id,
-              shot.film,
-              shot.series || '',
-              shotCat.title,
-              shotCat.shortName,
-              shot.tags.join(' '),
-              shot.analysis,
-              shot.whyGood || '',
-              colorText,
-              promptText
-            ].join(' ').toLowerCase();
+            const haystack = buildShotSearchHaystack(shot, shotCat);
             return tokens.every((tk) => haystack.includes(tk));
           }
           return true;
         });
 
         renderFilmBar();
+        renderDirectorBar();
+        renderCompositionBar();
         renderTagBar();
         renderColorFilterBar();
+        updateFilterDrawerUI();
+        renderHero();
         renderGrid();
       }
 
@@ -2731,10 +3586,7 @@
         shotGrid.innerHTML = '';
 
         const totalFilmCount = getDistinctFilmCount();
-        const isFiltered = activeFilm !== '全部'
-          || activeTag !== '全部'
-          || Boolean(activeColorGroup)
-          || searchQuery.trim() !== '';
+        const isFiltered = isAnyFilterActive();
 
         shotCountEl.textContent = isFiltered
           ? `筛选 ${filteredShots.length} / ${allShots.length} 帧`
@@ -3231,14 +4083,39 @@
         }
       });
 
-      resetFilterBtn.addEventListener('click', () => {
-        activeFilm = '全部';
-        activeTag = '全部';
-        activeColorGroup = '';
-        searchQuery = '';
-        searchInput.value = '';
-        searchClear.classList.remove('visible');
+      resetFilterBtn.addEventListener('click', resetAllFilters);
+      drawerResetBtn.addEventListener('click', resetAllFilters);
+
+      filterDrawerBtn.addEventListener('click', () => {
+        isFilterDrawerOpen = !isFilterDrawerOpen;
+        updateFilterDrawerUI();
+      });
+
+      heroMedia.addEventListener('click', openHeroViewer);
+      heroMedia.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openHeroViewer();
+        }
+      });
+      heroDetailBtn.addEventListener('click', openHeroViewer);
+      heroShuffleBtn.addEventListener('click', cycleHeroShot);
+      heroFilm.addEventListener('click', () => {
+        if (!heroShot) return;
+        const autoStems = getAutoSeriesStemSet();
+        activeFilm = getShotCategory(heroShot, autoStems).key;
+        activeDirector = '全部';
         applyFilters();
+      });
+      heroCollapseBtn.addEventListener('click', () => {
+        isHeroCollapsed = true;
+        try { localStorage.setItem(STORAGE_HERO_COLLAPSED_KEY, '1'); } catch (_) {}
+        renderHero();
+      });
+      heroExpandBtn.addEventListener('click', () => {
+        isHeroCollapsed = false;
+        try { localStorage.removeItem(STORAGE_HERO_COLLAPSED_KEY); } catch (_) {}
+        renderHero();
       });
 
       viewModeBtns.forEach((btn) => {
@@ -3265,6 +4142,7 @@
         if (!shot) return;
         const autoStems = getAutoSeriesStemSet();
         activeFilm = getShotCategory(shot, autoStems).key;
+        activeDirector = '全部';
         applyFilters();
         closeViewer();
       });
@@ -3581,7 +4459,13 @@
           return;
         }
 
-        if (!viewerModal.classList.contains('open')) return;
+        if (!viewerModal.classList.contains('open')) {
+          if (e.key === 'Escape' && isFilterDrawerOpen && !isTyping) {
+            isFilterDrawerOpen = false;
+            updateFilterDrawerUI();
+          }
+          return;
+        }
 
         if (e.key === 'Escape') {
           if (isEditingPrompt) {
