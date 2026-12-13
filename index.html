@@ -1156,6 +1156,62 @@
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
     }
 
+    .viewer-img.has-ar {
+      width: min(100%, calc(56vh * var(--img-ar)));
+      width: min(100%, calc(56dvh * var(--img-ar)));
+      height: auto;
+    }
+
+    .stage-loading-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .stage-loading-bar.active {
+      opacity: 1;
+    }
+
+    .stage-loading-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(232, 226, 213, 0.78), transparent);
+      animation: stageLoadSlide 1.05s ease-in-out infinite;
+    }
+
+    @keyframes stageLoadSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(340%); }
+    }
+
+    .stage-hd-status {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(11, 11, 13, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .stage-hd-status.active {
+      opacity: 1;
+    }
+
     .stage-nav {
       position: absolute;
       top: 50%;
@@ -1863,6 +1919,16 @@
         max-height: 46dvh;
       }
 
+      .viewer-img.has-ar {
+        width: min(100%, calc(46vh * var(--img-ar)));
+        width: min(100%, calc(46dvh * var(--img-ar)));
+      }
+
+      .stage-hd-status {
+        right: 12px;
+        bottom: 8px;
+      }
+
       .stage-nav {
         display: none;
       }
@@ -2062,9 +2128,11 @@
     </div>
 
     <div class="viewer-stage" id="viewerStage">
+      <div class="stage-loading-bar" id="stageLoadingBar" aria-hidden="true"></div>
       <button type="button" class="stage-nav stage-prev" id="prevBtn" aria-label="上一张" title="上一张 (←)">‹</button>
-      <img class="viewer-img" id="viewerImg" src="" alt="">
+      <img class="viewer-img" id="viewerImg" src="" alt="" decoding="async">
       <button type="button" class="stage-nav stage-next" id="nextBtn" aria-label="下一张" title="下一张 (→)">›</button>
+      <span class="stage-hd-status" id="stageHdStatus" aria-live="polite">加载高清原图…</span>
     </div>
 
     <div class="mobile-nav-bar">
@@ -2253,6 +2321,11 @@
       let viewerList = [];
       let viewerIndex = -1;
       let isRandomMode = false;
+      let viewerLoadSeq = 0;
+      let viewerLoadingTimer = null;
+      const MAX_PRELOADED_ORIGINALS = 24;
+      const loadedOriginalCache = new Map(); // url -> HTMLImageElement (LRU)
+      const inflightOriginalLoads = new Map(); // url -> Promise<HTMLImageElement>
       let promptLang = 'zh';
       let activePromptIndex = 0;
       let isEditingPrompt = false;
@@ -2311,6 +2384,8 @@
       const modalSyncBtnText = document.getElementById('modalSyncBtnText');
       const modalRandomBtn = document.getElementById('modalRandomBtn');
       const viewerStage = document.getElementById('viewerStage');
+      const stageLoadingBar = document.getElementById('stageLoadingBar');
+      const stageHdStatus = document.getElementById('stageHdStatus');
       const viewerImg = document.getElementById('viewerImg');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
@@ -3556,6 +3631,10 @@
         card.appendChild(paletteStrip);
         card.appendChild(body);
 
+        card.addEventListener('mouseenter', () => {
+          preloadOriginalImage(shot.image);
+        }, { passive: true });
+
         card.addEventListener('click', () => {
           openViewer(viewerOrderedList, viewerIdx, false);
         });
@@ -3732,6 +3811,9 @@
       }
 
       function closeViewer() {
+        viewerLoadSeq++;
+        clearViewerLoadingTimer();
+        setViewerLoadingIndicator(false);
         isEditingPrompt = false;
         viewerModal.classList.remove('open');
         document.body.classList.remove('modal-open');
@@ -4021,12 +4103,157 @@
         return `电影色彩参考：${note.replace(/。$/, '')}；核心色卡：${topSwatches}`;
       }
 
+      function setViewerLoadingIndicator(visible) {
+        stageLoadingBar.classList.toggle('active', visible);
+        stageHdStatus.classList.toggle('active', visible);
+      }
+
+      function clearViewerLoadingTimer() {
+        if (viewerLoadingTimer) {
+          clearTimeout(viewerLoadingTimer);
+          viewerLoadingTimer = null;
+        }
+      }
+
+      /**
+       * 后台预加载并解码单张无损原图，内置去重与 LRU 缓存，避免被浏览器提前回收解码缓存
+       */
+      function preloadOriginalImage(url) {
+        if (!url) return Promise.resolve(null);
+        if (loadedOriginalCache.has(url)) {
+          const cached = loadedOriginalCache.get(url);
+          loadedOriginalCache.delete(url);
+          loadedOriginalCache.set(url, cached);
+          return Promise.resolve(cached);
+        }
+        if (inflightOriginalLoads.has(url)) {
+          return inflightOriginalLoads.get(url);
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => {
+            const finalize = () => {
+              inflightOriginalLoads.delete(url);
+              loadedOriginalCache.set(url, img);
+              while (loadedOriginalCache.size > MAX_PRELOADED_ORIGINALS) {
+                const oldestKey = loadedOriginalCache.keys().next().value;
+                loadedOriginalCache.delete(oldestKey);
+              }
+              resolve(img);
+            };
+            if (typeof img.decode === 'function') {
+              img.decode().then(finalize, finalize);
+            } else {
+              finalize();
+            }
+          };
+          img.onerror = (err) => {
+            inflightOriginalLoads.delete(url);
+            reject(err);
+          };
+          img.src = url;
+        });
+
+        inflightOriginalLoads.set(url, promise);
+        return promise;
+      }
+
+      /**
+       * 静默预热相邻镜头原图与缩略图（优先 +1 / -1 / +2，其次 +3 / -2）
+       */
+      function preloadViewerNeighbors(list, centerIdx, offsets) {
+        if (!list || list.length <= 1) return;
+        const seen = new Set();
+        const current = list[centerIdx];
+        if (current) seen.add(current.image);
+
+        offsets.forEach((offset) => {
+          const idx = ((centerIdx + offset) % list.length + list.length) % list.length;
+          const target = list[idx];
+          if (!target || seen.has(target.image)) return;
+          seen.add(target.image);
+          preloadOriginalImage(target.image).catch(() => {});
+          if (target.thumb && target.thumb !== target.image) {
+            const tImg = new Image();
+            tImg.decoding = 'async';
+            tImg.src = target.thumb;
+          }
+        });
+      }
+
+      /**
+       * 详情页无缝换图：命中原图缓存则 0ms 秒出高清图；未命中则立刻用已缓存缩略图同步占位，
+       * 后台解码原图后按相同画幅比例零跳动升级为无损原图。
+       */
+      function updateViewerImageSmooth(shot) {
+        const seq = ++viewerLoadSeq;
+        clearViewerLoadingTimer();
+        setViewerLoadingIndicator(false);
+
+        const origUrl = shot.image;
+        const thumbUrl = shot.thumb && shot.thumb !== origUrl ? shot.thumb : '';
+        viewerImg.alt = `${shot.film} - 镜头 ${shot.id}`;
+
+        const cachedOrig = loadedOriginalCache.get(origUrl);
+        if (cachedOrig && cachedOrig.naturalWidth > 0) {
+          viewerImg.style.setProperty('--img-ar', String(cachedOrig.naturalWidth / cachedOrig.naturalHeight));
+          viewerImg.classList.add('has-ar');
+          viewerImg.src = origUrl;
+          preloadViewerNeighbors(viewerList, viewerIndex, [1, -1, 2, 3, -2]);
+          return;
+        }
+
+        // 先尝试立刻用缩略图同步占位，消除文字先变而画面滞后的错位感
+        if (thumbUrl) {
+          viewerImg.classList.remove('has-ar');
+          viewerImg.src = thumbUrl;
+        } else {
+          viewerImg.classList.remove('has-ar');
+          viewerImg.src = origUrl;
+        }
+
+        // 若原图超过 140ms 尚未到达，才显示克制的加载细线与状态提示
+        viewerLoadingTimer = setTimeout(() => {
+          if (seq === viewerLoadSeq) {
+            setViewerLoadingIndicator(true);
+          }
+        }, 140);
+
+        // 先拉当前页高清原图，同时小并发预热紧邻 +1 / -1
+        preloadViewerNeighbors(viewerList, viewerIndex, [1, -1]);
+
+        preloadOriginalImage(origUrl)
+          .then((loadedImg) => {
+            if (seq !== viewerLoadSeq) return;
+            clearViewerLoadingTimer();
+            setViewerLoadingIndicator(false);
+            if (loadedImg && loadedImg.naturalWidth > 0) {
+              viewerImg.style.setProperty('--img-ar', String(loadedImg.naturalWidth / loadedImg.naturalHeight));
+              viewerImg.classList.add('has-ar');
+            }
+            if (viewerImg.getAttribute('src') !== origUrl) {
+              viewerImg.src = origUrl;
+            }
+            // 当前页高清图落地后，再预热更远的 +2 / +3 / -2，避免抢占当前页带宽
+            preloadViewerNeighbors(viewerList, viewerIndex, [2, 3, -2]);
+          })
+          .catch(() => {
+            if (seq !== viewerLoadSeq) return;
+            clearViewerLoadingTimer();
+            setViewerLoadingIndicator(false);
+            if (viewerImg.getAttribute('src') !== origUrl) {
+              viewerImg.src = origUrl;
+            }
+          });
+      }
+
       function updateViewerContent() {
         const shot = viewerList[viewerIndex];
         if (!shot) return;
 
-        viewerImg.src = shot.image;
-        viewerImg.alt = `${shot.film} - 镜头 ${shot.id}`;
+        updateViewerImageSmooth(shot);
         viewerProgress.textContent = `#${shot.id} · ${viewerIndex + 1} / ${viewerList.length}`;
         randomBadge.classList.toggle('visible', isRandomMode);
         modalRandomBtn.textContent = isRandomMode ? '再抽一张' : '随机抽一张';
@@ -4072,6 +4299,10 @@
       });
 
       viewerImg.addEventListener('load', () => {
+        if (viewerImg.naturalWidth > 0 && viewerImg.naturalHeight > 0) {
+          viewerImg.style.setProperty('--img-ar', String(viewerImg.naturalWidth / viewerImg.naturalHeight));
+          viewerImg.classList.add('has-ar');
+        }
         const shot = viewerList[viewerIndex];
         if (shot && (!shot.palette || shot.palette.length === 0)) {
           const auto = extractPaletteFromImageElement(viewerImg);
@@ -4156,6 +4387,12 @@
       });
 
       closeModalBtn.addEventListener('click', closeViewer);
+      prevBtn.addEventListener('mouseenter', () => {
+        preloadViewerNeighbors(viewerList, viewerIndex, [-1, -2]);
+      }, { passive: true });
+      nextBtn.addEventListener('mouseenter', () => {
+        preloadViewerNeighbors(viewerList, viewerIndex, [1, 2]);
+      }, { passive: true });
       prevBtn.addEventListener('click', () => stepViewer(-1));
       nextBtn.addEventListener('click', () => stepViewer(1));
       mobilePrevBtn.addEventListener('click', () => stepViewer(-1));
