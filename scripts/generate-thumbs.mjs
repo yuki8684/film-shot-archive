@@ -4,7 +4,7 @@
  *
  * 原则：
  * 1. 只读取 images/ 无损原图，严禁修改、覆盖或删除 images/ 中的任何文件；
- * 2. 在独立的 thumbs/ 目录生成保留原始画幅的 WebP 缩略图（最大宽度 720px）；
+ * 2. 在独立的 thumbs/ 目录生成保留原始画幅的 WebP 缩略图（最大宽度 1080px）；
  * 3. 自动同步更新 shots.json 中每条记录的 thumb 字段（紧随 image 字段之后）；
  * 4. 可选生成根目录 og-cover.jpg（1200x630）供微信及社交平台分享卡片使用。
  *
@@ -30,7 +30,7 @@ const OG_COVER_PATH = path.join(ROOT_DIR, 'og-cover.jpg');
 
 // 默认用于 Open Graph 分享封面的代表帧（#01 电车红椅，1.78:1）
 const OG_SOURCE_SHOT_ID = '01';
-const THUMB_MAX_WIDTH = 720;
+const THUMB_MAX_WIDTH = 1080;
 const WEBP_QUALITY = 82;
 const CONCURRENCY = 6;
 const FORCE = process.argv.includes('--force');

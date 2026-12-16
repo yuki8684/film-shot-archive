@@ -24,18 +24,19 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0b0d;
-      --bg-elevated: #121216;
-      --bg-card: #141418;
-      --bg-stage: #050507;
-      --border: #222228;
-      --border-hover: #3a3a44;
-      --text: #ededf0;
-      --text-secondary: #a0a0ab;
-      --text-muted: #6c6c78;
+      --bg: #0a0a0a;
+      --bg-elevated: #111114;
+      --bg-card: #111113;
+      --bg-stage: #000000;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --text: #f0f0f2;
+      --text-secondary: #a8a8b4;
+      --text-muted: #8c8c98;
       --accent: #e8e2d5;
       --accent-bg: rgba(232, 226, 213, 0.12);
       --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     *, *::before, *::after {
@@ -70,19 +71,17 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background-color: rgba(11, 11, 13, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .header-inner {
-      max-width: 1440px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 16px 24px 14px;
+      padding: 15px 24px 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .top-bar {
@@ -110,7 +109,9 @@
     }
 
     .shot-count {
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -726,9 +727,9 @@
       flex-wrap: wrap;
     }
 
-    /* Compact Hero: Shot of the Day */
+    /* Compact Hero: Shot of the Day (Ambient Glow) */
     .hero-section {
-      margin-bottom: 28px;
+      margin-bottom: 52px;
     }
 
     .hero-section.hidden {
@@ -736,12 +737,30 @@
     }
 
     .hero-card {
+      --glow-rgb: 120, 120, 130;
+      --glow-alpha: 0.16;
+      --glow-hover-alpha: 0.24;
+      --glow-ring-alpha: 0.24;
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-      background: linear-gradient(135deg, #141419 0%, #101014 100%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 16px;
+      background: linear-gradient(
+        160deg,
+        rgba(var(--glow-rgb), var(--glow-alpha)) 0%,
+        rgba(12, 12, 14, 0.94) 68%,
+        #0a0a0a 100%
+      );
+      border: none;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(var(--glow-rgb), 0.14);
       overflow: hidden;
+      transition: box-shadow 260ms ease;
+    }
+
+    .hero-card:hover {
+      box-shadow: inset 0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha));
     }
 
     .hero-media {
@@ -749,6 +768,8 @@
       display: flex;
       flex-direction: column;
       background-color: var(--bg-stage);
+      border-radius: 8px;
+      overflow: hidden;
       cursor: pointer;
       min-width: 0;
     }
@@ -757,7 +778,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 310px;
+      max-height: 330px;
       background-color: var(--bg-stage);
       display: flex;
       align-items: center;
@@ -770,29 +791,33 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: transform 0.28s ease;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-media:hover .hero-img {
-      transform: scale(1.015);
+    .hero-img.loaded {
+      opacity: 1;
+    }
+
+    .hero-media:hover .hero-img.loaded {
+      transform: scale(1.018);
     }
 
     .hero-palette-strip {
       display: flex;
       width: 100%;
-      height: 5px;
+      height: 4px;
       background-color: var(--bg-stage);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .hero-content {
-      padding: 20px 24px;
+      padding: 6px 10px 6px 2px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
       min-width: 0;
-      border-left: 1px solid var(--border);
     }
 
     .hero-top-meta {
@@ -806,8 +831,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
       color: var(--accent);
       text-transform: uppercase;
     }
@@ -826,32 +852,32 @@
       color: var(--text-muted);
       font-size: 12px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 4px 8px;
       border-radius: 4px;
-      transition: color 0.12s ease, background-color 0.12s ease;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     .hero-collapse-btn:hover {
       color: var(--text);
-      background-color: rgba(255, 255, 255, 0.05);
+      background-color: rgba(255, 255, 255, 0.06);
     }
 
     .hero-heading-group {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       min-width: 0;
     }
 
     .hero-film {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 600;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       line-height: 1.3;
       color: var(--text);
       cursor: pointer;
-      transition: color 0.12s ease;
+      transition: color 0.15s ease;
     }
 
     .hero-film:hover {
@@ -859,7 +885,9 @@
     }
 
     .hero-sub {
-      font-size: 12.5px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -868,10 +896,10 @@
 
     .hero-quote {
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: var(--text-secondary);
       padding-left: 12px;
-      border-left: 2px solid rgba(232, 226, 213, 0.32);
+      border-left: 2px solid rgba(var(--glow-rgb), 0.45);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -901,7 +929,7 @@
     }
 
     .hero-actions .btn {
-      height: 32px;
+      height: 34px;
       padding: 0 12px;
       font-size: 12.5px;
     }
@@ -911,10 +939,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       font-size: 12.5px;
       color: var(--text-secondary);
     }
@@ -943,32 +970,31 @@
       font-weight: 600;
     }
 
-    /* Main Grid Wall */
+    /* Main Grid Wall — A Screening Room + C Palette Ambient Glow */
     .main-container {
-      max-width: 1440px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 32px 24px 64px;
     }
 
     .shot-wall {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 64px;
     }
 
     .film-group {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 24px;
     }
 
     .film-group-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      gap: 14px;
+      padding-bottom: 4px;
       flex-wrap: wrap;
     }
 
@@ -978,7 +1004,7 @@
       padding: 0;
       display: inline-flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
       text-align: left;
       cursor: pointer;
@@ -987,11 +1013,11 @@
 
     .film-group-title {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: 0.04em;
-      transition: color 0.12s ease;
+      letter-spacing: 0.05em;
+      transition: color 0.15s ease;
     }
 
     .film-group-title-btn:hover .film-group-title {
@@ -999,35 +1025,39 @@
     }
 
     .film-group-sub {
-      font-size: 12.5px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     .film-group-actions {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
     .film-group-count {
-      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .film-group-toggle {
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 12px;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
-      transition: border-color 0.12s ease, color 0.12s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .film-group-toggle:hover {
@@ -1041,35 +1071,67 @@
 
     .shot-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 44px;
     }
 
     .shot-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
+      --glow-rgb: 120, 120, 130;
+      --glow-alpha: 0.15;
+      --glow-hover-alpha: 0.23;
+      --glow-ring-alpha: 0.28;
+      position: relative;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      background: linear-gradient(
+        160deg,
+        rgba(var(--glow-rgb), var(--glow-alpha)) 0%,
+        rgba(12, 12, 14, 0.94) 68%,
+        #0a0a0a 100%
+      );
+      border: none;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.12s ease;
+      gap: 11px;
+      isolation: isolate;
     }
 
-    .shot-card:hover {
-      border-color: var(--border-hover);
+    .shot-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        160deg,
+        rgba(var(--glow-rgb), var(--glow-hover-alpha)) 0%,
+        rgba(var(--glow-rgb), 0.05) 56%,
+        transparent 100%
+      );
+      box-shadow: inset 0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+
+    .shot-card:hover::before,
+    .shot-card:focus-visible::before {
+      opacity: 1;
     }
 
     .shot-card:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
 
     .thumb-wrap {
       position: relative;
+      z-index: 1;
       width: 100%;
       aspect-ratio: 16 / 9;
       background-color: var(--bg-stage);
+      border-radius: 8px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1081,28 +1143,87 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .thumb-img.loaded {
+      opacity: 1;
+    }
+
+    .shot-card:hover .thumb-img.loaded,
+    .shot-card:focus-visible .thumb-img.loaded {
+      transform: scale(1.018);
     }
 
     .thumb-id {
       position: absolute;
-      left: 8px;
-      bottom: 8px;
-      padding: 2px 6px;
+      left: 10px;
+      bottom: 10px;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
       font-size: 11px;
       line-height: 1.3;
+      letter-spacing: 0.06em;
       font-variant-numeric: tabular-nums;
-      color: rgba(237, 237, 240, 0.9);
-      background-color: rgba(5, 5, 7, 0.72);
+      color: rgba(240, 240, 242, 0.92);
+      background-color: rgba(0, 0, 0, 0.72);
       border-radius: 3px;
+    }
+
+    .thumb-hover-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 28px 12px 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.36) 58%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    @media (hover: hover) {
+      .shot-card:hover .thumb-hover-overlay,
+      .shot-card:focus-visible .thumb-hover-overlay {
+        opacity: 1;
+      }
+    }
+
+    @media (hover: none) {
+      .thumb-hover-overlay {
+        display: none;
+      }
+    }
+
+    .thumb-hover-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thumb-hover-action {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .card-palette-strip {
       display: flex;
-      width: 100%;
-      height: 5px;
+      width: calc(100% + 24px);
+      margin-left: -12px;
+      height: 4px;
       background-color: var(--bg-stage);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.35);
     }
 
     .strip-seg {
@@ -1110,27 +1231,54 @@
       min-width: 2px;
     }
 
-    .card-body {
-      padding: 12px 14px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .card-meta {
+    .card-caption-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-    }
-
-    .card-film {
-      font-size: 12px;
+      padding: 0 2px;
+      min-width: 0;
+      font-size: 11.5px;
+      line-height: 1.45;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: color 220ms ease;
+    }
+
+    .shot-card:hover .card-caption-row,
+    .shot-card:focus-visible .card-caption-row {
+      color: var(--text);
+    }
+
+    .card-caption-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .card-caption-sep {
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    .card-caption-title {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
       min-width: 0;
+    }
+
+    .card-caption-zh {
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
     .card-tags {
@@ -1142,20 +1290,10 @@
     .mini-tag {
       font-size: 11px;
       line-height: 1.4;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 3px;
-      background-color: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-    }
-
-    .card-analysis {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--text);
     }
 
     /* Empty / Status States */
@@ -1213,8 +1351,8 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 20px;
-      background-color: rgba(11, 11, 13, 0.96);
-      border-bottom: 1px solid var(--border);
+      background-color: rgba(0, 0, 0, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .viewer-top-left,
@@ -1225,7 +1363,9 @@
     }
 
     .viewer-progress {
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -1246,14 +1386,22 @@
     }
 
     .viewer-stage {
+      --viewer-glow-rgb: 120, 120, 130;
+      --viewer-glow-alpha: 0.08;
       position: relative;
       flex: 1 0 auto;
       min-height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 64px;
-      background-color: var(--bg-stage);
+      padding: 22px 68px;
+      background:
+        radial-gradient(
+          ellipse 72% 68% at 50% 48%,
+          rgba(var(--viewer-glow-rgb), var(--viewer-glow-alpha)) 0%,
+          rgba(0, 0, 0, 0.98) 76%,
+          #000000 100%
+        );
       user-select: none;
     }
 
@@ -1329,22 +1477,29 @@
       top: 50%;
       transform: translateY(-50%);
       width: 44px;
-      height: 64px;
-      border: 1px solid var(--border);
-      background-color: rgba(18, 18, 22, 0.82);
+      height: 68px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(10, 10, 12, 0.56);
       color: var(--text);
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      opacity: 0.22;
+      transition: opacity 240ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .viewer-stage:hover .stage-nav,
+    .stage-nav:focus-visible {
+      opacity: 0.9;
     }
 
     .stage-nav:hover {
-      border-color: var(--border-hover);
-      background-color: rgba(30, 30, 36, 0.95);
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.28);
+      background-color: rgba(22, 22, 26, 0.88);
     }
 
     .stage-prev {
@@ -1900,12 +2055,11 @@
     @media (max-width: 860px) {
       .hero-card {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .hero-content {
-        border-left: none;
-        border-top: 1px solid var(--border);
-        padding: 16px 18px;
+        padding: 4px 4px 2px;
       }
 
       .viewer-blocks {
@@ -1963,7 +2117,11 @@
       }
 
       .hero-section {
-        margin-bottom: 20px;
+        margin-bottom: 32px;
+      }
+
+      .hero-card {
+        padding: 12px;
       }
 
       .hero-stage {
@@ -1971,12 +2129,12 @@
       }
 
       .hero-content {
-        padding: 14px 16px;
+        padding: 2px;
         gap: 10px;
       }
 
       .hero-film {
-        font-size: 18px;
+        font-size: 19px;
       }
 
       .hero-quote {
@@ -1989,39 +2147,80 @@
         justify-content: flex-end;
       }
 
+      .hero-actions .btn,
+      .btn,
+      .filter-toggle-btn,
+      .view-switch,
+      .film-btn,
+      .tag-btn,
+      .director-btn,
+      .term-btn,
+      .custom-color-trigger,
+      .custom-color-clear,
+      .film-group-toggle,
+      .hero-collapse-btn {
+        min-height: 40px;
+      }
+
+      .color-dot-btn {
+        width: 40px;
+        height: 40px;
+        border-color: transparent;
+        background-color: transparent;
+      }
+
+      .color-dot-btn.active {
+        border-color: var(--accent);
+        background-color: var(--bg-elevated);
+      }
+
+      .color-dot-inner {
+        width: 18px;
+        height: 18px;
+      }
+
       .filter-tools {
         width: 100%;
         justify-content: space-between;
       }
 
       .main-container {
-        padding: 16px;
+        padding: 20px 16px 48px;
       }
 
       .shot-wall {
-        gap: 24px;
+        gap: 44px;
+      }
+
+      .film-group {
+        gap: 18px;
       }
 
       .film-group-title {
-        font-size: 15.5px;
+        font-size: 18px;
       }
 
       .film-group-sub {
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .shot-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        row-gap: 30px;
+      }
+
+      .shot-card {
+        padding: 12px 12px 10px;
       }
 
       .viewer-topbar {
-        padding: 10px 12px;
+        padding: 8px 12px;
         gap: 8px;
       }
 
       .viewer-topbar .btn {
-        height: 34px;
+        height: 40px;
+        min-height: 40px;
         padding: 0 10px;
         font-size: 13px;
       }
@@ -2457,8 +2656,8 @@
         { id: 'vivid', label: '高饱和', title: '色彩浓郁、高饱和张力的镜头' },
         { id: 'low-key', label: '极暗调', title: '大面积暗部与压抑影调的镜头' }
       ];
-      const FLAT_BATCH_SIZE = 48;
-      const GROUPED_CARD_BUDGET = 60;
+      const FLAT_BATCH_SIZE = 24;
+      const GROUPED_CARD_BUDGET = 32;
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
       const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
@@ -2525,6 +2724,7 @@
       const viewModeSwitch = document.getElementById('viewModeSwitch');
       const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
       const heroSection = document.getElementById('heroSection');
+      const heroCard = heroSection.querySelector('.hero-card');
       const heroMedia = document.getElementById('heroMedia');
       const heroImg = document.getElementById('heroImg');
       const heroIdBadge = document.getElementById('heroIdBadge');
@@ -2936,6 +3136,76 @@
         return String(best.hex || '').toUpperCase();
       }
 
+      /**
+       * 计算镜头的情绪主色氛围参数（避开近黑底色，按明度与彩度动态收敛透明度，确保克制且文字可读）
+       */
+      function computeAmbientGlow(shot) {
+        const hex = pickRepresentativeHex(shot);
+        if (!hex) {
+          return {
+            rgb: '112, 114, 126',
+            cardAlpha: 0.13,
+            hoverAlpha: 0.2,
+            ringAlpha: 0.24,
+            viewerAlpha: 0.08
+          };
+        }
+        const [r, g, b] = hexToRgb(hex);
+        const [L, a, bLab] = rgbToLab(r, g, b);
+        const ch = Math.sqrt(a * a + bLab * bLab);
+
+        // 极黑低饱和镜头温和提亮为冷银灰氛围，避免纯黑叠加失去层次
+        if (L < 18 && ch < 8) {
+          return {
+            rgb: '96, 102, 114',
+            cardAlpha: 0.14,
+            hoverAlpha: 0.21,
+            ringAlpha: 0.25,
+            viewerAlpha: 0.08
+          };
+        }
+
+        // 高亮或高饱和色彩略压低透明度，避免变成刺眼的彩色卡片
+        let cardAlpha = 0.17;
+        let hoverAlpha = 0.25;
+        let ringAlpha = 0.30;
+        let viewerAlpha = 0.10;
+        if (L > 72 || ch > 58) {
+          cardAlpha = 0.13;
+          hoverAlpha = 0.20;
+          ringAlpha = 0.24;
+          viewerAlpha = 0.08;
+        } else if (L < 30 && ch < 18) {
+          cardAlpha = 0.19;
+          hoverAlpha = 0.27;
+          ringAlpha = 0.30;
+          viewerAlpha = 0.11;
+        }
+
+        return {
+          rgb: `${r}, ${g}, ${b}`,
+          cardAlpha,
+          hoverAlpha,
+          ringAlpha,
+          viewerAlpha
+        };
+      }
+
+      function applyAmbientGlowToEl(el, shot) {
+        if (!el) return;
+        const glow = computeAmbientGlow(shot);
+        el.style.setProperty('--glow-rgb', glow.rgb);
+        el.style.setProperty('--glow-alpha', String(glow.cardAlpha));
+        el.style.setProperty('--glow-hover-alpha', String(glow.hoverAlpha));
+        el.style.setProperty('--glow-ring-alpha', String(glow.ringAlpha));
+      }
+
+      function applyViewerAmbientGlow(shot) {
+        const glow = computeAmbientGlow(shot);
+        viewerStage.style.setProperty('--viewer-glow-rgb', glow.rgb);
+        viewerStage.style.setProperty('--viewer-glow-alpha', String(glow.viewerAlpha));
+      }
+
       // Automatic <canvas> fallback if a newly added shot in shots.json omits `palette`
       function extractPaletteFromImageElement(imgEl) {
         try {
@@ -3188,10 +3458,12 @@
           const inner = m[2].split(/[，,]/).map((s) => s.trim()).filter(Boolean);
           const yearMatch = m[2].match(/\b(19\d{2}|20\d{2})\b/);
           const year = yearMatch ? yearMatch[1] : '';
+          const enTitle = inner.length >= 1 && !/^\d{4}$/.test(inner[0]) ? inner[0] : '';
           const director = inner.length >= 3 ? inner[inner.length - 1] : '';
           return {
             raw,
             shortName: m[1].trim(),
+            enTitle,
             title: `《${m[1].trim()}》`,
             subtitle: m[2].replace(/[，,]\s*/g, ' · ').trim(),
             year,
@@ -3205,6 +3477,7 @@
           return {
             raw,
             shortName: m2[1].trim(),
+            enTitle: '',
             title: `《${m2[1].trim()}》`,
             subtitle: rest.replace(/[，,]\s*/g, ' · '),
             year: yearMatch ? yearMatch[1] : '',
@@ -3214,6 +3487,7 @@
         return {
           raw,
           shortName: raw,
+          enTitle: '',
           title: raw,
           subtitle: '',
           year: '',
@@ -3769,7 +4043,14 @@
         heroSection.classList.toggle('collapsed', isHeroCollapsed);
 
         heroDateLabel.textContent = `今日镜头 · ${display}`;
+        applyAmbientGlowToEl(heroCard, heroShot);
+        heroImg.classList.remove('loaded');
+        heroImg.onload = () => heroImg.classList.add('loaded');
+        heroImg.onerror = () => heroImg.classList.add('loaded');
         heroImg.src = heroShot.image;
+        if (heroImg.complete && heroImg.naturalWidth > 0) {
+          heroImg.classList.add('loaded');
+        }
         heroImg.alt = `${heroShot.film} - 今日镜头 #${heroShot.id}`;
         heroIdBadge.textContent = `#${heroShot.id}`;
         heroFilm.textContent = meta.title;
@@ -3912,23 +4193,45 @@
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
+        applyAmbientGlowToEl(card, shot);
 
         const thumbWrap = document.createElement('div');
         thumbWrap.className = 'thumb-wrap';
 
         const img = document.createElement('img');
         img.className = 'thumb-img';
-        img.src = shot.thumb;
         img.alt = `${shot.film} - 镜头 ${shot.id}`;
         img.loading = 'lazy';
         img.decoding = 'async';
 
-        const idBadge = document.createElement('span');
-        idBadge.className = 'thumb-id';
-        idBadge.textContent = `#${shot.id}`;
+        const markLoaded = () => {
+          img.classList.add('loaded');
+        };
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', markLoaded, { once: true });
 
-        thumbWrap.appendChild(img);
-        thumbWrap.appendChild(idBadge);
+        // 悬停浮层：默认隐藏，仅桌面 hover 时淡入展示标签、操作提示与 6 色色卡条（零布局跳动）
+        const hoverOverlay = document.createElement('div');
+        hoverOverlay.className = 'thumb-hover-overlay';
+
+        const hoverRow = document.createElement('div');
+        hoverRow.className = 'thumb-hover-row';
+
+        const tagsWrap = document.createElement('div');
+        tagsWrap.className = 'card-tags';
+        (shot.tags || []).slice(0, 3).forEach((t) => {
+          const chip = document.createElement('span');
+          chip.className = 'mini-tag';
+          chip.textContent = t;
+          tagsWrap.appendChild(chip);
+        });
+
+        const hoverAction = document.createElement('span');
+        hoverAction.className = 'thumb-hover-action';
+        hoverAction.textContent = '拉片 →';
+
+        hoverRow.appendChild(tagsWrap);
+        hoverRow.appendChild(hoverAction);
 
         const paletteStrip = document.createElement('div');
         paletteStrip.className = 'card-palette-strip';
@@ -3942,50 +4245,68 @@
                 shot.palette = auto.palette;
                 shot.colorNote = auto.colorNote;
                 populateStripSegments(paletteStrip, shot.palette);
+                applyAmbientGlowToEl(card, shot);
               }
             }
           }, { once: true });
         }
 
-        const body = document.createElement('div');
-        body.className = 'card-body';
+        hoverOverlay.appendChild(hoverRow);
+        hoverOverlay.appendChild(paletteStrip);
 
-        if (filmMetaMode === 'full' || filmMetaMode === 'part') {
-          const meta = document.createElement('div');
-          meta.className = 'card-meta';
-
-          const filmEl = document.createElement('span');
-          filmEl.className = 'card-film';
-          if (filmMetaMode === 'part') {
-            const pm = parseFilmMeta(shot.film);
-            filmEl.textContent = pm.year ? `${pm.title} · ${pm.year}` : pm.title;
-          } else {
-            filmEl.textContent = shot.film;
-          }
-
-          meta.appendChild(filmEl);
-          body.appendChild(meta);
+        img.src = shot.thumb;
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add('loaded');
         }
 
-        const tagsWrap = document.createElement('div');
-        tagsWrap.className = 'card-tags';
-        shot.tags.forEach((t) => {
-          const chip = document.createElement('span');
-          chip.className = 'mini-tag';
-          chip.textContent = t;
-          tagsWrap.appendChild(chip);
-        });
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(hoverOverlay);
 
-        const analysisEl = document.createElement('p');
-        analysisEl.className = 'card-analysis';
-        analysisEl.textContent = shot.analysis;
+        // 卡片底部退后为一行极简小字：编号 · [中文短名（仅平铺/系列分部）] · 英文片名（大写拉字距） · 年份
+        const pm = parseFilmMeta(shot.film);
+        const captionRow = document.createElement('div');
+        captionRow.className = 'card-caption-row';
 
-        body.appendChild(tagsWrap);
-        body.appendChild(analysisEl);
+        const numSpan = document.createElement('span');
+        numSpan.className = 'card-caption-num';
+        numSpan.textContent = `#${shot.id}`;
+        captionRow.appendChild(numSpan);
+
+        const appendSep = () => {
+          const sep = document.createElement('span');
+          sep.className = 'card-caption-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+          captionRow.appendChild(sep);
+        };
+
+        if ((filmMetaMode === 'full' || filmMetaMode === 'part') && pm.shortName) {
+          appendSep();
+          const zhSpan = document.createElement('span');
+          zhSpan.className = 'card-caption-zh';
+          zhSpan.textContent = pm.shortName;
+          captionRow.appendChild(zhSpan);
+        }
+
+        const displayEn = pm.enTitle || (filmMetaMode === 'none' ? pm.shortName : '');
+        if (displayEn) {
+          appendSep();
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'card-caption-title';
+          titleSpan.textContent = displayEn;
+          captionRow.appendChild(titleSpan);
+        }
+
+        if (pm.year) {
+          appendSep();
+          const yearSpan = document.createElement('span');
+          yearSpan.className = 'card-caption-num';
+          yearSpan.textContent = pm.year;
+          captionRow.appendChild(yearSpan);
+        }
 
         card.appendChild(thumbWrap);
-        card.appendChild(paletteStrip);
-        card.appendChild(body);
+        card.appendChild(captionRow);
 
         card.addEventListener('mouseenter', () => {
           preloadOriginalImage(shot.image);
@@ -4803,6 +5124,7 @@
         if (!shot) return;
 
         updateViewerImageSmooth(shot);
+        applyViewerAmbientGlow(shot);
         syncShotHash(shot.id);
         modalDownloadBtn.href = shot.image;
         modalDownloadBtn.download = buildDownloadFilename(shot);
