@@ -776,6 +776,54 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Random Discovery Wall Header */
+    .wall-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+    }
+
+    .wall-toolbar-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wall-toolbar-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .wall-toolbar-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .shuffle-wall-btn {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      gap: 6px;
+    }
+
+    .shuffle-wall-btn svg {
+      transition: transform 0.35s ease;
+    }
+
+    .shuffle-wall-btn.spinning svg {
+      transform: rotate(360deg);
+    }
+
     .viewer-header-actions {
       display: inline-flex;
       align-items: center;
@@ -2404,8 +2452,8 @@
             <span class="filter-toggle-chevron" aria-hidden="true">▾</span>
           </button>
           <div class="view-switch" id="viewModeSwitch" role="group" aria-label="展示方式">
-            <button type="button" class="view-btn active" data-view="grouped">按电影</button>
-            <button type="button" class="view-btn" data-view="flat">平铺</button>
+            <button type="button" class="view-btn active" data-view="shuffle" title="跨电影随机混排发现墙（再次点击刷新排列）">随机墙</button>
+            <button type="button" class="view-btn" data-view="grouped" title="按电影与系列分章节浏览">按电影</button>
           </div>
           <label class="density-control" title="拖动调节单行画面大小（左：一屏更多 / 右：大画幅细看）">
             <svg class="density-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -2748,7 +2796,8 @@
       let activeCustomColor = '';
       let activeMood = '';
       let searchQuery = '';
-      let groupByFilm = true;
+      let groupByFilm = false; // 默认首页采用跨电影随机混排发现墙
+      let shuffleRankMap = new Map(); // shot.id -> 随机顺序索引
       let isFilterDrawerOpen = false;
       let heroShot = null;
       let gridObserver = null;
@@ -4151,6 +4200,21 @@
         });
       }
 
+      /**
+       * Fisher-Yates 洗牌，为全库镜头生成一套全新的随机展示顺序
+       */
+      function rebuildShuffleOrder() {
+        const ids = allShots.map((s) => s.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = ids[i];
+          ids[i] = ids[j];
+          ids[j] = tmp;
+        }
+        shuffleRankMap = new Map();
+        ids.forEach((id, idx) => shuffleRankMap.set(id, idx));
+      }
+
       function applyFilters() {
         const autoStems = getAutoSeriesStemSet();
         const tokens = searchQuery
@@ -4201,6 +4265,12 @@
             scoreMap.set(s.id, scoreShotColorSimilarity(s, activeCustomColor));
           });
           filteredShots.sort((a, b) => (scoreMap.get(a.id) ?? 999) - (scoreMap.get(b.id) ?? 999));
+        } else if (!groupByFilm && activeFilm === '全部' && filteredShots.length > 1) {
+          // 首页随机发现墙：跨电影随机混排（点选某部具体电影时仍保留该电影/系列原顺序）
+          if (shuffleRankMap.size !== allShots.length) {
+            rebuildShuffleOrder();
+          }
+          filteredShots.sort((a, b) => (shuffleRankMap.get(a.id) ?? 0) - (shuffleRankMap.get(b.id) ?? 0));
         }
 
         renderFilmBar();
@@ -4486,8 +4556,50 @@
 
         emptyState.classList.remove('visible');
 
-        // 平铺模式或自定义相近色排序模式：按每批 48 帧增量挂载 + 触底自动加载
-        if (!groupByFilm || Boolean(activeCustomColor)) {
+        // 首页随机发现墙 & 自定义相近色排序模式：按每批 48 帧增量挂载 + 触底自动加载
+        // （若在顶部点选了具体某部电影/系列，则展示带衬线章节头与原顺序的影片画廊）
+        if ((!groupByFilm && activeFilm === '全部') || Boolean(activeCustomColor)) {
+          const isShuffledWall = !activeCustomColor && activeFilm === '全部';
+
+          if (isShuffledWall) {
+            const toolbar = document.createElement('div');
+            toolbar.className = 'wall-toolbar';
+
+            const left = document.createElement('div');
+            left.className = 'wall-toolbar-left';
+
+            const title = document.createElement('h2');
+            title.className = 'wall-toolbar-title';
+            title.textContent = isFiltered ? '随机发现 · 筛选结果' : '随机发现';
+
+            const sub = document.createElement('span');
+            sub.className = 'wall-toolbar-sub';
+            sub.textContent = `${filteredShots.length} FRAMES · SHUFFLED`;
+
+            left.appendChild(title);
+            left.appendChild(sub);
+
+            const shuffleBtn = document.createElement('button');
+            shuffleBtn.type = 'button';
+            shuffleBtn.id = 'shuffleWallBtn';
+            shuffleBtn.className = 'btn shuffle-wall-btn';
+            shuffleBtn.title = '重新随机打乱全部镜头顺序';
+            shuffleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg><span>刷新排列</span>';
+            shuffleBtn.addEventListener('click', () => {
+              rebuildShuffleOrder();
+              applyFilters();
+              const freshBtn = document.getElementById('shuffleWallBtn');
+              if (freshBtn) {
+                freshBtn.classList.add('spinning');
+                setTimeout(() => freshBtn.classList.remove('spinning'), 380);
+              }
+            });
+
+            toolbar.appendChild(left);
+            toolbar.appendChild(shuffleBtn);
+            shotGrid.appendChild(toolbar);
+          }
+
           const flatGrid = document.createElement('div');
           flatGrid.className = 'shot-grid';
           shotGrid.appendChild(flatGrid);
@@ -5364,13 +5476,20 @@
 
       viewModeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const nextGrouped = btn.dataset.view !== 'flat';
-          if (nextGrouped === groupByFilm) return;
+          const nextGrouped = btn.dataset.view === 'grouped';
+          if (nextGrouped === groupByFilm) {
+            // 已在随机墙模式下再次点击「随机墙」按钮，直接刷新排列
+            if (!groupByFilm && !activeCustomColor && activeFilm === '全部') {
+              rebuildShuffleOrder();
+              applyFilters();
+            }
+            return;
+          }
           groupByFilm = nextGrouped;
           viewModeBtns.forEach((b) => {
-            b.classList.toggle('active', b.dataset.view === (groupByFilm ? 'grouped' : 'flat'));
+            b.classList.toggle('active', b.dataset.view === (groupByFilm ? 'grouped' : 'shuffle'));
           });
-          renderGrid();
+          applyFilters();
         });
       });
 
@@ -5783,6 +5902,7 @@
         })
         .then((data) => {
           allShots = normalizeShots(data);
+          rebuildShuffleOrder();
           updateSyncIndicators();
           applyFilters();
           openShotFromUrlIfPresent();
