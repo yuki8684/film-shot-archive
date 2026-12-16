@@ -76,12 +76,12 @@
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1680px;
       margin: 0 auto;
-      padding: 15px 24px 13px;
+      padding: 13px 20px 11px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .top-bar {
@@ -400,6 +400,62 @@
       background-color: var(--accent-bg);
       color: var(--accent);
       font-weight: 600;
+    }
+
+    /* Gallery Row-Height Density Slider */
+    .density-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 11px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .density-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .density-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 68px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .density-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 1px solid rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .density-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .density-slider::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 1px solid rgba(0, 0, 0, 0.45);
+      cursor: pointer;
     }
 
     .color-filter-bar {
@@ -970,23 +1026,28 @@
       font-weight: 600;
     }
 
-    /* Main Grid Wall — A Screening Room + C Palette Ambient Glow */
+    /* Main Grid Wall — Full-Bleed Justified Gallery (Zero Crop, Zero Letterbox) */
     .main-container {
-      max-width: 1280px;
+      --row-h: 180px;
+      max-width: 1680px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 18px 20px 56px;
+    }
+
+    .hero-section {
+      margin-bottom: 28px;
     }
 
     .shot-wall {
       display: flex;
       flex-direction: column;
-      gap: 64px;
+      gap: 38px;
     }
 
     .film-group {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 12px;
     }
 
     .film-group-header {
@@ -994,7 +1055,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 14px;
-      padding-bottom: 4px;
+      padding: 0 2px;
       flex-wrap: wrap;
     }
 
@@ -1004,7 +1065,7 @@
       padding: 0;
       display: inline-flex;
       align-items: baseline;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       text-align: left;
       cursor: pointer;
@@ -1013,10 +1074,10 @@
 
     .film-group-title {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       transition: color 0.15s ease;
     }
 
@@ -1025,8 +1086,8 @@
     }
 
     .film-group-sub {
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
+      font-size: 11px;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--text-muted);
       line-height: 1.5;
@@ -1035,14 +1096,14 @@
     .film-group-actions {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .film-group-count {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -1053,7 +1114,7 @@
       background: transparent;
       color: var(--text-muted);
       font-size: 12px;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -1069,83 +1130,65 @@
       display: none;
     }
 
+    /* Justified Flex Row: 严格保持每张图自身原画幅，同行等高齐边，零裁切零黑边 */
     .shot-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 28px;
-      row-gap: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .shot-grid::after {
+      content: '';
+      flex-grow: 100000;
+      flex-basis: 0;
     }
 
     .shot-card {
+      --ar: 1.7778;
       --glow-rgb: 120, 120, 130;
-      --glow-alpha: 0.15;
-      --glow-hover-alpha: 0.23;
-      --glow-ring-alpha: 0.28;
+      --glow-ring-alpha: 0.42;
       position: relative;
-      border-radius: 14px;
-      padding: 14px 14px 12px;
-      background: linear-gradient(
-        160deg,
-        rgba(var(--glow-rgb), var(--glow-alpha)) 0%,
-        rgba(12, 12, 14, 0.94) 68%,
-        #0a0a0a 100%
-      );
-      border: none;
+      flex-grow: calc(var(--ar) * 100);
+      flex-basis: calc(var(--row-h, 180px) * var(--ar));
+      background-color: #101012;
+      border-radius: 3px;
+      overflow: hidden;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
       isolation: isolate;
+      transition: box-shadow 220ms ease;
     }
 
-    .shot-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(
-        160deg,
-        rgba(var(--glow-rgb), var(--glow-hover-alpha)) 0%,
-        rgba(var(--glow-rgb), 0.05) 56%,
-        transparent 100%
-      );
-      box-shadow: inset 0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha));
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 260ms ease;
-    }
-
-    .shot-card:hover::before,
-    .shot-card:focus-visible::before {
-      opacity: 1;
+    .shot-card:hover,
+    .shot-card:focus-visible {
+      z-index: 2;
+      box-shadow:
+        0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha)),
+        0 10px 26px rgba(0, 0, 0, 0.65);
     }
 
     .shot-card:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
-    .thumb-wrap {
-      position: relative;
-      z-index: 1;
+    .ar-spacer {
+      display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: var(--bg-stage);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding-bottom: calc(100% / var(--ar));
+      pointer-events: none;
     }
 
     .thumb-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
       opacity: 0;
       transform: scale(1);
-      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .thumb-img.loaded {
@@ -1154,7 +1197,7 @@
 
     .shot-card:hover .thumb-img.loaded,
     .shot-card:focus-visible .thumb-img.loaded {
-      transform: scale(1.018);
+      transform: scale(1.02);
     }
 
     .thumb-id {
@@ -1172,57 +1215,118 @@
       border-radius: 3px;
     }
 
-    .thumb-hover-overlay {
+    /* FrameSet 式极简悬停信息层：默认完全隐藏，hover 时浮现片名/编号、色卡条与快捷下载 */
+    .card-hover-layer {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       z-index: 2;
-      padding: 28px 12px 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.36) 58%, transparent 100%);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.06) 36%,
+        rgba(0, 0, 0, 0.08) 64%,
+        rgba(0, 0, 0, 0.78) 100%
+      );
       opacity: 0;
+      transition: opacity 220ms ease;
       pointer-events: none;
-      transition: opacity 240ms ease;
     }
 
     @media (hover: hover) {
-      .shot-card:hover .thumb-hover-overlay,
-      .shot-card:focus-visible .thumb-hover-overlay {
+      .shot-card:hover .card-hover-layer,
+      .shot-card:focus-visible .card-hover-layer,
+      .shot-card:focus-within .card-hover-layer {
         opacity: 1;
       }
     }
 
     @media (hover: none) {
-      .thumb-hover-overlay {
+      .card-hover-layer {
         display: none;
       }
     }
 
-    .thumb-hover-row {
+    .card-hover-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
+      padding: 10px 11px 0;
+      min-width: 0;
     }
 
-    .thumb-hover-action {
+    .card-hover-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .card-hover-film {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-hover-meta {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: rgba(240, 240, 242, 0.78);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-hover-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-hover-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 10px;
+    }
+
+    .card-quick-dl {
+      pointer-events: auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      background-color: rgba(10, 10, 12, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f0f0f2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .card-quick-dl:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #0a0a0a;
     }
 
     .card-palette-strip {
       display: flex;
-      width: calc(100% + 24px);
-      margin-left: -12px;
-      height: 4px;
+      width: 100%;
+      height: 3px;
       background-color: var(--bg-stage);
     }
 
@@ -1231,68 +1335,19 @@
       min-width: 2px;
     }
 
-    .card-caption-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 2px;
-      min-width: 0;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 220ms ease;
-    }
-
-    .shot-card:hover .card-caption-row,
-    .shot-card:focus-visible .card-caption-row {
-      color: var(--text);
-    }
-
-    .card-caption-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .card-caption-sep {
-      opacity: 0.45;
-      flex-shrink: 0;
-    }
-
-    .card-caption-title {
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .card-caption-zh {
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
     .card-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .mini-tag {
-      font-size: 11px;
-      line-height: 1.4;
-      padding: 1px 7px;
+      font-size: 10.5px;
+      line-height: 1.35;
+      padding: 1px 6px;
       border-radius: 3px;
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: rgba(10, 10, 12, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text);
     }
 
@@ -2184,33 +2239,43 @@
         justify-content: space-between;
       }
 
+      .density-control {
+        display: none;
+      }
+
       .main-container {
-        padding: 20px 16px 48px;
+        --row-h: 150px;
+        padding: 14px 12px 44px;
       }
 
       .shot-wall {
-        gap: 44px;
+        gap: 28px;
       }
 
       .film-group {
-        gap: 18px;
+        gap: 10px;
       }
 
       .film-group-title {
-        font-size: 18px;
+        font-size: 17px;
       }
 
       .film-group-sub {
-        font-size: 11px;
+        font-size: 10.5px;
       }
 
       .shot-grid {
-        grid-template-columns: 1fr;
-        row-gap: 30px;
+        gap: 6px;
+      }
+
+      .shot-grid::after {
+        display: none;
       }
 
       .shot-card {
-        padding: 12px 12px 10px;
+        flex: 1 1 100%;
+        max-width: 100%;
+        border-radius: 4px;
       }
 
       .viewer-topbar {
@@ -2342,6 +2407,16 @@
             <button type="button" class="view-btn active" data-view="grouped">按电影</button>
             <button type="button" class="view-btn" data-view="flat">平铺</button>
           </div>
+          <label class="density-control" title="拖动调节单行画面大小（左：一屏更多 / 右：大画幅细看）">
+            <svg class="density-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="2" width="4" height="5" rx="0.8"></rect>
+              <rect x="6" y="2" width="4" height="5" rx="0.8"></rect>
+              <rect x="11" y="2" width="4" height="5" rx="0.8"></rect>
+              <rect x="1" y="9" width="6" height="5" rx="0.8"></rect>
+              <rect x="9" y="9" width="6" height="5" rx="0.8"></rect>
+            </svg>
+            <input type="range" id="densitySlider" class="density-slider" min="130" max="300" step="10" value="180" aria-label="调节画廊行高密度">
+          </label>
           <button type="button" id="syncBtn" class="btn hidden" title="导出或同步修改后的 shots.json">
             <span class="sync-dot" aria-hidden="true"></span>
             <span id="syncBtnText">未同步</span>
@@ -2656,11 +2731,12 @@
         { id: 'vivid', label: '高饱和', title: '色彩浓郁、高饱和张力的镜头' },
         { id: 'low-key', label: '极暗调', title: '大面积暗部与压抑影调的镜头' }
       ];
-      const FLAT_BATCH_SIZE = 24;
-      const GROUPED_CARD_BUDGET = 32;
+      const FLAT_BATCH_SIZE = 48;
+      const GROUPED_CARD_BUDGET = 64;
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
       const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
+      const STORAGE_ROW_HEIGHT_KEY = 'film_shot_archive_row_height_v1';
 
       let serverShots = [];
       let allShots = [];
@@ -2723,6 +2799,8 @@
       const moodBar = document.getElementById('moodBar');
       const viewModeSwitch = document.getElementById('viewModeSwitch');
       const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
+      const densitySlider = document.getElementById('densitySlider');
+      const mainContainer = document.querySelector('.main-container');
       const heroSection = document.getElementById('heroSection');
       const heroCard = heroSection.querySelector('.hero-card');
       const heroMedia = document.getElementById('heroMedia');
@@ -4195,8 +4273,10 @@
         card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
         applyAmbientGlowToEl(card, shot);
 
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'thumb-wrap';
+        // 精确比例占位器：配合 Flexbox flex-grow/flex-basis 实现同行等高齐边、零黑边、零裁切
+        const spacer = document.createElement('i');
+        spacer.className = 'ar-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
 
         const img = document.createElement('img');
         img.className = 'thumb-img';
@@ -4204,18 +4284,47 @@
         img.loading = 'lazy';
         img.decoding = 'async';
 
-        const markLoaded = () => {
+        const syncAspectAndFade = () => {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            const ar = img.naturalWidth / img.naturalHeight;
+            card.style.setProperty('--ar', ar.toFixed(4));
+          }
           img.classList.add('loaded');
         };
-        img.addEventListener('load', markLoaded, { once: true });
-        img.addEventListener('error', markLoaded, { once: true });
+        img.addEventListener('load', syncAspectAndFade, { once: true });
+        img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
 
-        // 悬停浮层：默认隐藏，仅桌面 hover 时淡入展示标签、操作提示与 6 色色卡条（零布局跳动）
-        const hoverOverlay = document.createElement('div');
-        hoverOverlay.className = 'thumb-hover-overlay';
+        // FrameSet 风格极简悬停层：平时 100% 纯净画面，hover 时浮现片名/编号、标签、快捷下载与 3px 色卡条
+        const pm = parseFilmMeta(shot.film);
+        const hoverLayer = document.createElement('div');
+        hoverLayer.className = 'card-hover-layer';
 
-        const hoverRow = document.createElement('div');
-        hoverRow.className = 'thumb-hover-row';
+        const hoverTop = document.createElement('div');
+        hoverTop.className = 'card-hover-top';
+
+        const hoverTitles = document.createElement('div');
+        hoverTitles.className = 'card-hover-titles';
+
+        const filmLine = document.createElement('span');
+        filmLine.className = 'card-hover-film';
+        filmLine.textContent = pm.shortName || shot.film;
+
+        const metaLine = document.createElement('span');
+        metaLine.className = 'card-hover-meta';
+        const metaParts = [`#${shot.id}`];
+        if (pm.enTitle) metaParts.push(pm.enTitle);
+        if (pm.year) metaParts.push(pm.year);
+        metaLine.textContent = metaParts.join(' · ');
+
+        hoverTitles.appendChild(filmLine);
+        hoverTitles.appendChild(metaLine);
+        hoverTop.appendChild(hoverTitles);
+
+        const hoverBottom = document.createElement('div');
+        hoverBottom.className = 'card-hover-bottom';
+
+        const hoverFooter = document.createElement('div');
+        hoverFooter.className = 'card-hover-footer';
 
         const tagsWrap = document.createElement('div');
         tagsWrap.className = 'card-tags';
@@ -4226,12 +4335,19 @@
           tagsWrap.appendChild(chip);
         });
 
-        const hoverAction = document.createElement('span');
-        hoverAction.className = 'thumb-hover-action';
-        hoverAction.textContent = '拉片 →';
+        const quickDl = document.createElement('a');
+        quickDl.className = 'card-quick-dl';
+        quickDl.href = shot.image;
+        quickDl.download = buildDownloadFilename(shot);
+        quickDl.title = `下载无损原图（${buildDownloadFilename(shot)}）`;
+        quickDl.setAttribute('aria-label', `下载镜头 #${shot.id} 无损原图`);
+        quickDl.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+        quickDl.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
 
-        hoverRow.appendChild(tagsWrap);
-        hoverRow.appendChild(hoverAction);
+        hoverFooter.appendChild(tagsWrap);
+        hoverFooter.appendChild(quickDl);
 
         const paletteStrip = document.createElement('div');
         paletteStrip.className = 'card-palette-strip';
@@ -4251,62 +4367,20 @@
           }, { once: true });
         }
 
-        hoverOverlay.appendChild(hoverRow);
-        hoverOverlay.appendChild(paletteStrip);
+        hoverBottom.appendChild(hoverFooter);
+        hoverBottom.appendChild(paletteStrip);
+
+        hoverLayer.appendChild(hoverTop);
+        hoverLayer.appendChild(hoverBottom);
 
         img.src = shot.thumb;
         if (img.complete && img.naturalWidth > 0) {
-          img.classList.add('loaded');
+          syncAspectAndFade();
         }
 
-        thumbWrap.appendChild(img);
-        thumbWrap.appendChild(hoverOverlay);
-
-        // 卡片底部退后为一行极简小字：编号 · [中文短名（仅平铺/系列分部）] · 英文片名（大写拉字距） · 年份
-        const pm = parseFilmMeta(shot.film);
-        const captionRow = document.createElement('div');
-        captionRow.className = 'card-caption-row';
-
-        const numSpan = document.createElement('span');
-        numSpan.className = 'card-caption-num';
-        numSpan.textContent = `#${shot.id}`;
-        captionRow.appendChild(numSpan);
-
-        const appendSep = () => {
-          const sep = document.createElement('span');
-          sep.className = 'card-caption-sep';
-          sep.setAttribute('aria-hidden', 'true');
-          sep.textContent = '·';
-          captionRow.appendChild(sep);
-        };
-
-        if ((filmMetaMode === 'full' || filmMetaMode === 'part') && pm.shortName) {
-          appendSep();
-          const zhSpan = document.createElement('span');
-          zhSpan.className = 'card-caption-zh';
-          zhSpan.textContent = pm.shortName;
-          captionRow.appendChild(zhSpan);
-        }
-
-        const displayEn = pm.enTitle || (filmMetaMode === 'none' ? pm.shortName : '');
-        if (displayEn) {
-          appendSep();
-          const titleSpan = document.createElement('span');
-          titleSpan.className = 'card-caption-title';
-          titleSpan.textContent = displayEn;
-          captionRow.appendChild(titleSpan);
-        }
-
-        if (pm.year) {
-          appendSep();
-          const yearSpan = document.createElement('span');
-          yearSpan.className = 'card-caption-num';
-          yearSpan.textContent = pm.year;
-          captionRow.appendChild(yearSpan);
-        }
-
-        card.appendChild(thumbWrap);
-        card.appendChild(captionRow);
+        card.appendChild(spacer);
+        card.appendChild(img);
+        card.appendChild(hoverLayer);
 
         card.addEventListener('mouseenter', () => {
           preloadOriginalImage(shot.image);
@@ -5267,6 +5341,25 @@
         isHeroCollapsed = false;
         try { localStorage.removeItem(STORAGE_HERO_COLLAPSED_KEY); } catch (_) {}
         renderHero();
+      });
+
+      // Gallery row-height density slider
+      function applyRowHeight(px, persist) {
+        const clamped = Math.max(130, Math.min(300, Math.round(Number(px) || 180)));
+        densitySlider.value = String(clamped);
+        mainContainer.style.setProperty('--row-h', `${clamped}px`);
+        if (persist) {
+          try { localStorage.setItem(STORAGE_ROW_HEIGHT_KEY, String(clamped)); } catch (_) {}
+        }
+      }
+
+      try {
+        const savedRowH = localStorage.getItem(STORAGE_ROW_HEIGHT_KEY);
+        if (savedRowH) applyRowHeight(savedRowH, false);
+      } catch (_) {}
+
+      densitySlider.addEventListener('input', () => {
+        applyRowHeight(densitySlider.value, true);
       });
 
       viewModeBtns.forEach((btn) => {
