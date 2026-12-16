@@ -4,8 +4,8 @@
  *
  * 原则：
  * 1. 只读取 images/ 无损原图，严禁修改、覆盖或删除 images/ 中的任何文件；
- * 2. 在独立的 thumbs/ 目录生成保留原始画幅的 WebP 缩略图（最大宽度 1080px）；
- * 3. 自动同步更新 shots.json 中每条记录的 thumb 字段（紧随 image 字段之后）；
+ * 2. 在独立的 thumbs/ 目录生成保留原始画幅的 WebP 缩略图（最大宽度 720px，质量 78）；
+ * 3. 自动探测每张原图的真实宽高比 ar，并同步更新 shots.json 的 thumb 与 ar 字段（紧随 image 字段之后）；
  * 4. 可选生成根目录 og-cover.jpg（1200x630）供微信及社交平台分享卡片使用。
  *
  * 用法：
@@ -30,29 +30,59 @@ const OG_COVER_PATH = path.join(ROOT_DIR, 'og-cover.jpg');
 
 // 默认用于 Open Graph 分享封面的代表帧（#01 电车红椅，1.78:1）
 const OG_SOURCE_SHOT_ID = '01';
-const THUMB_MAX_WIDTH = 1080;
-const WEBP_QUALITY = 82;
-const CONCURRENCY = 6;
+const THUMB_MAX_WIDTH = 720;
+const WEBP_QUALITY = 78;
+const CONCURRENCY = 8;
 const FORCE = process.argv.includes('--force');
 
 /**
- * 按原字段顺序在 image 字段之后插入/更新 thumb 字段
+ * 按原字段顺序在 image 字段之后插入/更新 thumb 与 ar（宽高比）字段
  */
-function upsertThumbField(shot, thumbRelPath) {
+function upsertThumbAndArFields(shot, thumbRelPath, ar) {
   const updated = {};
   let inserted = false;
   for (const [key, value] of Object.entries(shot)) {
-    if (key === 'thumb') continue;
+    if (key === 'thumb' || key === 'ar') continue;
     updated[key] = value;
     if (key === 'image') {
       updated.thumb = thumbRelPath;
+      if (Number.isFinite(ar) && ar > 0) {
+        updated.ar = ar;
+      }
       inserted = true;
     }
   }
   if (!inserted) {
     updated.thumb = thumbRelPath;
+    if (Number.isFinite(ar) && ar > 0) {
+      updated.ar = ar;
+    }
   }
   return updated;
+}
+
+/**
+ * 调用 ffprobe 读取图片真实显示宽高并计算四舍五入到 4 位小数的宽高比
+ */
+async function probeAspectRatio(imgAbs) {
+  const args = [
+    '-v', 'error',
+    '-select_streams', 'v:0',
+    '-show_entries', 'stream=width,height',
+    '-of', 'csv=s=x:p=0',
+    imgAbs
+  ];
+  const { stdout } = await execFileAsync('ffprobe', args, { windowsHide: true });
+  const match = String(stdout).trim().match(/^(\d+)x(\d+)/);
+  if (!match) {
+    throw new Error(`无法读取图片尺寸：${imgAbs}`);
+  }
+  const w = Number(match[1]);
+  const h = Number(match[2]);
+  if (!w || !h) {
+    throw new Error(`无效的图片尺寸：${w}x${h} (${imgAbs})`);
+  }
+  return Number((w / h).toFixed(4));
 }
 
 /**
@@ -157,10 +187,17 @@ async function main() {
       throw new Error(`生成的缩略图为空：${task.thumbRel}`);
     }
     totalThumbBytes += thumbStat.size;
+
+    // 仅在强制刷新或原记录缺少有效 ar 时探测真实宽高比
+    if (FORCE || !Number.isFinite(task.shot.ar) || task.shot.ar <= 0) {
+      task.ar = await probeAspectRatio(task.srcAbs);
+    } else {
+      task.ar = Number(Number(task.shot.ar).toFixed(4));
+    }
   });
 
   // 更新 shots.json
-  const updatedShots = tasks.map((t) => upsertThumbField(t.shot, t.thumbRel));
+  const updatedShots = tasks.map((t) => upsertThumbAndArFields(t.shot, t.thumbRel, t.ar));
   fs.writeFileSync(SHOTS_JSON_PATH, `${JSON.stringify(updatedShots, null, 2)}\n`, 'utf8');
 
   // 生成 Open Graph 封面图

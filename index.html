@@ -7,6 +7,7 @@
   <meta name="description" content="深色放映室风格的电影镜头收藏与视听拉片档案：收录《重庆森林》《花样年华》《银翼杀手2049》《关于莉莉周的一切》《教父》《沙丘》《小丑》《爱乐之城》等经典高清剧照，提供构图光影分析、拉片赏析与 CIELAB 六色色卡。">
   <link rel="canonical" href="https://yuki8684.github.io/film-shot-archive/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Crect x='4' y='8' width='24' height='16' rx='2' fill='none' stroke='%23e8e2d5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e8e2d5'/%3E%3C/svg%3E">
+  <link rel="preload" href="./shots.json" as="fetch" crossorigin="anonymous">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="电影镜头收藏">
@@ -1200,6 +1201,7 @@
       flex-grow: calc(var(--ar) * 100);
       flex-basis: calc(var(--row-h, 180px) * var(--ar));
       background-color: #101012;
+      background-image: linear-gradient(135deg, rgba(var(--glow-rgb), 0.14), rgba(16, 16, 18, 0.92));
       border-radius: 3px;
       overflow: hidden;
       cursor: pointer;
@@ -2779,8 +2781,8 @@
         { id: 'vivid', label: '高饱和', title: '色彩浓郁、高饱和张力的镜头' },
         { id: 'low-key', label: '极暗调', title: '大面积暗部与压抑影调的镜头' }
       ];
-      const FLAT_BATCH_SIZE = 48;
-      const GROUPED_CARD_BUDGET = 64;
+      const FLAT_BATCH_SIZE = 24;
+      const GROUPED_CARD_BUDGET = 36;
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
       const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
@@ -3506,6 +3508,7 @@
             series: String(item.series || '').trim(),
             image: String(item.image || ''),
             thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
+            ar: Number.isFinite(Number(item.ar)) && Number(item.ar) > 0 ? Number(item.ar) : 0,
             tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
             analysis: String(item.analysis || ''),
             whyGood: String(item.whyGood || '').trim(),
@@ -3556,6 +3559,9 @@
           entry.image = s.image;
           if (s.thumb && s.thumb !== s.image) {
             entry.thumb = s.thumb;
+          }
+          if (Number.isFinite(s.ar) && s.ar > 0) {
+            entry.ar = s.ar;
           }
           entry.tags = s.tags;
           entry.analysis = s.analysis;
@@ -4174,7 +4180,8 @@
         heroImg.classList.remove('loaded');
         heroImg.onload = () => heroImg.classList.add('loaded');
         heroImg.onerror = () => heroImg.classList.add('loaded');
-        heroImg.src = heroShot.image;
+        // 今日镜头首页使用 720px WebP 缩略图，避免 400KB-1.3MB 原图抢占首屏带宽（点进详情仍看原图）
+        heroImg.src = heroShot.thumb || heroShot.image;
         if (heroImg.complete && heroImg.naturalWidth > 0) {
           heroImg.classList.add('loaded');
         }
@@ -4335,12 +4342,15 @@
         });
       }
 
-      function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode) {
+      function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode, cardOrder = 999) {
         const card = document.createElement('article');
         card.className = 'shot-card';
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
+        if (shot.ar > 0) {
+          card.style.setProperty('--ar', shot.ar.toFixed(4));
+        }
         applyAmbientGlowToEl(card, shot);
 
         // 精确比例占位器：配合 Flexbox flex-grow/flex-basis 实现同行等高齐边、零黑边、零裁切
@@ -4351,11 +4361,15 @@
         const img = document.createElement('img');
         img.className = 'thumb-img';
         img.alt = `${shot.film} - 镜头 ${shot.id}`;
-        img.loading = 'lazy';
+        // 首屏前 9 张可见卡片优先立即加载，其余保持原生懒加载减少并发排队
+        img.loading = cardOrder < 9 ? 'eager' : 'lazy';
+        if (cardOrder < 4) {
+          img.fetchPriority = 'high';
+        }
         img.decoding = 'async';
 
         const syncAspectAndFade = () => {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+          if (!shot.ar && img.naturalWidth > 0 && img.naturalHeight > 0) {
             const ar = img.naturalWidth / img.naturalHeight;
             card.style.setProperty('--ar', ar.toFixed(4));
           }
@@ -4452,8 +4466,20 @@
         card.appendChild(img);
         card.appendChild(hoverLayer);
 
+        // 悬停停留 220ms 后再预热原图，避免鼠标划过列表时误拉大量原图挤占首屏带宽
+        let hoverPreloadTimer = null;
         card.addEventListener('mouseenter', () => {
-          preloadOriginalImage(shot.image);
+          hoverPreloadTimer = setTimeout(() => {
+            hoverPreloadTimer = null;
+            preloadOriginalImage(shot.image);
+          }, 220);
+        }, { passive: true });
+
+        card.addEventListener('mouseleave', () => {
+          if (hoverPreloadTimer) {
+            clearTimeout(hoverPreloadTimer);
+            hoverPreloadTimer = null;
+          }
         }, { passive: true });
 
         card.addEventListener('click', () => {
@@ -4611,7 +4637,7 @@
             const end = Math.min(renderedCount + FLAT_BATCH_SIZE, filteredShots.length);
             const frag = document.createDocumentFragment();
             for (let i = renderedCount; i < end; i++) {
-              frag.appendChild(createShotCard(filteredShots[i], filteredShots, i, 'full'));
+              frag.appendChild(createShotCard(filteredShots[i], filteredShots, i, 'full', i));
             }
             flatGrid.appendChild(frag);
             renderedCount = end;
@@ -4733,7 +4759,7 @@
           // 系列分组内每张卡片展示极简分部标（如《沙丘2》· 2024），独立电影分组隐藏重复片名
           const metaMode = group.isSeries ? 'part' : 'none';
           group.shots.forEach((shot, offset) => {
-            groupGrid.appendChild(createShotCard(shot, orderedShots, startIdx + offset, metaMode));
+            groupGrid.appendChild(createShotCard(shot, orderedShots, startIdx + offset, metaMode, startIdx + offset));
           });
 
           section.appendChild(header);
@@ -5894,8 +5920,8 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      // Load shots.json
-      fetch('./shots.json')
+      // Load shots.json（与 <link rel="preload" as="fetch" crossorigin="anonymous"> 保持一致凭证模式）
+      fetch('./shots.json', { credentials: 'same-origin' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -5917,6 +5943,18 @@
           localFileLabel.style.display = window.location.protocol === 'file:' ? 'inline-flex' : 'none';
           emptyState.classList.add('visible');
         });
+
+      // 注册轻量 Service Worker：对 thumbs/* 启用 Cache-First，对页面外壳与 shots.json 启用 Stale-While-Revalidate
+      if (
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
