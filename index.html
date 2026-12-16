@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>电影镜头收藏 — 电影视听拉片与色彩档案</title>
-  <meta name="description" content="深色放映室风格的电影镜头收藏与视听拉片档案：收录《重庆森林》《花样年华》《关于莉莉周的一切》《教父》《沙丘》《爱乐之城》等经典高清剧照，提供构图光影分析、拉片赏析与 CIELAB 六色色卡。">
+  <meta name="description" content="深色放映室风格的电影镜头收藏与视听拉片档案：收录《重庆森林》《花样年华》《银翼杀手2049》《关于莉莉周的一切》《教父》《沙丘》《小丑》《爱乐之城》等经典高清剧照，提供构图光影分析、拉片赏析与 CIELAB 六色色卡。">
   <link rel="canonical" href="https://yuki8684.github.io/film-shot-archive/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Crect x='4' y='8' width='24' height='16' rx='2' fill='none' stroke='%23e8e2d5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e8e2d5'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
@@ -200,6 +200,7 @@
       border-radius: 6px;
       font-size: 14px;
       color: var(--text);
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -208,6 +209,16 @@
       white-space: nowrap;
       transition: border-color 0.12s ease, background-color 0.12s ease;
       user-select: none;
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-label-mobile {
+      display: none;
     }
 
     .btn:hover {
@@ -612,6 +623,107 @@
 
     .active-filter-clear:hover {
       color: var(--text);
+    }
+
+    /* Custom Color Picker & Batch Load More */
+    .color-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-color-trigger {
+      position: relative;
+      height: 28px;
+      padding: 0 10px 0 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .custom-color-trigger:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .custom-color-trigger.active {
+      border-color: rgba(232, 226, 213, 0.5);
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .custom-color-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: conic-gradient(#e05a4f, #e5b84b, #5ba85a, #4aa3cc, #5b6bd5, #c45ea8, #e05a4f);
+      flex-shrink: 0;
+    }
+
+    .custom-color-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .custom-color-clear {
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .custom-color-clear:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .pill-color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .load-more-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .load-more-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viewer-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Compact Hero: Shot of the Day */
@@ -1904,7 +2016,27 @@
       }
 
       .viewer-topbar {
-        padding: 10px 14px;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .viewer-topbar .btn {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+
+      .viewer-top-left,
+      .viewer-top-right {
+        gap: 6px;
+      }
+
+      .btn-label-desktop {
+        display: none;
+      }
+
+      .btn-label-mobile {
+        display: inline;
       }
 
       .viewer-stage {
@@ -2035,12 +2167,22 @@
         </div>
         <div class="filter-drawer-row">
           <span class="filter-drawer-label">色系</span>
-          <div class="filter-drawer-content">
+          <div class="filter-drawer-content color-filter-group">
             <div class="color-filter-bar" id="colorFilterBar" aria-label="按色系筛选"></div>
+            <label class="custom-color-trigger" id="customColorTrigger" title="选取任意颜色，按 CIELAB 色彩距离查找相近配色镜头">
+              <span class="custom-color-swatch" id="customColorSwatch" aria-hidden="true"></span>
+              <span id="customColorText">按色找片</span>
+              <input type="color" id="customColorInput" class="custom-color-input" value="#b84a39" aria-label="选取目标颜色查找相近镜头">
+            </label>
+            <button type="button" id="customColorClearBtn" class="custom-color-clear hidden" title="取消相近色筛选">取消</button>
           </div>
         </div>
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">氛围</span>
+          <div class="filter-drawer-content" id="moodBar" role="group" aria-label="按色调氛围筛选"></div>
+        </div>
         <div class="filter-drawer-footer">
-          <span class="filter-drawer-hint">构图词将直接联动顶部搜索框，支持与导演、标签、色系组合筛选</span>
+          <span class="filter-drawer-hint">支持导演、构图词、标签、色系、氛围与自定义取色组合找片</span>
           <button type="button" id="drawerResetBtn" class="btn btn-sm hidden">清空筛选</button>
         </div>
       </div>
@@ -2095,7 +2237,7 @@
     <noscript>
       <div class="state-box visible">
         <p class="state-title">电影镜头收藏 — 电影视听拉片与色彩档案</p>
-        <p class="state-desc">本站收录《重庆森林》《花样年华》《关于莉莉周的一切》《教父》《沙丘》《爱乐之城》等经典电影高清原画幅镜头，附构图光影分析、深度拉片赏析与六色色卡。请启用 JavaScript 浏览完整片库。</p>
+        <p class="state-desc">本站收录《重庆森林》《花样年华》《银翼杀手2049》《关于莉莉周的一切》《教父》《沙丘》《小丑》《爱乐之城》等经典电影高清原画幅镜头，附构图光影分析、深度拉片赏析与六色色卡。请启用 JavaScript 浏览完整片库。</p>
       </div>
     </noscript>
 
@@ -2123,6 +2265,15 @@
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="modalSyncBtnText">同步</span>
         </button>
+        <a class="btn" id="modalDownloadBtn" href="#" download title="下载当前无损原图" aria-label="下载无损原图">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label-desktop">下载原图</span>
+          <span class="btn-label-mobile">下载</span>
+        </a>
         <button type="button" class="btn btn-primary" id="modalRandomBtn">再抽一张</button>
       </div>
     </div>
@@ -2144,7 +2295,10 @@
       <div class="viewer-info-inner">
         <div class="viewer-header-row">
           <h2 class="viewer-film" id="viewerFilm"></h2>
-          <div class="viewer-tags" id="viewerTags"></div>
+          <div class="viewer-header-actions">
+            <div class="viewer-tags" id="viewerTags"></div>
+            <button type="button" class="copy-btn" id="copyLinkBtn" title="复制本帧直达链接">复制链接</button>
+          </div>
         </div>
         <div class="palette-block" id="paletteBlock">
           <div class="palette-header">
@@ -2153,6 +2307,7 @@
               <span class="palette-summary-badge hidden" id="paletteBadge"></span>
             </div>
             <div class="palette-actions">
+              <button type="button" class="copy-btn" id="findSimilarColorBtn" title="按主色调在全库中找出配色最相近的镜头">找相近配色</button>
               <button type="button" class="copy-btn" id="copyHexListBtn">复制色值</button>
               <button type="button" class="copy-btn" id="copyColorPromptBtn">复制色彩词</button>
             </div>
@@ -2296,6 +2451,14 @@
         { id: 'light', label: '雪白 / 高调', bg: 'linear-gradient(135deg, #cbd5dd, #f4f6f7)' },
         { id: 'dark', label: '暗调 / 剪影', bg: 'linear-gradient(135deg, #0b0e12, #2d323b)' }
       ];
+      const MOOD_GROUPS = [
+        { id: 'high-contrast', label: '高对比', title: '明暗反差强烈的镜头' },
+        { id: 'low-sat', label: '低饱和', title: '克制、冷峻、低饱和度的镜头' },
+        { id: 'vivid', label: '高饱和', title: '色彩浓郁、高饱和张力的镜头' },
+        { id: 'low-key', label: '极暗调', title: '大面积暗部与压抑影调的镜头' }
+      ];
+      const FLAT_BATCH_SIZE = 48;
+      const GROUPED_CARD_BUDGET = 60;
       const STORAGE_OVERRIDES_KEY = 'film_shot_archive_prompt_overrides_v1';
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
       const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
@@ -2307,10 +2470,13 @@
       let activeDirector = '全部';
       let activeTag = '全部';
       let activeColorGroup = '';
+      let activeCustomColor = '';
+      let activeMood = '';
       let searchQuery = '';
       let groupByFilm = true;
       let isFilterDrawerOpen = false;
       let heroShot = null;
+      let gridObserver = null;
       let isHeroCollapsed = false;
       try {
         isHeroCollapsed = localStorage.getItem(STORAGE_HERO_COLLAPSED_KEY) === '1';
@@ -2350,6 +2516,12 @@
       const drawerResetBtn = document.getElementById('drawerResetBtn');
       const tagBar = document.getElementById('tagBar');
       const colorFilterBar = document.getElementById('colorFilterBar');
+      const customColorTrigger = document.getElementById('customColorTrigger');
+      const customColorSwatch = document.getElementById('customColorSwatch');
+      const customColorText = document.getElementById('customColorText');
+      const customColorInput = document.getElementById('customColorInput');
+      const customColorClearBtn = document.getElementById('customColorClearBtn');
+      const moodBar = document.getElementById('moodBar');
       const viewModeSwitch = document.getElementById('viewModeSwitch');
       const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
       const heroSection = document.getElementById('heroSection');
@@ -2382,6 +2554,7 @@
       const randomBadge = document.getElementById('randomBadge');
       const modalSyncBtn = document.getElementById('modalSyncBtn');
       const modalSyncBtnText = document.getElementById('modalSyncBtnText');
+      const modalDownloadBtn = document.getElementById('modalDownloadBtn');
       const modalRandomBtn = document.getElementById('modalRandomBtn');
       const viewerStage = document.getElementById('viewerStage');
       const stageLoadingBar = document.getElementById('stageLoadingBar');
@@ -2393,11 +2566,13 @@
       const mobileNextBtn = document.getElementById('mobileNextBtn');
       const viewerFilm = document.getElementById('viewerFilm');
       const viewerTags = document.getElementById('viewerTags');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
       const paletteBlock = document.getElementById('paletteBlock');
       const paletteBadge = document.getElementById('paletteBadge');
       const paletteSpectrum = document.getElementById('paletteSpectrum');
       const paletteGrid = document.getElementById('paletteGrid');
       const paletteNote = document.getElementById('paletteNote');
+      const findSimilarColorBtn = document.getElementById('findSimilarColorBtn');
       const copyHexListBtn = document.getElementById('copyHexListBtn');
       const copyColorPromptBtn = document.getElementById('copyColorPromptBtn');
       const viewerBlocks = document.getElementById('viewerBlocks');
@@ -2675,6 +2850,90 @@
         if (lightSum >= 26) groups.add('light');
         if (darkSum >= 52) groups.add('dark');
         return groups;
+      }
+
+      /**
+       * 基于 CIELAB 六色色卡计算画面的明暗对比与色彩饱和度氛围标签
+       */
+      function detectShotMoods(shot) {
+        const moods = new Set();
+        const pal = shot.palette || [];
+        if (!pal.length) return moods;
+
+        let minL = 100;
+        let maxL = 0;
+        let totalWeight = 0;
+        let weightedChroma = 0;
+        let darkRatio = 0;
+        let hasStrongAccent = false;
+
+        pal.forEach((sw) => {
+          const [r, g, b] = hexToRgb(sw.hex);
+          const [L, a, bLab] = rgbToLab(r, g, b);
+          const ch = Math.sqrt(a * a + bLab * bLab);
+          const ratio = Math.max(1, sw.ratio || 1);
+
+          if (L < minL) minL = L;
+          if (L > maxL) maxL = L;
+          totalWeight += ratio;
+          weightedChroma += ch * ratio;
+          if (L <= 25) darkRatio += ratio;
+          if (ratio >= 10 && ch >= 42) hasStrongAccent = true;
+        });
+
+        const avgChroma = totalWeight > 0 ? weightedChroma / totalWeight : 0;
+        if ((maxL - minL) >= 62) moods.add('high-contrast');
+        if (avgChroma <= 14) moods.add('low-sat');
+        if (avgChroma >= 26 || hasStrongAccent) moods.add('vivid');
+        if (darkRatio >= 60) moods.add('low-key');
+        return moods;
+      }
+
+      /**
+       * 按 CIELAB 感知色差 (ΔE) 评估镜头与目标颜色的相近程度，分数越低越接近；不匹配返回 null
+       */
+      function scoreShotColorSimilarity(shot, targetHex) {
+        const pal = shot.palette || [];
+        if (!pal.length || !targetHex) return null;
+        const [tr, tg, tb] = hexToRgb(targetHex);
+        const targetLab = rgbToLab(tr, tg, tb);
+
+        let minDE = Infinity;
+        let matchedRatio = 0;
+        pal.forEach((sw) => {
+          const [r, g, b] = hexToRgb(sw.hex);
+          const de = deltaE(rgbToLab(r, g, b), targetLab);
+          if (de < minDE) minDE = de;
+          if (de <= 24) matchedRatio += (sw.ratio || 0);
+        });
+
+        if (minDE > 22) return null;
+        if (matchedRatio < 6 && minDE > 14) return null;
+        return minDE - Math.min(matchedRatio, 45) * 0.22;
+      }
+
+      /**
+       * 为当前镜头挑选最具辨识度的代表色（优先高彩度非纯黑主色），用于一键“找相近配色”
+       */
+      function pickRepresentativeHex(shot) {
+        const pal = shot && shot.palette ? shot.palette : [];
+        if (!pal.length) return '';
+        let best = pal[0];
+        let bestScore = -1;
+        pal.forEach((sw) => {
+          const [r, g, b] = hexToRgb(sw.hex);
+          const [L, a, bLab] = rgbToLab(r, g, b);
+          const ch = Math.sqrt(a * a + bLab * bLab);
+          const ratio = sw.ratio || 0;
+          if (ratio >= 8 && ch >= 12 && L >= 14 && L <= 90) {
+            const score = ratio * (0.65 + Math.min(ch, 55) / 55);
+            if (score > bestScore) {
+              bestScore = score;
+              best = sw;
+            }
+          }
+        });
+        return String(best.hex || '').toUpperCase();
       }
 
       // Automatic <canvas> fallback if a newly added shot in shots.json omits `palette`
@@ -3286,10 +3545,56 @@
 
           btn.addEventListener('click', () => {
             activeColorGroup = activeColorGroup === grp.id ? '' : grp.id;
+            if (activeColorGroup) activeCustomColor = '';
             applyFilters();
           });
 
           colorFilterBar.appendChild(btn);
+        });
+
+        // 同步自定义取色按钮状态
+        if (activeCustomColor) {
+          customColorTrigger.classList.add('active');
+          customColorSwatch.style.background = activeCustomColor;
+          customColorText.textContent = activeCustomColor.toUpperCase();
+          customColorInput.value = activeCustomColor.toLowerCase();
+          customColorClearBtn.classList.remove('hidden');
+        } else {
+          customColorTrigger.classList.remove('active');
+          customColorSwatch.style.background = '';
+          customColorText.textContent = '按色找片';
+          customColorClearBtn.classList.add('hidden');
+        }
+      }
+
+      function renderMoodBar() {
+        moodBar.innerHTML = '';
+        MOOD_GROUPS.forEach((m) => {
+          const count = allShots.filter((s) => detectShotMoods(s).has(m.id)).length;
+          if (count === 0) return;
+
+          const isActive = activeMood === m.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'term-btn' + (isActive ? ' active' : '');
+          btn.title = m.title;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = m.label;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tag-num';
+          numSpan.textContent = String(count);
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener('click', () => {
+            activeMood = isActive ? '' : m.id;
+            applyFilters();
+          });
+
+          moodBar.appendChild(btn);
         });
       }
 
@@ -3298,6 +3603,8 @@
           || activeDirector !== '全部'
           || activeTag !== '全部'
           || Boolean(activeColorGroup)
+          || Boolean(activeCustomColor)
+          || Boolean(activeMood)
           || searchQuery.trim() !== '';
       }
 
@@ -3322,6 +3629,20 @@
             clear: () => { activeColorGroup = ''; applyFilters(); }
           });
         }
+        if (activeCustomColor) {
+          drawerItems.push({
+            label: `相近色 ${activeCustomColor.toUpperCase()}`,
+            color: activeCustomColor,
+            clear: () => { activeCustomColor = ''; applyFilters(); }
+          });
+        }
+        if (activeMood) {
+          const m = MOOD_GROUPS.find((x) => x.id === activeMood);
+          drawerItems.push({
+            label: `氛围：${m ? m.label : activeMood}`,
+            clear: () => { activeMood = ''; applyFilters(); }
+          });
+        }
 
         const count = drawerItems.length;
         filterCountBadge.textContent = String(count);
@@ -3338,7 +3659,19 @@
             const pill = document.createElement('button');
             pill.type = 'button';
             pill.className = 'active-filter-pill';
-            pill.innerHTML = `<span>${item.label}</span><span aria-hidden="true">×</span>`;
+            if (item.color) {
+              const dot = document.createElement('span');
+              dot.className = 'pill-color-dot';
+              dot.style.backgroundColor = item.color;
+              pill.appendChild(dot);
+            }
+            const textSpan = document.createElement('span');
+            textSpan.textContent = item.label;
+            const xSpan = document.createElement('span');
+            xSpan.setAttribute('aria-hidden', 'true');
+            xSpan.textContent = '×';
+            pill.appendChild(textSpan);
+            pill.appendChild(xSpan);
             pill.title = `移除 ${item.label}`;
             pill.addEventListener('click', item.clear);
             activeFiltersBar.appendChild(pill);
@@ -3360,6 +3693,8 @@
         activeDirector = '全部';
         activeTag = '全部';
         activeColorGroup = '';
+        activeCustomColor = '';
+        activeMood = '';
         searchQuery = '';
         searchInput.value = '';
         searchClear.classList.remove('visible');
@@ -3482,6 +3817,17 @@
               return false;
             }
           }
+          if (activeMood) {
+            const moods = detectShotMoods(shot);
+            if (!moods.has(activeMood)) {
+              return false;
+            }
+          }
+          if (activeCustomColor) {
+            if (scoreShotColorSimilarity(shot, activeCustomColor) === null) {
+              return false;
+            }
+          }
           if (tokens.length > 0) {
             const haystack = buildShotSearchHaystack(shot, shotCat);
             return tokens.every((tk) => haystack.includes(tk));
@@ -3489,11 +3835,21 @@
           return true;
         });
 
+        // 启用自定义相近色查找时，按 CIELAB 色差从最接近到较接近排序
+        if (activeCustomColor && filteredShots.length > 1) {
+          const scoreMap = new Map();
+          filteredShots.forEach((s) => {
+            scoreMap.set(s.id, scoreShotColorSimilarity(s, activeCustomColor));
+          });
+          filteredShots.sort((a, b) => (scoreMap.get(a.id) ?? 999) - (scoreMap.get(b.id) ?? 999));
+        }
+
         renderFilmBar();
         renderDirectorBar();
         renderCompositionBar();
         renderTagBar();
         renderColorFilterBar();
+        renderMoodBar();
         updateFilterDrawerUI();
         renderHero();
         renderGrid();
@@ -3661,19 +4017,72 @@
         });
       }
 
+      function disconnectGridObserver() {
+        if (gridObserver) {
+          gridObserver.disconnect();
+          gridObserver = null;
+        }
+      }
+
+      function mountLoadMoreSentinel(parentEl, onLoadMore, getStatusText, buttonLabel) {
+        const bar = document.createElement('div');
+        bar.className = 'load-more-bar';
+
+        const meta = document.createElement('span');
+        meta.className = 'load-more-meta';
+        meta.textContent = getStatusText();
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm';
+        btn.textContent = buttonLabel;
+        btn.addEventListener('click', () => {
+          onLoadMore();
+        });
+
+        bar.appendChild(meta);
+        bar.appendChild(btn);
+        parentEl.appendChild(bar);
+
+        if ('IntersectionObserver' in window) {
+          disconnectGridObserver();
+          gridObserver = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              onLoadMore();
+            }
+          }, { rootMargin: '480px 0px' });
+          gridObserver.observe(bar);
+        }
+
+        return {
+          update() {
+            meta.textContent = getStatusText();
+          },
+          remove() {
+            disconnectGridObserver();
+            if (bar.parentNode) bar.parentNode.removeChild(bar);
+          }
+        };
+      }
+
       function renderGrid() {
+        disconnectGridObserver();
         shotGrid.innerHTML = '';
 
         const totalFilmCount = getDistinctFilmCount();
         const isFiltered = isAnyFilterActive();
 
-        shotCountEl.textContent = isFiltered
-          ? `筛选 ${filteredShots.length} / ${allShots.length} 帧`
-          : `共 ${allShots.length} 帧 · ${totalFilmCount} 部电影`;
+        if (activeCustomColor) {
+          shotCountEl.textContent = `相近色 ${filteredShots.length} / ${allShots.length} 帧 · 按色差排序`;
+        } else {
+          shotCountEl.textContent = isFiltered
+            ? `筛选 ${filteredShots.length} / ${allShots.length} 帧`
+            : `共 ${allShots.length} 帧 · ${totalFilmCount} 部电影`;
+        }
 
         if (filteredShots.length === 0) {
           emptyTitle.textContent = '没有找到匹配的镜头';
-          emptyDesc.textContent = '可以尝试切换电影、标签或更换搜索关键词。';
+          emptyDesc.textContent = '可以尝试切换电影、标签、色系或更换搜索关键词。';
           resetFilterBtn.style.display = 'inline-flex';
           localFileLabel.style.display = 'none';
           emptyState.classList.add('visible');
@@ -3682,13 +4091,42 @@
 
         emptyState.classList.remove('visible');
 
-        if (!groupByFilm) {
+        // 平铺模式或自定义相近色排序模式：按每批 48 帧增量挂载 + 触底自动加载
+        if (!groupByFilm || Boolean(activeCustomColor)) {
           const flatGrid = document.createElement('div');
           flatGrid.className = 'shot-grid';
-          filteredShots.forEach((shot, index) => {
-            flatGrid.appendChild(createShotCard(shot, filteredShots, index, 'full'));
-          });
           shotGrid.appendChild(flatGrid);
+
+          let renderedCount = 0;
+          let sentinel = null;
+
+          const appendFlatBatch = () => {
+            const end = Math.min(renderedCount + FLAT_BATCH_SIZE, filteredShots.length);
+            const frag = document.createDocumentFragment();
+            for (let i = renderedCount; i < end; i++) {
+              frag.appendChild(createShotCard(filteredShots[i], filteredShots, i, 'full'));
+            }
+            flatGrid.appendChild(frag);
+            renderedCount = end;
+            if (sentinel) {
+              if (renderedCount >= filteredShots.length) {
+                sentinel.remove();
+                sentinel = null;
+              } else {
+                sentinel.update();
+              }
+            }
+          };
+
+          appendFlatBatch();
+          if (renderedCount < filteredShots.length) {
+            sentinel = mountLoadMoreSentinel(
+              shotGrid,
+              appendFlatBatch,
+              () => `已显示 ${renderedCount} / ${filteredShots.length} 帧`,
+              '加载更多镜头'
+            );
+          }
           return;
         }
 
@@ -3702,14 +4140,15 @@
 
         // 按电影/系列分组后的扁平顺序，确保在详情页翻页时顺着当前电影或系列顺序连续浏览
         const orderedShots = [];
+        const groupStartIndexes = [];
         groups.forEach((g) => {
+          groupStartIndexes.push(orderedShots.length);
           g.shots.forEach((s) => orderedShots.push(s));
         });
 
         const showCollapseBtn = groups.length > 1;
-        let runningIndex = 0;
 
-        groups.forEach((group) => {
+        const createGroupSection = (group, startIdx) => {
           const section = document.createElement('section');
           section.className = 'film-group';
           section.dataset.film = group.key;
@@ -3786,15 +4225,124 @@
 
           // 系列分组内每张卡片展示极简分部标（如《沙丘2》· 2024），独立电影分组隐藏重复片名
           const metaMode = group.isSeries ? 'part' : 'none';
-          group.shots.forEach((shot) => {
-            const idxInOrdered = runningIndex++;
-            groupGrid.appendChild(createShotCard(shot, orderedShots, idxInOrdered, metaMode));
+          group.shots.forEach((shot, offset) => {
+            groupGrid.appendChild(createShotCard(shot, orderedShots, startIdx + offset, metaMode));
           });
 
           section.appendChild(header);
           section.appendChild(groupGrid);
-          shotGrid.appendChild(section);
-        });
+          return section;
+        };
+
+        // 按电影章节分批挂载，避免 200–300+ 帧一次性创建过多 DOM 节点
+        let renderedGroupCount = 0;
+        let renderedCardCount = 0;
+        let sentinel = null;
+
+        const appendGroupBatch = () => {
+          const frag = document.createDocumentFragment();
+          let batchCards = 0;
+          while (renderedGroupCount < groups.length) {
+            const g = groups[renderedGroupCount];
+            const startIdx = groupStartIndexes[renderedGroupCount];
+            frag.appendChild(createGroupSection(g, startIdx));
+            renderedGroupCount++;
+            renderedCardCount += g.shots.length;
+            batchCards += g.shots.length;
+            if (batchCards >= GROUPED_CARD_BUDGET) break;
+          }
+          if (sentinel) {
+            shotGrid.insertBefore(frag, shotGrid.lastElementChild);
+          } else {
+            shotGrid.appendChild(frag);
+          }
+          if (sentinel) {
+            if (renderedGroupCount >= groups.length) {
+              sentinel.remove();
+              sentinel = null;
+            } else {
+              sentinel.update();
+            }
+          }
+        };
+
+        appendGroupBatch();
+        if (renderedGroupCount < groups.length) {
+          sentinel = mountLoadMoreSentinel(
+            shotGrid,
+            appendGroupBatch,
+            () => `已显示 ${renderedGroupCount} / ${groups.length} 组电影（${renderedCardCount} / ${orderedShots.length} 帧）`,
+            '加载更多电影'
+          );
+        }
+      }
+
+      function buildDownloadFilename(shot) {
+        const meta = parseFilmMeta(shot.film);
+        const safeFilm = String(meta.shortName || 'film-shot').replace(/[\\/:*?"<>|]+/g, '').trim();
+        const extMatch = String(shot.image || '').match(/(\.[a-zA-Z0-9]+)(?:\?.*)?$/);
+        const ext = extMatch ? extMatch[1].toLowerCase() : '.jpg';
+        return `${shot.id}-${safeFilm}${ext}`;
+      }
+
+      function getShotShareUrl(shotId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('shot');
+          url.hash = `shot=${encodeURIComponent(String(shotId))}`;
+          return url.toString();
+        } catch (_) {
+          return `${window.location.href.split('#')[0]}#shot=${encodeURIComponent(String(shotId))}`;
+        }
+      }
+
+      function getShotIdFromUrl() {
+        const hash = String(window.location.hash || '');
+        const hm = hash.match(/^#shot=([^&]+)/i);
+        if (hm) return decodeURIComponent(hm[1]).replace(/^#/, '').trim();
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('shot');
+          if (q) return q.replace(/^#/, '').trim();
+        } catch (_) {}
+        return '';
+      }
+
+      function syncShotHash(shotId) {
+        if (!shotId || typeof history.replaceState !== 'function') return;
+        const nextHash = `#shot=${encodeURIComponent(String(shotId))}`;
+        if (window.location.hash !== nextHash) {
+          try {
+            history.replaceState(null, '', nextHash);
+          } catch (_) {}
+        }
+      }
+
+      function clearShotHash() {
+        if (typeof history.replaceState !== 'function') return;
+        if (/^#shot=/i.test(window.location.hash || '')) {
+          try {
+            history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+          } catch (_) {}
+        }
+      }
+
+      function openShotFromUrlIfPresent() {
+        const targetId = getShotIdFromUrl();
+        if (!targetId || !allShots.length) return false;
+        const normalizedTarget = targetId.replace(/^0+(?=\d)/, '');
+        const matchShot = (s) =>
+          String(s.id) === targetId || String(s.id).replace(/^0+(?=\d)/, '') === normalizedTarget;
+
+        const groups = groupShotsByCategory(allShots);
+        const ordered = [];
+        groups.forEach((g) => g.shots.forEach((s) => ordered.push(s)));
+        const idx = ordered.findIndex(matchShot);
+        if (idx >= 0) {
+          openViewer(ordered, idx, false);
+          return true;
+        }
+        return false;
       }
 
       function openViewer(list, index, randomMode) {
@@ -3817,6 +4365,7 @@
         isEditingPrompt = false;
         viewerModal.classList.remove('open');
         document.body.classList.remove('modal-open');
+        clearShotHash();
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
         }
@@ -4254,6 +4803,11 @@
         if (!shot) return;
 
         updateViewerImageSmooth(shot);
+        syncShotHash(shot.id);
+        modalDownloadBtn.href = shot.image;
+        modalDownloadBtn.download = buildDownloadFilename(shot);
+        modalDownloadBtn.title = `下载无损原图（${buildDownloadFilename(shot)}）`;
+        copyLinkBtn.textContent = '复制链接';
         viewerProgress.textContent = `#${shot.id} · ${viewerIndex + 1} / ${viewerList.length}`;
         randomBadge.classList.toggle('visible', isRandomMode);
         modalRandomBtn.textContent = isRandomMode ? '再抽一张' : '随机抽一张';
@@ -4320,6 +4874,50 @@
       filterDrawerBtn.addEventListener('click', () => {
         isFilterDrawerOpen = !isFilterDrawerOpen;
         updateFilterDrawerUI();
+      });
+
+      customColorInput.addEventListener('input', () => {
+        activeCustomColor = customColorInput.value.toUpperCase();
+        activeColorGroup = '';
+        applyFilters();
+      });
+
+      customColorClearBtn.addEventListener('click', () => {
+        activeCustomColor = '';
+        applyFilters();
+      });
+
+      copyLinkBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (shot) copyText(getShotShareUrl(shot.id), copyLinkBtn, '复制链接');
+      });
+
+      findSimilarColorBtn.addEventListener('click', () => {
+        const shot = viewerList[viewerIndex];
+        if (!shot) return;
+        const hex = pickRepresentativeHex(shot);
+        if (!hex) return;
+        activeFilm = '全部';
+        activeDirector = '全部';
+        activeTag = '全部';
+        activeColorGroup = '';
+        activeMood = '';
+        activeCustomColor = hex;
+        closeViewer();
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const targetId = getShotIdFromUrl();
+        if (targetId) {
+          const cur = viewerList[viewerIndex];
+          if (!viewerModal.classList.contains('open') || !cur || String(cur.id) !== targetId) {
+            openShotFromUrlIfPresent();
+          }
+        } else if (viewerModal.classList.contains('open')) {
+          closeViewer();
+        }
       });
 
       heroMedia.addEventListener('click', openHeroViewer);
@@ -4772,6 +5370,7 @@
           allShots = normalizeShots(data);
           updateSyncIndicators();
           applyFilters();
+          openShotFromUrlIfPresent();
         })
         .catch(() => {
           shotCountEl.textContent = '未加载';
