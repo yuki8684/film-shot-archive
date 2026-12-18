@@ -1196,36 +1196,48 @@
     .shot-card {
       --ar: 1.7778;
       --glow-rgb: 120, 120, 130;
-      --glow-ring-alpha: 0.42;
+      --glow-ring-alpha: 0.56;
+      --glow-outer-alpha: 0.44;
+      --glow-spread-alpha: 0.24;
       position: relative;
       flex-grow: calc(var(--ar) * 100);
       flex-basis: calc(var(--row-h, 180px) * var(--ar));
-      background-color: #101012;
-      background-image: linear-gradient(135deg, rgba(var(--glow-rgb), 0.14), rgba(16, 16, 18, 0.92));
       border-radius: 3px;
-      overflow: hidden;
+      overflow: visible;
       cursor: pointer;
       isolation: isolate;
     }
 
-    /* 独立合成主色微光边框层：仅过渡 opacity，不触发重绘与重排 */
-    .shot-card::after {
+    /* 图片与悬停层裁切容器：保证 scale(1.02) 不溢出且不裁切原画幅，同时让外层光晕可向外扩散 */
+    .card-media {
+      position: relative;
+      width: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      background-color: #101012;
+      background-image: linear-gradient(135deg, rgba(var(--glow-rgb), 0.14), rgba(16, 16, 18, 0.92));
+    }
+
+    /* 独立合成外溢主色光晕层：扩散 26-40px、主色 35%-50% 透明度，仅过渡 opacity（250ms ease-out） */
+    .shot-card::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      z-index: 3;
+      z-index: -1;
       box-shadow:
-        inset 0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha)),
-        inset 0 0 22px rgba(var(--glow-rgb), 0.14);
-      opacity: 0.22;
+        0 0 0 1.5px rgba(var(--glow-rgb), var(--glow-ring-alpha)),
+        0 0 28px 4px rgba(var(--glow-rgb), var(--glow-outer-alpha)),
+        0 0 40px 8px rgba(var(--glow-rgb), var(--glow-spread-alpha));
+      opacity: 0;
       transition: opacity 250ms ease-out;
     }
 
     /* 整张 palette 均偏暗时不强行加光晕，保持纯净暗场质感 */
-    .shot-card[data-no-glow="1"]::after {
+    .shot-card[data-no-glow="1"]::before {
       opacity: 0 !important;
+      box-shadow: none;
     }
 
     /* 首屏首次加载错峰入场：仅上移 8px + 淡入，不缩放不弹跳，总时长 <= 760ms */
@@ -1262,11 +1274,11 @@
     @media (hover: hover) {
       .shot-card:hover,
       .shot-card:focus-visible {
-        z-index: 2;
+        z-index: 6;
       }
 
-      .shot-card:hover::after,
-      .shot-card:focus-visible::after {
+      .shot-card:hover::before,
+      .shot-card:focus-visible::before {
         opacity: 1;
       }
 
@@ -2998,6 +3010,7 @@
       let heroShot = null;
       let gridObserver = null;
       let cardRevealObserver = null;
+      let thumbLazyObserver = null;
       let hasPlayedInitialStagger = false;
       let isHeroCollapsed = false;
       const reducedMotionQuery = window.matchMedia
@@ -3017,9 +3030,12 @@
       let isRandomMode = false;
       let viewerLoadSeq = 0;
       let viewerLoadingTimer = null;
+      let viewerOrigDebounceTimer = null;
       const MAX_PRELOADED_ORIGINALS = 24;
       const loadedOriginalCache = new Map(); // url -> HTMLImageElement (LRU)
       const inflightOriginalLoads = new Map(); // url -> Promise<HTMLImageElement>
+      const loadedThumbCache = new Set(); // 已加载解码完成的缩略图 URL
+      const inflightThumbLoads = new Map(); // url -> Promise<HTMLImageElement>
       let promptLang = 'zh';
       let activePromptIndex = 0;
       let isEditingPrompt = false;
@@ -3480,75 +3496,117 @@
       }
 
       /**
-       * 计算镜头的情绪主色氛围参数：
-       * 避开近黑底色，优先高饱和度、明度适中的色块；整张 palette 均偏暗时不做光晕。
+       * 将 HSL（h: 0-360, s: 0-100, l: 0-100）转换回 RGB [0-255]
        */
-      function computeAmbientGlow(shot) {
-        const pal = shot && Array.isArray(shot.palette) ? shot.palette : [];
-        if (!pal.length) {
-          return {
-            rgb: '0, 0, 0',
-            cardAlpha: 0,
-            hoverAlpha: 0,
-            ringAlpha: 0,
-            viewerAlpha: 0,
-            noGlow: true
-          };
-        }
+      function hslToRgb(h, s, l) {
+        const sn = Math.max(0, Math.min(100, s)) / 100;
+        const ln = Math.max(0, Math.min(100, l)) / 100;
+        const c = (1 - Math.abs(2 * ln - 1)) * sn;
+        const hp = (((h % 360) + 360) % 360) / 60;
+        const x = c * (1 - Math.abs((hp % 2) - 1));
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (hp < 1) { r1 = c; g1 = x; }
+        else if (hp < 2) { r1 = x; g1 = c; }
+        else if (hp < 3) { g1 = c; b1 = x; }
+        else if (hp < 4) { g1 = x; b1 = c; }
+        else if (hp < 5) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+        const m = ln - c / 2;
+        return [
+          Math.round((r1 + m) * 255),
+          Math.round((g1 + m) * 255),
+          Math.round((b1 + m) * 255)
+        ];
+      }
 
-        // 检查整张色卡是否存在至少一个不太暗的有效亮色/彩色
-        let maxL = 0;
-        let maxChroma = 0;
+      /**
+       * 专用于卡片/详情光晕的主色筛选：
+       * 严禁直接取 palette[0]（常为近黑暗部），优先选 palette 中饱和度最高且明度不太低的那一色；
+       * 若整张 palette 全偏暗或缺乏有效彩色，返回 null 跳过光晕。
+       */
+      function pickGlowColorRgb(shot) {
+        const pal = shot && Array.isArray(shot.palette) ? shot.palette : [];
+        if (!pal.length) return null;
+
+        let best = null;
+        let bestScore = -1;
+
         pal.forEach((sw) => {
-          const [sr, sg, sb] = hexToRgb(sw.hex);
-          const [sL, sa, sbLab] = rgbToLab(sr, sg, sb);
-          const sCh = Math.sqrt(sa * sa + sbLab * sbLab);
-          if (sL > maxL) maxL = sL;
-          if (sL >= 16 && sCh > maxChroma) maxChroma = sCh;
+          const ratio = sw.ratio || 0;
+          if (ratio < 3) return;
+          const [r, g, b] = hexToRgb(sw.hex);
+          const [h, s, l] = rgbToHsl(r, g, b);
+          const [L, a, bLab] = rgbToLab(r, g, b);
+          const ch = Math.sqrt(a * a + bLab * bLab);
+
+          // 跳过近黑暗部色与接近纯白的低彩度色
+          if (L < 22 || l < 16) return;
+          if (ch < 13 || s < 14) return;
+          if (L > 92 && ch < 18) return;
+
+          // 以饱和度/彩度为核心权重，兼顾适中明度与一定面积占比
+          const lightnessWeight = L >= 32 && L <= 78 ? 1.15 : 0.85;
+          const areaWeight = 0.72 + Math.min(ratio, 35) / 80;
+          const score = (ch * 1.35 + s * 0.65) * lightnessWeight * areaWeight;
+          if (score > bestScore) {
+            bestScore = score;
+            best = { r, g, b, h, s, l, L, ch };
+          }
         });
 
-        const hex = pickRepresentativeHex(shot);
-        if (!hex || (maxL < 22 && maxChroma < 12)) {
+        if (!best) return null;
+
+        // 对深黑底 (#0a0a0a) 上略偏暗的中暗主色做温和提亮，确保 35%-50% 透明度光晕清晰透出
+        let outR = best.r;
+        let outG = best.g;
+        let outB = best.b;
+        if (best.l < 48) {
+          const liftedL = Math.min(56, Math.max(46, best.l + 18));
+          const liftedS = Math.min(86, Math.max(best.s, 48));
+          [outR, outG, outB] = hslToRgb(best.h, liftedS, liftedL);
+        }
+
+        return { r: outR, g: outG, b: outB, L: best.L, ch: best.ch };
+      }
+
+      /**
+       * 计算镜头的情绪主色氛围参数：
+       * 取 palette 中饱和度最高、明度不太低的一色；整张 palette 全偏暗时跳过光晕。
+       */
+      function computeAmbientGlow(shot) {
+        const picked = pickGlowColorRgb(shot);
+        if (!picked) {
           return {
             rgb: '0, 0, 0',
             cardAlpha: 0,
             hoverAlpha: 0,
             ringAlpha: 0,
-            viewerAlpha: 0,
-            noGlow: true
-          };
-        }
-        const [r, g, b] = hexToRgb(hex);
-        const [L, a, bLab] = rgbToLab(r, g, b);
-        const ch = Math.sqrt(a * a + bLab * bLab);
-
-        // 所选代表色仍过暗且缺乏彩度时，不做光晕
-        if (L < 18 && ch < 10) {
-          return {
-            rgb: '0, 0, 0',
-            cardAlpha: 0,
-            hoverAlpha: 0,
-            ringAlpha: 0,
+            outerAlpha: 0,
+            spreadAlpha: 0,
             viewerAlpha: 0,
             noGlow: true
           };
         }
 
-        // 高亮或高饱和色彩略压低透明度，避免变成刺眼的彩色卡片
-        let cardAlpha = 0.17;
-        let hoverAlpha = 0.25;
-        let ringAlpha = 0.30;
-        let viewerAlpha = 0.10;
-        if (L > 72 || ch > 58) {
+        const { r, g, b, L, ch } = picked;
+
+        // 主色外光晕透明度落在 35%-50% 区间，既在深底上清晰可辨，又不过分刺眼
+        let cardAlpha = 0.16;
+        let hoverAlpha = 0.24;
+        let ringAlpha = 0.62;
+        let outerAlpha = 0.46;
+        let spreadAlpha = 0.26;
+        let viewerAlpha = 0.12;
+        if (L > 74 || ch > 62) {
           cardAlpha = 0.13;
           hoverAlpha = 0.20;
-          ringAlpha = 0.24;
-          viewerAlpha = 0.08;
-        } else if (L < 30 && ch < 18) {
-          cardAlpha = 0.19;
-          hoverAlpha = 0.27;
-          ringAlpha = 0.30;
-          viewerAlpha = 0.11;
+          ringAlpha = 0.52;
+          outerAlpha = 0.38;
+          spreadAlpha = 0.20;
+          viewerAlpha = 0.10;
+        } else if (ch < 24) {
+          outerAlpha = 0.48;
+          spreadAlpha = 0.28;
         }
 
         return {
@@ -3556,6 +3614,8 @@
           cardAlpha,
           hoverAlpha,
           ringAlpha,
+          outerAlpha,
+          spreadAlpha,
           viewerAlpha,
           noGlow: false
         };
@@ -3568,6 +3628,8 @@
         el.style.setProperty('--glow-alpha', String(glow.cardAlpha));
         el.style.setProperty('--glow-hover-alpha', String(glow.hoverAlpha));
         el.style.setProperty('--glow-ring-alpha', String(glow.ringAlpha));
+        el.style.setProperty('--glow-outer-alpha', String(glow.outerAlpha));
+        el.style.setProperty('--glow-spread-alpha', String(glow.spreadAlpha));
         if (glow.noGlow) {
           el.dataset.noGlow = '1';
         } else {
@@ -4443,12 +4505,20 @@
 
         heroDateLabel.textContent = `今日镜头 · ${display}`;
         applyAmbientGlowToEl(heroCard, heroShot);
-        heroImg.classList.remove('loaded');
-        heroImg.onload = () => heroImg.classList.add('loaded');
-        heroImg.onerror = () => heroImg.classList.add('loaded');
-        // 今日镜头首页使用 720px WebP 缩略图，避免 400KB-1.3MB 原图抢占首屏带宽（点进详情仍看原图）
-        heroImg.src = heroShot.thumb || heroShot.image;
+        const heroThumbSrc = heroShot.thumb || heroShot.image;
+        if (heroImg.dataset.shotId !== String(heroShot.id) || heroImg.getAttribute('src') !== heroThumbSrc) {
+          heroImg.dataset.shotId = String(heroShot.id);
+          heroImg.classList.remove('loaded');
+          heroImg.onload = () => {
+            loadedThumbCache.add(heroThumbSrc);
+            heroImg.classList.add('loaded');
+          };
+          heroImg.onerror = () => heroImg.classList.add('loaded');
+          // 今日镜头首页使用 720px WebP 缩略图，避免原图抢占首屏带宽（点进详情仍看原图）
+          heroImg.src = heroThumbSrc;
+        }
         if (heroImg.complete && heroImg.naturalWidth > 0) {
+          loadedThumbCache.add(heroThumbSrc);
           heroImg.classList.add('loaded');
         }
         heroImg.alt = `${heroShot.film} - 今日镜头 #${heroShot.id}`;
@@ -4620,6 +4690,10 @@
         }
         applyAmbientGlowToEl(card, shot);
 
+        // 图片与悬停层裁切容器（保持 scale 放大不溢出、原画幅 contain 完整，外层 card 允许主色光晕外溢）
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'card-media';
+
         // 精确比例占位器：配合 Flexbox flex-grow/flex-basis 实现同行等高齐边、零黑边、零裁切
         const spacer = document.createElement('i');
         spacer.className = 'ar-spacer';
@@ -4628,14 +4702,23 @@
         const img = document.createElement('img');
         img.className = 'thumb-img';
         img.alt = `${shot.film} - 镜头 ${shot.id}`;
-        // 首屏前 9 张可见卡片优先立即加载，其余保持原生懒加载减少并发排队
-        img.loading = cardOrder < 9 ? 'eager' : 'lazy';
-        if (cardOrder < 4) {
-          img.fetchPriority = 'high';
-        }
         img.decoding = 'async';
 
+        const thumbUrl = shot.thumb;
+        const isAboveFold = cardOrder < 12;
+        if (isAboveFold || loadedThumbCache.has(thumbUrl)) {
+          // 首屏前 12 张（含筛选后的首屏）及已缓存图：高优先级立即加载，绝不等待
+          img.loading = 'eager';
+          if (isAboveFold) {
+            img.fetchPriority = 'high';
+          }
+        } else {
+          // 非首屏卡片：配合 rootMargin 600px 提前观察器延迟赋值 src，不与首屏抢带宽
+          img.loading = 'lazy';
+        }
+
         const syncAspectAndFade = () => {
+          if (thumbUrl) loadedThumbCache.add(thumbUrl);
           if (!shot.ar && img.naturalWidth > 0 && img.naturalHeight > 0) {
             const ar = img.naturalWidth / img.naturalHeight;
             card.style.setProperty('--ar', ar.toFixed(4));
@@ -4724,14 +4807,20 @@
         hoverLayer.appendChild(hoverTop);
         hoverLayer.appendChild(hoverBottom);
 
-        img.src = shot.thumb;
-        if (img.complete && img.naturalWidth > 0) {
-          syncAspectAndFade();
+        if (isAboveFold || loadedThumbCache.has(thumbUrl) || !('IntersectionObserver' in window)) {
+          img.src = thumbUrl;
+          if (img.complete && img.naturalWidth > 0) {
+            syncAspectAndFade();
+          }
+        } else {
+          img.dataset.src = thumbUrl;
+          ensureThumbLazyObserver().observe(img);
         }
 
-        card.appendChild(spacer);
-        card.appendChild(img);
-        card.appendChild(hoverLayer);
+        mediaWrap.appendChild(spacer);
+        mediaWrap.appendChild(img);
+        mediaWrap.appendChild(hoverLayer);
+        card.appendChild(mediaWrap);
 
         // 悬停停留 220ms 后再预热原图，避免鼠标划过列表时误拉大量原图挤占首屏带宽
         let hoverPreloadTimer = null;
@@ -4761,7 +4850,7 @@
         });
 
         // 首屏首次加载错峰入场（前 12 张，每张 40ms，上移 8px，总时长 <= 760ms，永不重播）
-        // 其余卡片走瀑布流下滑「暗房显影」（滚入视口时微缩放显影，只播一次）
+        // 筛选后前 12 张不挂 opacity:0 避免降级图片加载优先级；非首屏（>=12）走暗房微缩放显影
         if (!prefersReducedMotion()) {
           if (useInitialStagger && cardOrder < 12) {
             const delayMs = cardOrder * 40;
@@ -4776,10 +4865,7 @@
             };
             card.addEventListener('animationend', cleanupStagger, { once: true });
             setTimeout(cleanupStagger, 450 + delayMs);
-          } else if (
-            ((useInitialStagger && cardOrder >= 12) || (!useInitialStagger && cardOrder >= 6)) &&
-            'IntersectionObserver' in window
-          ) {
+          } else if (cardOrder >= 12 && 'IntersectionObserver' in window) {
             card.classList.add('reveal-pending');
             ensureCardRevealObserver().observe(card);
           }
@@ -4812,6 +4898,33 @@
           cardRevealObserver.disconnect();
           cardRevealObserver = null;
         }
+      }
+
+      function disconnectThumbLazyObserver() {
+        if (thumbLazyObserver) {
+          thumbLazyObserver.disconnect();
+          thumbLazyObserver = null;
+        }
+      }
+
+      /**
+       * 非首屏缩略图提前加载观察器（rootMargin 600px）：既提前加载减少下滑等待，又不与首屏 12 张争抢带宽
+       */
+      function ensureThumbLazyObserver() {
+        if (thumbLazyObserver) return thumbLazyObserver;
+        thumbLazyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const imgEl = entry.target;
+            thumbLazyObserver.unobserve(imgEl);
+            const pendingSrc = imgEl.dataset.src;
+            if (pendingSrc) {
+              delete imgEl.dataset.src;
+              imgEl.src = pendingSrc;
+            }
+          });
+        }, { rootMargin: '600px 0px' });
+        return thumbLazyObserver;
       }
 
       /**
@@ -4887,6 +5000,7 @@
       function renderGrid() {
         disconnectGridObserver();
         disconnectCardRevealObserver();
+        disconnectThumbLazyObserver();
         shotGrid.innerHTML = '';
 
         // 仅页面首次加载执行首屏错峰入场；筛选、搜索、切换视图、刷新排列均不重播
@@ -5289,6 +5403,7 @@
         lastViewerShotId = null;
         viewerOpenedFromHero = false;
         clearViewerLoadingTimer();
+        clearViewerOrigDebounce();
         clearViewerCrossfade();
         setViewerLoadingIndicator(false);
         isEditingPrompt = false;
@@ -5488,9 +5603,14 @@
           return;
         }
 
-        // 若目标卡片仍在暗房显影待触发态，立即释放确保落位后立即可见
+        // 若目标卡片仍在暗房显影待触发或延迟加载态，立即释放确保落位后立即可见
         if (target.card) {
           target.card.classList.remove('reveal-pending', 'reveal-entering', 'stagger-in');
+        }
+        if (target.img && target.img.dataset.src) {
+          const pendingSrc = target.img.dataset.src;
+          delete target.img.dataset.src;
+          target.img.src = pendingSrc;
         }
 
         // 若详情页翻过图导致目标卡片不在当前可视区内，先瞬间滚到视口安全中央再测量落点
@@ -5858,6 +5978,56 @@
         }
       }
 
+      function clearViewerOrigDebounce() {
+        if (viewerOrigDebounceTimer) {
+          clearTimeout(viewerOrigDebounceTimer);
+          viewerOrigDebounceTimer = null;
+        }
+      }
+
+      /**
+       * 轻量缩略图去重预加载器：优先拉取 14KB WebP，确保详情快速连翻 0ms-毫秒级出图
+       */
+      function preloadThumbImage(url, highPriority = false) {
+        if (!url) return Promise.resolve(null);
+        if (loadedThumbCache.has(url)) return Promise.resolve(url);
+        if (inflightThumbLoads.has(url)) return inflightThumbLoads.get(url);
+
+        const promise = new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = 'async';
+          if (highPriority) {
+            try { img.fetchPriority = 'high'; } catch (_) {}
+          }
+          const done = () => {
+            inflightThumbLoads.delete(url);
+            if (img.naturalWidth > 0) loadedThumbCache.add(url);
+            resolve(img);
+          };
+          img.onload = done;
+          img.onerror = done;
+          img.src = url;
+        });
+
+        inflightThumbLoads.set(url, promise);
+        return promise;
+      }
+
+      /**
+       * 仅预热相邻帧的轻量缩略图（±2 张约 50KB），绝不阻塞当前画面
+       */
+      function preloadViewerNeighborThumbs(list, centerIdx, offsets) {
+        if (!list || list.length <= 1) return;
+        const seen = new Set();
+        offsets.forEach((offset) => {
+          const idx = ((centerIdx + offset) % list.length + list.length) % list.length;
+          const target = list[idx];
+          if (!target || !target.thumb || seen.has(target.thumb)) return;
+          seen.add(target.thumb);
+          preloadThumbImage(target.thumb, false);
+        });
+      }
+
       /**
        * 后台预加载并解码单张无损原图，内置去重与 LRU 缓存，避免被浏览器提前回收解码缓存
        */
@@ -5904,7 +6074,7 @@
       }
 
       /**
-       * 静默预热相邻镜头原图与缩略图（优先 +1 / -1 / +2，其次 +3 / -2）
+       * 静默预热相邻 ±2 张镜头的缩略图与原图（仅在当前帧原图就绪后触发，不抢占当前帧带宽）
        */
       function preloadViewerNeighbors(list, centerIdx, offsets) {
         if (!list || list.length <= 1) return;
@@ -5917,26 +6087,34 @@
           const target = list[idx];
           if (!target || seen.has(target.image)) return;
           seen.add(target.image);
-          preloadOriginalImage(target.image).catch(() => {});
           if (target.thumb && target.thumb !== target.image) {
-            const tImg = new Image();
-            tImg.decoding = 'async';
-            tImg.src = target.thumb;
+            preloadThumbImage(target.thumb, false);
           }
+          preloadOriginalImage(target.image).catch(() => {});
         });
       }
 
       /**
        * 详情页无缝换图：
-       * - 切换不同镜头时执行 220ms 双层交叉淡入淡出（不等待网络，连按跟手不闪烁）；
-       * - 命中原图缓存则 0ms 秒出高清图，未命中先以缩略图同步占位，原图到位后原地无缝替换（不二次闪烁）。
+       * 1. 切换先立即显示新图缩略图（若原图已缓存则 0ms 直出原图），确保图题立刻一致；
+       * 2. 快速连按方向键期间绝不发送中间路过帧的大原图请求，只加载最终停下那帧的原图（过期 seq 一律忽略）；
+       * 3. 当前帧原图落地后再预热相邻 ±2 张（[1, -1, 2, -2]），彻底杜绝并发堵死与图题不符。
        */
       function updateViewerImageSmooth(shot, shouldCrossfade) {
         const seq = ++viewerLoadSeq;
         clearViewerLoadingTimer();
+        clearViewerOrigDebounce();
         setViewerLoadingIndicator(false);
 
-        // 准备双层交叉淡入淡出：锁定当前已显示帧的实际像素宽高作为退场层
+        const origUrl = shot.image;
+        const thumbUrl = shot.thumb && shot.thumb !== origUrl ? shot.thumb : '';
+        viewerImg.alt = `${shot.film} - 镜头 ${shot.id}`;
+
+        const cachedOrig = loadedOriginalCache.get(origUrl);
+        const hasCachedOrig = Boolean(cachedOrig && cachedOrig.naturalWidth > 0);
+        const hasCachedThumb = Boolean(thumbUrl && loadedThumbCache.has(thumbUrl));
+
+        // 准备双层交叉淡入淡出：仅在下一张已可即时展示或需要平滑退场时启用退场层
         let crossfading = false;
         if (shouldCrossfade && !prefersReducedMotion()) {
           const prevSrc = viewerImg.currentSrc || viewerImg.getAttribute('src');
@@ -5958,7 +6136,6 @@
 
         const startCrossfade = () => {
           if (!crossfading) return;
-          // 强制读取一次布局确保初始 opacity 状态已提交，再同步启动交叉过渡
           void viewerImg.offsetWidth;
           viewerCrossfadeRaf = requestAnimationFrame(() => {
             viewerCrossfadeRaf = null;
@@ -5975,69 +6152,109 @@
           });
         };
 
-        const origUrl = shot.image;
-        const thumbUrl = shot.thumb && shot.thumb !== origUrl ? shot.thumb : '';
-        viewerImg.alt = `${shot.film} - 镜头 ${shot.id}`;
-
-        const cachedOrig = loadedOriginalCache.get(origUrl);
-        if (cachedOrig && cachedOrig.naturalWidth > 0) {
+        // 优先锁定真实画幅比例，避免切换瞬间高度跳动
+        if (hasCachedOrig) {
           viewerImg.style.setProperty('--img-ar', String(cachedOrig.naturalWidth / cachedOrig.naturalHeight));
           viewerImg.classList.add('has-ar');
-          viewerImg.src = origUrl;
-          startCrossfade();
-          preloadViewerNeighbors(viewerList, viewerIndex, [1, -1, 2, 3, -2]);
-          return;
-        }
-
-        // 优先应用已知宽高比 ar 锁定尺寸，防止缩略图占位切换瞬间尺寸塌缩
-        if (shot.ar > 0) {
+        } else if (shot.ar > 0) {
           viewerImg.style.setProperty('--img-ar', String(shot.ar));
           viewerImg.classList.add('has-ar');
         } else {
           viewerImg.classList.remove('has-ar');
         }
 
-        // 先立刻用缩略图同步占位，切换动画不等待网络
-        if (thumbUrl) {
-          viewerImg.src = thumbUrl;
-        } else {
+        // 情况 A：高清原图已在内存 LRU 缓存中 -> 0ms 秒出并预热相邻 ±2
+        if (hasCachedOrig) {
           viewerImg.src = origUrl;
+          startCrossfade();
+          preloadViewerNeighborThumbs(viewerList, viewerIndex, [1, -1, 2, -2]);
+          viewerOrigDebounceTimer = setTimeout(() => {
+            viewerOrigDebounceTimer = null;
+            if (seq !== viewerLoadSeq) return;
+            preloadViewerNeighbors(viewerList, viewerIndex, [1, -1, 2, -2]);
+          }, 120);
+          return;
         }
-        startCrossfade();
 
-        // 若原图超过 140ms 尚未到达，才显示克制的加载细线与状态提示
-        viewerLoadingTimer = setTimeout(() => {
-          if (seq === viewerLoadSeq) {
-            setViewerLoadingIndicator(true);
+        // 情况 B：先立即展示新图缩略图（若缩略图尚未缓存，先高优拉取 14KB 缩略图并在到位瞬间切换，绝不让旧电影画面停留在新标题下）
+        const revealNewThumb = () => {
+          if (seq !== viewerLoadSeq) return;
+          viewerImg.src = thumbUrl || origUrl;
+          startCrossfade();
+        };
+
+        if (thumbUrl) {
+          if (hasCachedThumb) {
+            revealNewThumb();
+          } else {
+            // 先平滑淡出旧画面，高优先级拉取新图 14KB 缩略图，避免旧画面长时间挂在新标题下方造成图题不符
+            if (crossfading) {
+              void viewerImg.offsetWidth;
+              viewerCrossfadeRaf = requestAnimationFrame(() => {
+                viewerCrossfadeRaf = null;
+                if (seq !== viewerLoadSeq) return;
+                viewerImgPrev.classList.remove('is-primed');
+                viewerImgPrev.classList.add('is-fading-out');
+                viewerCrossfadeTimer = setTimeout(() => {
+                  viewerCrossfadeTimer = null;
+                  viewerImgPrev.classList.remove('is-fading-out');
+                  viewerImgPrev.style.width = '';
+                  viewerImgPrev.style.height = '';
+                }, 240);
+              });
+            }
+            viewerImg.classList.add('is-fading-in');
+            preloadThumbImage(thumbUrl, true).then(() => {
+              if (seq !== viewerLoadSeq) return;
+              viewerImg.src = thumbUrl;
+              void viewerImg.offsetWidth;
+              viewerImg.classList.remove('is-fading-in');
+            });
           }
-        }, 140);
+        } else {
+          revealNewThumb();
+        }
 
-        // 先拉当前页高清原图，同时小并发预热紧邻 +1 / -1
-        preloadViewerNeighbors(viewerList, viewerIndex, [1, -1]);
+        // 立刻轻量预热相邻 ±2 张的 14KB 缩略图（总计 ~50KB），保证连续翻页极速响应
+        preloadViewerNeighborThumbs(viewerList, viewerIndex, [1, -1, 2, -2]);
 
-        preloadOriginalImage(origUrl)
-          .then((loadedImg) => {
-            if (seq !== viewerLoadSeq) return;
-            clearViewerLoadingTimer();
-            setViewerLoadingIndicator(false);
-            if (loadedImg && loadedImg.naturalWidth > 0) {
-              viewerImg.style.setProperty('--img-ar', String(loadedImg.naturalWidth / loadedImg.naturalHeight));
-              viewerImg.classList.add('has-ar');
+        // 防抖 150ms：快速连按方向键时跳过中间路过帧的大原图下载，只对最终停下来的目标帧拉取高清原图
+        viewerOrigDebounceTimer = setTimeout(() => {
+          viewerOrigDebounceTimer = null;
+          if (seq !== viewerLoadSeq) return;
+
+          viewerLoadingTimer = setTimeout(() => {
+            if (seq === viewerLoadSeq) {
+              setViewerLoadingIndicator(true);
             }
-            if (viewerImg.getAttribute('src') !== origUrl) {
-              viewerImg.src = origUrl;
-            }
-            // 当前页高清图落地后，再预热更远的 +2 / +3 / -2，避免抢占当前页带宽
-            preloadViewerNeighbors(viewerList, viewerIndex, [2, 3, -2]);
-          })
-          .catch(() => {
-            if (seq !== viewerLoadSeq) return;
-            clearViewerLoadingTimer();
-            setViewerLoadingIndicator(false);
-            if (viewerImg.getAttribute('src') !== origUrl) {
-              viewerImg.src = origUrl;
-            }
-          });
+          }, 160);
+
+          preloadOriginalImage(origUrl)
+            .then((loadedImg) => {
+              if (seq !== viewerLoadSeq) return;
+              clearViewerLoadingTimer();
+              setViewerLoadingIndicator(false);
+              if (loadedImg && loadedImg.naturalWidth > 0) {
+                viewerImg.style.setProperty('--img-ar', String(loadedImg.naturalWidth / loadedImg.naturalHeight));
+                viewerImg.classList.add('has-ar');
+              }
+              if (viewerImg.getAttribute('src') !== origUrl) {
+                viewerImg.src = origUrl;
+              }
+              viewerImg.classList.remove('is-fading-in');
+              // 当前目标帧原图落地后，再后台静默预热相邻 ±2 张无损原图
+              preloadViewerNeighbors(viewerList, viewerIndex, [1, -1, 2, -2]);
+            })
+            .catch(() => {
+              if (seq !== viewerLoadSeq) return;
+              clearViewerLoadingTimer();
+              setViewerLoadingIndicator(false);
+              if (viewerImg.getAttribute('src') !== origUrl) {
+                viewerImg.src = origUrl;
+              }
+              viewerImg.classList.remove('is-fading-in');
+            });
+        }, 150);
       }
 
       function updateViewerContent() {
@@ -6261,10 +6478,10 @@
 
       closeModalBtn.addEventListener('click', closeViewer);
       prevBtn.addEventListener('mouseenter', () => {
-        preloadViewerNeighbors(viewerList, viewerIndex, [-1, -2]);
+        preloadViewerNeighborThumbs(viewerList, viewerIndex, [-1, -2]);
       }, { passive: true });
       nextBtn.addEventListener('mouseenter', () => {
-        preloadViewerNeighbors(viewerList, viewerIndex, [1, 2]);
+        preloadViewerNeighborThumbs(viewerList, viewerIndex, [1, 2]);
       }, { passive: true });
       prevBtn.addEventListener('click', () => stepViewer(-1));
       nextBtn.addEventListener('click', () => stepViewer(1));

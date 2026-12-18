@@ -7,7 +7,7 @@
  * 3. images/* 无损原图：直接透传网络，避免占满用户浏览器存储配额
  */
 
-const SHELL_CACHE = 'film-shots-shell-v3';
+const SHELL_CACHE = 'film-shots-shell-v4';
 const THUMB_CACHE = 'film-shots-thumbs-v2';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, THUMB_CACHE]);
 
@@ -53,11 +53,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 1. 独立缩略图：Cache-First
+  // 1. 独立缩略图：Cache-First（ignoreSearch/ignoreVary 避免请求头或优先级差异绕过缓存）
   if (isThumbResource(url.pathname)) {
     event.respondWith(
       caches.open(THUMB_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
+        const cached = await cache.match(request, { ignoreSearch: true, ignoreVary: true });
         if (cached) return cached;
         const response = await fetch(request);
         if (response && response.ok && response.type === 'basic') {
@@ -69,25 +69,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. 页面外壳与 shots.json：Stale-While-Revalidate
+  // 2. 页面外壳与 shots.json：Stale-While-Revalidate（命中缓存后延后 2s 再后台刷新，避免与首屏缩略图抢带宽）
   if (isShellResource(url.pathname)) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const networkPromise = fetch(request)
-          .then((response) => {
-            if (response && response.ok && response.type === 'basic') {
-              cache.put(request, response.clone()).catch(() => {});
-            }
-            return response;
-          })
-          .catch(() => null);
+        const cached = await cache.match(request, { ignoreSearch: true, ignoreVary: true });
+        const revalidate = () =>
+          fetch(request)
+            .then((response) => {
+              if (response && response.ok && response.type === 'basic') {
+                cache.put(request, response.clone()).catch(() => {});
+              }
+              return response;
+            })
+            .catch(() => null);
 
         if (cached) {
-          event.waitUntil(networkPromise);
+          event.waitUntil(
+            new Promise((resolve) => setTimeout(resolve, 2000)).then(revalidate)
+          );
           return cached;
         }
-        const fresh = await networkPromise;
+        const fresh = await revalidate();
         return fresh || fetch(request);
       })
     );
