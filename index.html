@@ -1223,6 +1223,27 @@
       transition: opacity 250ms ease-out;
     }
 
+    /* 整张 palette 均偏暗时不强行加光晕，保持纯净暗场质感 */
+    .shot-card[data-no-glow="1"]::after {
+      opacity: 0 !important;
+    }
+
+    /* 首屏首次加载错峰入场：仅上移 8px + 淡入，不缩放不弹跳，总时长 <= 760ms */
+    @keyframes cardStaggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .shot-card.stagger-in {
+      animation: cardStaggerIn 320ms ease-out var(--stagger-delay, 0ms) both;
+    }
+
     /* 瀑布流下滑「暗房显影」：仅动 opacity + 极轻微定焦缩放（不上下跳动，只播一次） */
     .shot-card.reveal-pending {
       opacity: 0;
@@ -1479,6 +1500,71 @@
       display: flex;
     }
 
+    /* 共享元素过渡 (FLIP) 详情弹窗进退场状态 */
+    .viewer-modal.flip-entering {
+      background-color: transparent;
+    }
+
+    .viewer-modal.flip-entering .viewer-topbar,
+    .viewer-modal.flip-entering .viewer-info,
+    .viewer-modal.flip-entering .mobile-nav-bar,
+    .viewer-modal.flip-entering .viewer-stage-glow,
+    .viewer-modal.flip-entering .stage-nav {
+      opacity: 0 !important;
+      transition: none !important;
+    }
+
+    .viewer-modal.flip-revealing {
+      background-color: var(--bg-stage);
+      transition: background-color 240ms ease-out 100ms;
+    }
+
+    .viewer-modal.flip-revealing .viewer-topbar,
+    .viewer-modal.flip-revealing .viewer-info,
+    .viewer-modal.flip-revealing .mobile-nav-bar,
+    .viewer-modal.flip-revealing .viewer-stage-glow.active,
+    .viewer-modal.flip-revealing .stage-nav {
+      transition: opacity 240ms ease-out 100ms;
+    }
+
+    .viewer-modal.flip-closing {
+      background-color: transparent;
+      transition: background-color 200ms ease-out;
+      pointer-events: none;
+    }
+
+    .viewer-modal.flip-closing .viewer-topbar,
+    .viewer-modal.flip-closing .viewer-info,
+    .viewer-modal.flip-closing .mobile-nav-bar,
+    .viewer-modal.flip-closing .viewer-stage-glow,
+    .viewer-modal.flip-closing .stage-nav,
+    .viewer-modal.flip-closing .stage-loading-bar,
+    .viewer-modal.flip-closing .stage-hd-status {
+      opacity: 0 !important;
+      transition: opacity 180ms ease-out !important;
+    }
+
+    .viewer-modal.fade-closing {
+      opacity: 0;
+      transition: opacity 180ms ease-out;
+      pointer-events: none;
+    }
+
+    .flip-ghost-img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 220;
+      margin: 0;
+      padding: 0;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+      transform-origin: top left;
+      will-change: transform;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.58);
+    }
+
     .viewer-topbar {
       position: sticky;
       top: 0;
@@ -1599,6 +1685,7 @@
     .viewer-img.has-ar {
       width: min(100%, calc(56vh * var(--img-ar)));
       width: min(100%, calc(56dvh * var(--img-ar)));
+      aspect-ratio: var(--img-ar);
       height: auto;
     }
 
@@ -2512,9 +2599,11 @@
       }
 
       .shot-card.reveal-pending,
-      .shot-card.reveal-entering {
+      .shot-card.reveal-entering,
+      .shot-card.stagger-in {
         opacity: 1 !important;
         transform: none !important;
+        animation: none !important;
         will-change: auto !important;
       }
 
@@ -2909,6 +2998,7 @@
       let heroShot = null;
       let gridObserver = null;
       let cardRevealObserver = null;
+      let hasPlayedInitialStagger = false;
       let isHeroCollapsed = false;
       const reducedMotionQuery = window.matchMedia
         ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -3010,6 +3100,9 @@
       let lastViewerShotId = null;
       let viewerCrossfadeRaf = null;
       let viewerCrossfadeTimer = null;
+      let viewerOpenedFromHero = false;
+      let activeFlipState = null; // { type: 'enter' | 'exit', finish: () => void }
+      const siteHeaderEl = document.querySelector('.site-header');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
       const mobilePrevBtn = document.getElementById('mobilePrevBtn');
@@ -3387,31 +3480,57 @@
       }
 
       /**
-       * 计算镜头的情绪主色氛围参数（避开近黑底色，按明度与彩度动态收敛透明度，确保克制且文字可读）
+       * 计算镜头的情绪主色氛围参数：
+       * 避开近黑底色，优先高饱和度、明度适中的色块；整张 palette 均偏暗时不做光晕。
        */
       function computeAmbientGlow(shot) {
-        const hex = pickRepresentativeHex(shot);
-        if (!hex) {
+        const pal = shot && Array.isArray(shot.palette) ? shot.palette : [];
+        if (!pal.length) {
           return {
-            rgb: '112, 114, 126',
-            cardAlpha: 0.13,
-            hoverAlpha: 0.2,
-            ringAlpha: 0.24,
-            viewerAlpha: 0.08
+            rgb: '0, 0, 0',
+            cardAlpha: 0,
+            hoverAlpha: 0,
+            ringAlpha: 0,
+            viewerAlpha: 0,
+            noGlow: true
+          };
+        }
+
+        // 检查整张色卡是否存在至少一个不太暗的有效亮色/彩色
+        let maxL = 0;
+        let maxChroma = 0;
+        pal.forEach((sw) => {
+          const [sr, sg, sb] = hexToRgb(sw.hex);
+          const [sL, sa, sbLab] = rgbToLab(sr, sg, sb);
+          const sCh = Math.sqrt(sa * sa + sbLab * sbLab);
+          if (sL > maxL) maxL = sL;
+          if (sL >= 16 && sCh > maxChroma) maxChroma = sCh;
+        });
+
+        const hex = pickRepresentativeHex(shot);
+        if (!hex || (maxL < 22 && maxChroma < 12)) {
+          return {
+            rgb: '0, 0, 0',
+            cardAlpha: 0,
+            hoverAlpha: 0,
+            ringAlpha: 0,
+            viewerAlpha: 0,
+            noGlow: true
           };
         }
         const [r, g, b] = hexToRgb(hex);
         const [L, a, bLab] = rgbToLab(r, g, b);
         const ch = Math.sqrt(a * a + bLab * bLab);
 
-        // 极黑低饱和镜头温和提亮为冷银灰氛围，避免纯黑叠加失去层次
-        if (L < 18 && ch < 8) {
+        // 所选代表色仍过暗且缺乏彩度时，不做光晕
+        if (L < 18 && ch < 10) {
           return {
-            rgb: '96, 102, 114',
-            cardAlpha: 0.14,
-            hoverAlpha: 0.21,
-            ringAlpha: 0.25,
-            viewerAlpha: 0.08
+            rgb: '0, 0, 0',
+            cardAlpha: 0,
+            hoverAlpha: 0,
+            ringAlpha: 0,
+            viewerAlpha: 0,
+            noGlow: true
           };
         }
 
@@ -3437,7 +3556,8 @@
           cardAlpha,
           hoverAlpha,
           ringAlpha,
-          viewerAlpha
+          viewerAlpha,
+          noGlow: false
         };
       }
 
@@ -3448,6 +3568,11 @@
         el.style.setProperty('--glow-alpha', String(glow.cardAlpha));
         el.style.setProperty('--glow-hover-alpha', String(glow.hoverAlpha));
         el.style.setProperty('--glow-ring-alpha', String(glow.ringAlpha));
+        if (glow.noGlow) {
+          el.dataset.noGlow = '1';
+        } else {
+          delete el.dataset.noGlow;
+        }
       }
 
       function applyViewerAmbientGlow(shot, animate) {
@@ -4286,11 +4411,15 @@
 
       function openHeroViewer() {
         if (!heroShot) return;
+        const sourceImg =
+          !heroSection.classList.contains('hidden') && !heroSection.classList.contains('collapsed')
+            ? heroImg
+            : null;
         const idx = allShots.findIndex((s) => s.id === heroShot.id);
         if (idx >= 0) {
-          openViewer(allShots, idx, false);
+          openViewer(allShots, idx, false, sourceImg, true);
         } else {
-          openViewer([heroShot], 0, false);
+          openViewer([heroShot], 0, false, sourceImg, true);
         }
       }
 
@@ -4479,9 +4608,10 @@
         });
       }
 
-      function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode, cardOrder = 999) {
+      function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode, cardOrder = 999, useInitialStagger = false) {
         const card = document.createElement('article');
         card.className = 'shot-card';
+        card.dataset.shotId = shot.id;
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
@@ -4620,20 +4750,39 @@
         }, { passive: true });
 
         card.addEventListener('click', () => {
-          openViewer(viewerOrderedList, viewerIdx, false);
+          openViewer(viewerOrderedList, viewerIdx, false, img, false);
         });
 
         card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openViewer(viewerOrderedList, viewerIdx, false);
+            openViewer(viewerOrderedList, viewerIdx, false, img, false);
           }
         });
 
-        // 瀑布流下滑「暗房显影」：首屏前 6 张直接 0 延迟显现，其余滚入视口时按同行微错落显影且仅播一次
-        if (cardOrder >= 6 && !prefersReducedMotion() && 'IntersectionObserver' in window) {
-          card.classList.add('reveal-pending');
-          ensureCardRevealObserver().observe(card);
+        // 首屏首次加载错峰入场（前 12 张，每张 40ms，上移 8px，总时长 <= 760ms，永不重播）
+        // 其余卡片走瀑布流下滑「暗房显影」（滚入视口时微缩放显影，只播一次）
+        if (!prefersReducedMotion()) {
+          if (useInitialStagger && cardOrder < 12) {
+            const delayMs = cardOrder * 40;
+            card.style.setProperty('--stagger-delay', `${delayMs}ms`);
+            card.classList.add('stagger-in');
+            let cleaned = false;
+            const cleanupStagger = () => {
+              if (cleaned) return;
+              cleaned = true;
+              card.classList.remove('stagger-in');
+              card.style.removeProperty('--stagger-delay');
+            };
+            card.addEventListener('animationend', cleanupStagger, { once: true });
+            setTimeout(cleanupStagger, 450 + delayMs);
+          } else if (
+            ((useInitialStagger && cardOrder >= 12) || (!useInitialStagger && cardOrder >= 6)) &&
+            'IntersectionObserver' in window
+          ) {
+            card.classList.add('reveal-pending');
+            ensureCardRevealObserver().observe(card);
+          }
         }
 
         return card;
@@ -4740,6 +4889,12 @@
         disconnectCardRevealObserver();
         shotGrid.innerHTML = '';
 
+        // 仅页面首次加载执行首屏错峰入场；筛选、搜索、切换视图、刷新排列均不重播
+        const runInitialStagger = !hasPlayedInitialStagger && filteredShots.length > 0 && !prefersReducedMotion();
+        if (runInitialStagger) {
+          hasPlayedInitialStagger = true;
+        }
+
         const totalFilmCount = getDistinctFilmCount();
         const isFiltered = isAnyFilterActive();
 
@@ -4817,7 +4972,7 @@
             const end = Math.min(renderedCount + FLAT_BATCH_SIZE, filteredShots.length);
             const frag = document.createDocumentFragment();
             for (let i = renderedCount; i < end; i++) {
-              frag.appendChild(createShotCard(filteredShots[i], filteredShots, i, 'full', i));
+              frag.appendChild(createShotCard(filteredShots[i], filteredShots, i, 'full', i, runInitialStagger));
             }
             flatGrid.appendChild(frag);
             renderedCount = end;
@@ -4939,7 +5094,9 @@
           // 系列分组内每张卡片展示极简分部标（如《沙丘2》· 2024），独立电影分组隐藏重复片名
           const metaMode = group.isSeries ? 'part' : 'none';
           group.shots.forEach((shot, offset) => {
-            groupGrid.appendChild(createShotCard(shot, orderedShots, startIdx + offset, metaMode, startIdx + offset));
+            groupGrid.appendChild(
+              createShotCard(shot, orderedShots, startIdx + offset, metaMode, startIdx + offset, runInitialStagger)
+            );
           });
 
           section.appendChild(header);
@@ -5058,17 +5215,206 @@
         return false;
       }
 
-      function openViewer(list, index, randomMode) {
+      /**
+       * 计算 object-fit: contain 图片在元素盒模型内的真实可见画面矩形（像素级精确，防止 FLIP 拉伸或偏移）
+       */
+      function getContainedImageRect(imgEl, fallbackAr) {
+        if (!imgEl) return null;
+        const box = imgEl.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) return null;
+        let ar = 0;
+        if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+          ar = imgEl.naturalWidth / imgEl.naturalHeight;
+        } else if (Number.isFinite(fallbackAr) && fallbackAr > 0) {
+          ar = fallbackAr;
+        }
+        if (!ar) {
+          return { left: box.left, top: box.top, width: box.width, height: box.height };
+        }
+        const boxAr = box.width / box.height;
+        let width = box.width;
+        let height = box.height;
+        let left = box.left;
+        let top = box.top;
+        if (boxAr > ar + 0.002) {
+          width = box.height * ar;
+          left = box.left + (box.width - width) / 2;
+        } else if (boxAr < ar - 0.002) {
+          height = box.width / ar;
+          top = box.top + (box.height - height) / 2;
+        }
+        return { left, top, width, height };
+      }
+
+      /**
+       * 查找指定镜头在当前画廊（或今日镜头）中可见的对应图片元素，供 FLIP 关闭飞回使用
+       */
+      function findReturnTargetImg(shotId, preferHero) {
+        if (shotId != null) {
+          const cards = shotGrid.querySelectorAll('.shot-card[data-shot-id]');
+          for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            if (card.dataset.shotId === String(shotId) && card.offsetParent !== null) {
+              const img = card.querySelector('.thumb-img');
+              if (img) return { card, img };
+            }
+          }
+        }
+        if (
+          preferHero &&
+          heroShot &&
+          String(heroShot.id) === String(shotId) &&
+          !heroSection.classList.contains('hidden') &&
+          !heroSection.classList.contains('collapsed') &&
+          heroImg.offsetParent !== null
+        ) {
+          return { card: heroCard, img: heroImg };
+        }
+        return null;
+      }
+
+      /**
+       * 立即中止并清理当前正在进行的 FLIP 动画（确保快速连点、连按 Esc/方向键永不卡死或残留浮层）
+       */
+      function cancelActiveFlip() {
+        if (activeFlipState) {
+          const st = activeFlipState;
+          activeFlipState = null;
+          st.finish();
+        }
+      }
+
+      function finalizeViewerClose() {
+        viewerLoadSeq++;
+        lastViewerShotId = null;
+        viewerOpenedFromHero = false;
+        clearViewerLoadingTimer();
+        clearViewerCrossfade();
+        setViewerLoadingIndicator(false);
+        isEditingPrompt = false;
+        viewerImg.style.visibility = '';
+        viewerModal.classList.remove('open', 'flip-entering', 'flip-revealing', 'flip-closing', 'fade-closing');
+        document.body.classList.remove('modal-open');
+        clearShotHash();
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function openViewer(list, index, randomMode, sourceImgEl = null, fromHero = false) {
         if (!list || list.length === 0) return;
+        cancelActiveFlip();
+
+        const wasOpen = viewerModal.classList.contains('open');
         viewerList = list;
         viewerIndex = ((index % list.length) + list.length) % list.length;
         isRandomMode = Boolean(randomMode);
+        viewerOpenedFromHero = Boolean(fromHero);
         activePromptIndex = 0;
         isEditingPrompt = false;
 
+        const targetShot = viewerList[viewerIndex];
+        const canFlipEnter =
+          !wasOpen &&
+          !prefersReducedMotion() &&
+          Boolean(sourceImgEl) &&
+          sourceImgEl.offsetParent !== null;
+
+        if (!canFlipEnter) {
+          updateViewerContent();
+          viewerModal.classList.add('open');
+          document.body.classList.add('modal-open');
+          return;
+        }
+
+        const fromRect = getContainedImageRect(sourceImgEl, targetShot.ar);
+        if (!fromRect || fromRect.width < 16 || fromRect.height < 16) {
+          updateViewerContent();
+          viewerModal.classList.add('open');
+          document.body.classList.add('modal-open');
+          return;
+        }
+
+        // 1. 先同步渲染详情结构（保持背景与文字透明），以测量目标主图的精确落点矩形
         updateViewerContent();
-        viewerModal.classList.add('open');
+        viewerModal.classList.add('open', 'flip-entering');
+        viewerModal.scrollTop = 0;
         document.body.classList.add('modal-open');
+
+        // 强制计算目标主图布局（shots.json 已有真实 ar，.has-ar 已锁定精准目标尺寸）
+        const toRect = getContainedImageRect(viewerImg, targetShot.ar);
+        if (!toRect || toRect.width < 20 || toRect.height < 20) {
+          viewerModal.classList.remove('flip-entering');
+          return;
+        }
+
+        // 2. 创建共享飞行浮层（0ms 复用已加载缩略图或缓存原图，绝不等待网络）
+        const cachedOrig = loadedOriginalCache.get(targetShot.image);
+        const ghostSrc =
+          (cachedOrig && cachedOrig.naturalWidth > 0 && targetShot.image) ||
+          sourceImgEl.currentSrc ||
+          sourceImgEl.getAttribute('src') ||
+          targetShot.thumb ||
+          targetShot.image;
+
+        const ghost = document.createElement('img');
+        ghost.className = 'flip-ghost-img';
+        ghost.alt = '';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.src = ghostSrc;
+        ghost.style.left = `${toRect.left}px`;
+        ghost.style.top = `${toRect.top}px`;
+        ghost.style.width = `${toRect.width}px`;
+        ghost.style.height = `${toRect.height}px`;
+        ghost.style.borderRadius = '3px';
+
+        const dx = fromRect.left - toRect.left;
+        const dy = fromRect.top - toRect.top;
+        const sx = fromRect.width / toRect.width;
+        const sy = fromRect.height / toRect.height;
+        ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+
+        // 动画期间原卡片画面留空占位，避免网格跳动；真实详情主图暂隐藏待落位交接
+        sourceImgEl.style.visibility = 'hidden';
+        viewerImg.style.visibility = 'hidden';
+        document.body.appendChild(ghost);
+
+        let rafId = null;
+        let timerId = null;
+        let done = false;
+
+        const finishEnter = () => {
+          if (done) return;
+          done = true;
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          if (timerId !== null) clearTimeout(timerId);
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          sourceImgEl.style.visibility = '';
+          viewerImg.style.visibility = '';
+          viewerModal.classList.remove('flip-entering', 'flip-revealing');
+          if (activeFlipState && activeFlipState.finish === finishEnter) {
+            activeFlipState = null;
+          }
+        };
+
+        activeFlipState = { type: 'enter', finish: finishEnter };
+
+        // 3. Play：图片 350ms 飞向详情剧场中心；背景/文字/色卡延迟 100ms 再平滑淡入
+        void ghost.offsetWidth;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          if (done) return;
+          ghost.style.transition = 'transform 350ms ease-out, border-radius 350ms ease-out';
+          ghost.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+          ghost.style.borderRadius = '0px';
+          viewerModal.classList.remove('flip-entering');
+          viewerModal.classList.add('flip-revealing');
+
+          ghost.addEventListener('transitionend', (e) => {
+            if (e.propertyName === 'transform') finishEnter();
+          }, { once: true });
+          timerId = setTimeout(finishEnter, 400);
+        });
       }
 
       function clearViewerCrossfade() {
@@ -5087,22 +5433,140 @@
       }
 
       function closeViewer() {
-        viewerLoadSeq++;
-        lastViewerShotId = null;
-        clearViewerLoadingTimer();
-        clearViewerCrossfade();
-        setViewerLoadingIndicator(false);
-        isEditingPrompt = false;
-        viewerModal.classList.remove('open');
-        document.body.classList.remove('modal-open');
-        clearShotHash();
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
+        if (!viewerModal.classList.contains('open')) {
+          cancelActiveFlip();
+          return;
         }
+
+        // 若正在退场飞回中再次触发关闭（例如连按 Esc），立即收尾结束
+        if (activeFlipState && activeFlipState.type === 'exit') {
+          cancelActiveFlip();
+          return;
+        }
+
+        // 若正在进场飞行中途按 Esc/返回，先打断进场浮层再瞬间干净关闭，绝不残留
+        const interruptedEnter = Boolean(activeFlipState && activeFlipState.type === 'enter');
+        if (interruptedEnter) {
+          cancelActiveFlip();
+          finalizeViewerClose();
+          return;
+        }
+
+        if (prefersReducedMotion()) {
+          finalizeViewerClose();
+          return;
+        }
+
+        clearViewerCrossfade();
+        const currentShot = viewerList[viewerIndex];
+        const fromRect = getContainedImageRect(viewerImg, currentShot ? currentShot.ar : 0);
+        const fromSrc =
+          viewerImg.currentSrc ||
+          viewerImg.getAttribute('src') ||
+          (currentShot ? currentShot.thumb || currentShot.image : '');
+
+        // 先解除底层滚动锁，才能将网格滚动到最后浏览那张卡片的可见位置
+        document.body.classList.remove('modal-open');
+        const target = currentShot ? findReturnTargetImg(currentShot.id, viewerOpenedFromHero) : null;
+
+        if (!target || !fromRect || fromRect.width < 16 || fromRect.height < 16 || !fromSrc) {
+          // 目标卡片尚未分批渲染或已不在当前筛选结果中：优雅原地淡出关闭
+          let timerId = null;
+          let done = false;
+          const finishFade = () => {
+            if (done) return;
+            done = true;
+            if (timerId !== null) clearTimeout(timerId);
+            finalizeViewerClose();
+            if (activeFlipState && activeFlipState.finish === finishFade) {
+              activeFlipState = null;
+            }
+          };
+          activeFlipState = { type: 'exit', finish: finishFade };
+          viewerModal.classList.add('fade-closing');
+          timerId = setTimeout(finishFade, 195);
+          return;
+        }
+
+        // 若目标卡片仍在暗房显影待触发态，立即释放确保落位后立即可见
+        if (target.card) {
+          target.card.classList.remove('reveal-pending', 'reveal-entering', 'stagger-in');
+        }
+
+        // 若详情页翻过图导致目标卡片不在当前可视区内，先瞬间滚到视口安全中央再测量落点
+        const headerBottom = (siteHeaderEl ? siteHeaderEl.getBoundingClientRect().bottom : 0) + 16;
+        const preRect = target.img.getBoundingClientRect();
+        if (preRect.top < headerBottom || preRect.bottom > window.innerHeight - 16) {
+          const usableHeight = Math.max(120, window.innerHeight - headerBottom - 16);
+          const desiredTop = window.scrollY + preRect.top - headerBottom - (usableHeight - preRect.height) / 2;
+          window.scrollTo({ top: Math.max(0, desiredTop), behavior: 'instant' });
+        }
+
+        const toRect = getContainedImageRect(target.img, currentShot.ar);
+        if (!toRect || toRect.width < 16 || toRect.height < 16) {
+          finalizeViewerClose();
+          return;
+        }
+
+        const ghost = document.createElement('img');
+        ghost.className = 'flip-ghost-img';
+        ghost.alt = '';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.src = fromSrc;
+        ghost.style.left = `${fromRect.left}px`;
+        ghost.style.top = `${fromRect.top}px`;
+        ghost.style.width = `${fromRect.width}px`;
+        ghost.style.height = `${fromRect.height}px`;
+        ghost.style.borderRadius = '0px';
+        ghost.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+
+        target.img.style.visibility = 'hidden';
+        viewerImg.style.visibility = 'hidden';
+        document.body.appendChild(ghost);
+
+        let rafId = null;
+        let timerId = null;
+        let done = false;
+
+        const finishExit = () => {
+          if (done) return;
+          done = true;
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          if (timerId !== null) clearTimeout(timerId);
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          target.img.style.visibility = '';
+          finalizeViewerClose();
+          if (activeFlipState && activeFlipState.finish === finishExit) {
+            activeFlipState = null;
+          }
+        };
+
+        activeFlipState = { type: 'exit', finish: finishExit };
+
+        const dx = toRect.left - fromRect.left;
+        const dy = toRect.top - fromRect.top;
+        const sx = toRect.width / fromRect.width;
+        const sy = toRect.height / fromRect.height;
+
+        void ghost.offsetWidth;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          if (done) return;
+          viewerModal.classList.add('flip-closing');
+          ghost.style.transition = 'transform 300ms ease-out, border-radius 300ms ease-out';
+          ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+          ghost.style.borderRadius = '3px';
+
+          ghost.addEventListener('transitionend', (e) => {
+            if (e.propertyName === 'transform') finishExit();
+          }, { once: true });
+          timerId = setTimeout(finishExit, 340);
+        });
       }
 
       function stepViewer(delta) {
         if (!viewerList.length) return;
+        cancelActiveFlip();
         isRandomMode = false;
         isEditingPrompt = false;
         activePromptIndex = 0;
