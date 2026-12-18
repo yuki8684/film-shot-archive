@@ -1206,15 +1206,53 @@
       overflow: hidden;
       cursor: pointer;
       isolation: isolate;
-      transition: box-shadow 220ms ease;
     }
 
-    .shot-card:hover,
-    .shot-card:focus-visible {
-      z-index: 2;
+    /* 独立合成主色微光边框层：仅过渡 opacity，不触发重绘与重排 */
+    .shot-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
       box-shadow:
-        0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha)),
-        0 10px 26px rgba(0, 0, 0, 0.65);
+        inset 0 0 0 1px rgba(var(--glow-rgb), var(--glow-ring-alpha)),
+        inset 0 0 22px rgba(var(--glow-rgb), 0.14);
+      opacity: 0.22;
+      transition: opacity 250ms ease-out;
+    }
+
+    /* 瀑布流下滑「暗房显影」：仅动 opacity + 极轻微定焦缩放（不上下跳动，只播一次） */
+    .shot-card.reveal-pending {
+      opacity: 0;
+      transform: scale(0.985);
+      will-change: opacity, transform;
+    }
+
+    .shot-card.reveal-entering {
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        opacity 280ms ease-out var(--reveal-delay, 0ms),
+        transform 280ms ease-out var(--reveal-delay, 0ms);
+    }
+
+    @media (hover: hover) {
+      .shot-card:hover,
+      .shot-card:focus-visible {
+        z-index: 2;
+      }
+
+      .shot-card:hover::after,
+      .shot-card:focus-visible::after {
+        opacity: 1;
+      }
+
+      .shot-card:hover .thumb-img.loaded,
+      .shot-card:focus-visible .thumb-img.loaded {
+        transform: scale(1.02);
+      }
     }
 
     .shot-card:focus-visible {
@@ -1238,16 +1276,11 @@
       display: block;
       opacity: 0;
       transform: scale(1);
-      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 300ms ease-out, transform 250ms ease-out;
     }
 
     .thumb-img.loaded {
       opacity: 1;
-    }
-
-    .shot-card:hover .thumb-img.loaded,
-    .shot-card:focus-visible .thumb-img.loaded {
-      transform: scale(1.02);
     }
 
     .thumb-id {
@@ -1281,7 +1314,7 @@
         rgba(0, 0, 0, 0.78) 100%
       );
       opacity: 0;
-      transition: opacity 220ms ease;
+      transition: opacity 250ms ease-out;
       pointer-events: none;
     }
 
@@ -1491,8 +1524,6 @@
     }
 
     .viewer-stage {
-      --viewer-glow-rgb: 120, 120, 130;
-      --viewer-glow-alpha: 0.08;
       position: relative;
       flex: 1 0 auto;
       min-height: 240px;
@@ -1500,17 +1531,28 @@
       align-items: center;
       justify-content: center;
       padding: 22px 68px;
-      background:
-        radial-gradient(
-          ellipse 72% 68% at 50% 48%,
-          rgba(var(--viewer-glow-rgb), var(--viewer-glow-alpha)) 0%,
-          rgba(0, 0, 0, 0.98) 76%,
-          #000000 100%
-        );
+      background-color: #000000;
+      overflow: hidden;
       user-select: none;
     }
 
+    /* 双层主色光晕背景：切图时通过 opacity 220ms 交叉渐变，零重排全兼容 */
+    .viewer-stage-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+    }
+
+    .viewer-stage-glow.active {
+      opacity: 1;
+    }
+
     .viewer-img {
+      position: relative;
+      z-index: 1;
       max-width: 100%;
       max-height: 56vh;
       max-height: 56dvh;
@@ -1518,7 +1560,40 @@
       height: auto;
       object-fit: contain;
       display: block;
+      opacity: 1;
+      transition: opacity 220ms ease-out;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .viewer-img.is-fading-in {
+      opacity: 0;
+      transition: none;
+    }
+
+    .viewer-img-ghost {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease-out;
+    }
+
+    .viewer-img-ghost.is-primed {
+      visibility: visible;
+      opacity: 1;
+      transition: none;
+    }
+
+    .viewer-img-ghost.is-fading-out {
+      visibility: visible;
+      opacity: 0;
+      transition: opacity 220ms ease-out;
     }
 
     .viewer-img.has-ar {
@@ -1532,6 +1607,7 @@
       top: 0;
       left: 0;
       right: 0;
+      z-index: 5;
       height: 2px;
       overflow: hidden;
       pointer-events: none;
@@ -1561,6 +1637,7 @@
       position: absolute;
       right: 16px;
       bottom: 12px;
+      z-index: 5;
       padding: 3px 9px;
       border-radius: 999px;
       background-color: rgba(11, 11, 13, 0.78);
@@ -1580,6 +1657,7 @@
     .stage-nav {
       position: absolute;
       top: 50%;
+      z-index: 4;
       transform: translateY(-50%);
       width: 44px;
       height: 68px;
@@ -2422,6 +2500,30 @@
         font-size: 11px;
       }
     }
+
+    /* 尊重系统“减少动态效果”偏好：关闭全部淡入、微缩放与交叉渐变动画 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .shot-card.reveal-pending,
+      .shot-card.reveal-entering {
+        opacity: 1 !important;
+        transform: none !important;
+        will-change: auto !important;
+      }
+
+      .shot-card:hover .thumb-img.loaded,
+      .shot-card:focus-visible .thumb-img.loaded,
+      .hero-media:hover .hero-img.loaded {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2603,8 +2705,11 @@
     </div>
 
     <div class="viewer-stage" id="viewerStage">
+      <div class="viewer-stage-glow active" id="viewerGlowA" aria-hidden="true"></div>
+      <div class="viewer-stage-glow" id="viewerGlowB" aria-hidden="true"></div>
       <div class="stage-loading-bar" id="stageLoadingBar" aria-hidden="true"></div>
       <button type="button" class="stage-nav stage-prev" id="prevBtn" aria-label="上一张" title="上一张 (←)">‹</button>
+      <img class="viewer-img viewer-img-ghost" id="viewerImgPrev" src="" alt="" aria-hidden="true" decoding="async">
       <img class="viewer-img" id="viewerImg" src="" alt="" decoding="async">
       <button type="button" class="stage-nav stage-next" id="nextBtn" aria-label="下一张" title="下一张 (→)">›</button>
       <span class="stage-hd-status" id="stageHdStatus" aria-live="polite">加载高清原图…</span>
@@ -2803,7 +2908,14 @@
       let isFilterDrawerOpen = false;
       let heroShot = null;
       let gridObserver = null;
+      let cardRevealObserver = null;
       let isHeroCollapsed = false;
+      const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+      function prefersReducedMotion() {
+        return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+      }
       try {
         isHeroCollapsed = localStorage.getItem(STORAGE_HERO_COLLAPSED_KEY) === '1';
       } catch (_) {}
@@ -2886,9 +2998,18 @@
       const modalDownloadBtn = document.getElementById('modalDownloadBtn');
       const modalRandomBtn = document.getElementById('modalRandomBtn');
       const viewerStage = document.getElementById('viewerStage');
+      const viewerGlowLayers = [
+        document.getElementById('viewerGlowA'),
+        document.getElementById('viewerGlowB')
+      ];
+      let activeGlowLayerIdx = 0;
       const stageLoadingBar = document.getElementById('stageLoadingBar');
       const stageHdStatus = document.getElementById('stageHdStatus');
+      const viewerImgPrev = document.getElementById('viewerImgPrev');
       const viewerImg = document.getElementById('viewerImg');
+      let lastViewerShotId = null;
+      let viewerCrossfadeRaf = null;
+      let viewerCrossfadeTimer = null;
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
       const mobilePrevBtn = document.getElementById('mobilePrevBtn');
@@ -3329,10 +3450,25 @@
         el.style.setProperty('--glow-ring-alpha', String(glow.ringAlpha));
       }
 
-      function applyViewerAmbientGlow(shot) {
+      function applyViewerAmbientGlow(shot, animate) {
         const glow = computeAmbientGlow(shot);
-        viewerStage.style.setProperty('--viewer-glow-rgb', glow.rgb);
-        viewerStage.style.setProperty('--viewer-glow-alpha', String(glow.viewerAlpha));
+        const bg = `radial-gradient(ellipse 72% 68% at 50% 48%, rgba(${glow.rgb}, ${glow.viewerAlpha}) 0%, rgba(0, 0, 0, 0.98) 76%, #000000 100%)`;
+        const currentEl = viewerGlowLayers[activeGlowLayerIdx];
+        const nextIdx = activeGlowLayerIdx === 0 ? 1 : 0;
+        const nextEl = viewerGlowLayers[nextIdx];
+        if (!currentEl || !nextEl) return;
+
+        if (!animate || prefersReducedMotion()) {
+          currentEl.style.background = bg;
+          currentEl.classList.add('active');
+          nextEl.classList.remove('active');
+          return;
+        }
+
+        nextEl.style.background = bg;
+        nextEl.classList.add('active');
+        currentEl.classList.remove('active');
+        activeGlowLayerIdx = nextIdx;
       }
 
       // Automatic <canvas> fallback if a newly added shot in shots.json omits `palette`
@@ -4494,6 +4630,12 @@
           }
         });
 
+        // 瀑布流下滑「暗房显影」：首屏前 6 张直接 0 延迟显现，其余滚入视口时按同行微错落显影且仅播一次
+        if (cardOrder >= 6 && !prefersReducedMotion() && 'IntersectionObserver' in window) {
+          card.classList.add('reveal-pending');
+          ensureCardRevealObserver().observe(card);
+        }
+
         return card;
       }
 
@@ -4514,6 +4656,42 @@
           gridObserver.disconnect();
           gridObserver = null;
         }
+      }
+
+      function disconnectCardRevealObserver() {
+        if (cardRevealObserver) {
+          cardRevealObserver.disconnect();
+          cardRevealObserver = null;
+        }
+      }
+
+      /**
+       * 单例卡片滚入观察器：同一瞬间新入视口的一排卡片做 35ms 微错落（封顶 120ms），只播一次
+       */
+      function ensureCardRevealObserver() {
+        if (cardRevealObserver) return cardRevealObserver;
+        cardRevealObserver = new IntersectionObserver((entries) => {
+          const entering = entries.filter((e) => e.isIntersecting);
+          if (!entering.length) return;
+          entering.forEach((entry, localIdx) => {
+            const el = entry.target;
+            cardRevealObserver.unobserve(el);
+            const delayMs = Math.min(localIdx * 35, 120);
+            el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+            el.classList.add('reveal-entering');
+            el.classList.remove('reveal-pending');
+            let cleaned = false;
+            const cleanup = () => {
+              if (cleaned) return;
+              cleaned = true;
+              el.classList.remove('reveal-entering');
+              el.style.removeProperty('--reveal-delay');
+            };
+            el.addEventListener('transitionend', cleanup, { once: true });
+            setTimeout(cleanup, 460 + delayMs);
+          });
+        }, { threshold: 0.04, rootMargin: '24px 0px' });
+        return cardRevealObserver;
       }
 
       function mountLoadMoreSentinel(parentEl, onLoadMore, getStatusText, buttonLabel) {
@@ -4559,6 +4737,7 @@
 
       function renderGrid() {
         disconnectGridObserver();
+        disconnectCardRevealObserver();
         shotGrid.innerHTML = '';
 
         const totalFilmCount = getDistinctFilmCount();
@@ -4892,9 +5071,26 @@
         document.body.classList.add('modal-open');
       }
 
+      function clearViewerCrossfade() {
+        if (viewerCrossfadeRaf !== null) {
+          cancelAnimationFrame(viewerCrossfadeRaf);
+          viewerCrossfadeRaf = null;
+        }
+        if (viewerCrossfadeTimer !== null) {
+          clearTimeout(viewerCrossfadeTimer);
+          viewerCrossfadeTimer = null;
+        }
+        viewerImg.classList.remove('is-fading-in');
+        viewerImgPrev.classList.remove('is-primed', 'is-fading-out');
+        viewerImgPrev.style.width = '';
+        viewerImgPrev.style.height = '';
+      }
+
       function closeViewer() {
         viewerLoadSeq++;
+        lastViewerShotId = null;
         clearViewerLoadingTimer();
+        clearViewerCrossfade();
         setViewerLoadingIndicator(false);
         isEditingPrompt = false;
         viewerModal.classList.remove('open');
@@ -5267,13 +5463,53 @@
       }
 
       /**
-       * 详情页无缝换图：命中原图缓存则 0ms 秒出高清图；未命中则立刻用已缓存缩略图同步占位，
-       * 后台解码原图后按相同画幅比例零跳动升级为无损原图。
+       * 详情页无缝换图：
+       * - 切换不同镜头时执行 220ms 双层交叉淡入淡出（不等待网络，连按跟手不闪烁）；
+       * - 命中原图缓存则 0ms 秒出高清图，未命中先以缩略图同步占位，原图到位后原地无缝替换（不二次闪烁）。
        */
-      function updateViewerImageSmooth(shot) {
+      function updateViewerImageSmooth(shot, shouldCrossfade) {
         const seq = ++viewerLoadSeq;
         clearViewerLoadingTimer();
         setViewerLoadingIndicator(false);
+
+        // 准备双层交叉淡入淡出：锁定当前已显示帧的实际像素宽高作为退场层
+        let crossfading = false;
+        if (shouldCrossfade && !prefersReducedMotion()) {
+          const prevSrc = viewerImg.currentSrc || viewerImg.getAttribute('src');
+          const prevRect = viewerImg.getBoundingClientRect();
+          if (prevSrc && prevRect.width > 0 && prevRect.height > 0) {
+            clearViewerCrossfade();
+            viewerImgPrev.style.width = `${prevRect.width}px`;
+            viewerImgPrev.style.height = `${prevRect.height}px`;
+            viewerImgPrev.src = prevSrc;
+            viewerImgPrev.classList.add('is-primed');
+            viewerImg.classList.add('is-fading-in');
+            crossfading = true;
+          } else {
+            clearViewerCrossfade();
+          }
+        } else {
+          clearViewerCrossfade();
+        }
+
+        const startCrossfade = () => {
+          if (!crossfading) return;
+          // 强制读取一次布局确保初始 opacity 状态已提交，再同步启动交叉过渡
+          void viewerImg.offsetWidth;
+          viewerCrossfadeRaf = requestAnimationFrame(() => {
+            viewerCrossfadeRaf = null;
+            if (seq !== viewerLoadSeq) return;
+            viewerImgPrev.classList.remove('is-primed');
+            viewerImgPrev.classList.add('is-fading-out');
+            viewerImg.classList.remove('is-fading-in');
+            viewerCrossfadeTimer = setTimeout(() => {
+              viewerCrossfadeTimer = null;
+              viewerImgPrev.classList.remove('is-fading-out');
+              viewerImgPrev.style.width = '';
+              viewerImgPrev.style.height = '';
+            }, 240);
+          });
+        };
 
         const origUrl = shot.image;
         const thumbUrl = shot.thumb && shot.thumb !== origUrl ? shot.thumb : '';
@@ -5284,18 +5520,26 @@
           viewerImg.style.setProperty('--img-ar', String(cachedOrig.naturalWidth / cachedOrig.naturalHeight));
           viewerImg.classList.add('has-ar');
           viewerImg.src = origUrl;
+          startCrossfade();
           preloadViewerNeighbors(viewerList, viewerIndex, [1, -1, 2, 3, -2]);
           return;
         }
 
-        // 先尝试立刻用缩略图同步占位，消除文字先变而画面滞后的错位感
-        if (thumbUrl) {
-          viewerImg.classList.remove('has-ar');
-          viewerImg.src = thumbUrl;
+        // 优先应用已知宽高比 ar 锁定尺寸，防止缩略图占位切换瞬间尺寸塌缩
+        if (shot.ar > 0) {
+          viewerImg.style.setProperty('--img-ar', String(shot.ar));
+          viewerImg.classList.add('has-ar');
         } else {
           viewerImg.classList.remove('has-ar');
+        }
+
+        // 先立刻用缩略图同步占位，切换动画不等待网络
+        if (thumbUrl) {
+          viewerImg.src = thumbUrl;
+        } else {
           viewerImg.src = origUrl;
         }
+        startCrossfade();
 
         // 若原图超过 140ms 尚未到达，才显示克制的加载细线与状态提示
         viewerLoadingTimer = setTimeout(() => {
@@ -5336,8 +5580,14 @@
         const shot = viewerList[viewerIndex];
         if (!shot) return;
 
-        updateViewerImageSmooth(shot);
-        applyViewerAmbientGlow(shot);
+        const isSwitchingShot =
+          viewerModal.classList.contains('open') &&
+          lastViewerShotId !== null &&
+          lastViewerShotId !== shot.id;
+        lastViewerShotId = shot.id;
+
+        updateViewerImageSmooth(shot, isSwitchingShot);
+        applyViewerAmbientGlow(shot, isSwitchingShot);
         syncShotHash(shot.id);
         modalDownloadBtn.href = shot.image;
         modalDownloadBtn.download = buildDownloadFilename(shot);
