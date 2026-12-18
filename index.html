@@ -3589,8 +3589,9 @@
         const m = raw.match(/^《([^》]+)》\s*[（(]([^）)]+)[）)]$/);
         if (m) {
           const inner = m[2].split(/[，,]/).map((s) => s.trim()).filter(Boolean);
-          const yearMatch = m[2].match(/\b(19\d{2}|20\d{2})\b/);
-          const year = yearMatch ? yearMatch[1] : '';
+          const exactYear = inner.find((s) => /^(19\d{2}|20\d{2})$/.test(s));
+          const yearMatch = exactYear ? null : m[2].match(/\b(19\d{2}|20\d{2})\b/);
+          const year = exactYear || (yearMatch ? yearMatch[1] : '');
           const enTitle = inner.length >= 1 && !/^\d{4}$/.test(inner[0]) ? inner[0] : '';
           const director = inner.length >= 3 ? inner[inner.length - 1] : '';
           return {
