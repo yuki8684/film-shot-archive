@@ -73,8 +73,8 @@ for (const shot of currentShots) {
   const uniq = new Set(shot.effects);
   assert(uniq.size === shot.effects.length, `镜头 #${id} 存在重复 effects`);
   assert(!(uniq.has('冷暖对冲') && uniq.has('单色调统一')), `镜头 #${id} 冷暖对冲与单色调统一冲突`);
-  assert(!(uniq.has('硬质定向光') && uniq.has('均匀平光漫射')), `镜头 #${id} 硬质定向光与均匀平光漫射冲突`);
-  assert(!(uniq.has('低调暗场') && uniq.has('均匀平光漫射')), `镜头 #${id} 低调暗场与均匀平光漫射冲突`);
+  assert(!(uniq.has('硬质定向光') && uniq.has('漫射平光')), `镜头 #${id} 硬质定向光与漫射平光冲突`);
+  assert(!(uniq.has('低调暗场') && uniq.has('漫射平光')), `镜头 #${id} 低调暗场与漫射平光冲突`);
 
   const rec = auditMap.get(id);
   assert(rec, `审计表缺少镜头 #${id}`);
