@@ -7,7 +7,7 @@
  * 3. images/* 无损原图：直接透传网络，避免占满用户浏览器存储配额
  */
 
-const SHELL_CACHE = 'film-shots-shell-v4';
+const SHELL_CACHE = 'film-shots-shell-v5';
 const THUMB_CACHE = 'film-shots-thumbs-v2';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, THUMB_CACHE]);
 

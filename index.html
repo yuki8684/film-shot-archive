@@ -319,6 +319,47 @@
       background-color: rgba(255, 255, 255, 0.3);
     }
 
+    /* 首页效果标签横滑筛选栏 */
+    .effect-bar {
+      padding-top: 2px;
+      padding-bottom: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .effect-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: rgba(255, 255, 255, 0.025);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .effect-btn:hover {
+      color: var(--text);
+      border-color: rgba(232, 226, 213, 0.28);
+      background-color: rgba(232, 226, 213, 0.07);
+    }
+
+    .effect-btn.active {
+      color: #0b0b0d;
+      background-color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .effect-btn.active .tag-num {
+      color: rgba(11, 11, 13, 0.68);
+    }
+
     .film-filter-label {
       font-size: 12px;
       color: var(--text-muted);
@@ -2041,6 +2082,208 @@
       color: var(--text);
     }
 
+    .copy-btn.copied {
+      color: #d7f5e1;
+      border-color: rgba(94, 212, 140, 0.48);
+      background-color: rgba(54, 156, 98, 0.22);
+    }
+
+    /* 详情页视觉效果标签条 */
+    .viewer-effects-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .viewer-effects-row.hidden {
+      display: none;
+    }
+
+    .viewer-effects-label {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      line-height: 26px;
+    }
+
+    .viewer-effects-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .effect-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 226, 213, 0.22);
+      background-color: rgba(232, 226, 213, 0.08);
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .effect-chip::before {
+      content: '#';
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    .effect-chip:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #0b0b0d;
+    }
+
+    .effect-chip:hover::before {
+      opacity: 0.8;
+    }
+
+    /* 详情页同效果镜头推荐区 */
+    .similar-effects-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .similar-effects-block.hidden {
+      display: none;
+    }
+
+    .similar-effects-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .similar-effects-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .similar-effects-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .similar-effects-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .similar-effects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .similar-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease-out;
+    }
+
+    .similar-card:hover,
+    .similar-card:focus-visible {
+      border-color: rgba(232, 226, 213, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .similar-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #060608;
+      overflow: hidden;
+    }
+
+    .similar-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .similar-card-body {
+      padding: 8px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .similar-card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .similar-card-film {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .similar-card-id {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .similar-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .similar-shared-pill {
+      font-size: 10.5px;
+      line-height: 1.3;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: rgba(232, 226, 213, 0.08);
+      border: 1px solid rgba(232, 226, 213, 0.16);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .similar-effects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     .viewer-analysis {
       font-size: 14px;
       line-height: 1.7;
@@ -2599,6 +2842,20 @@
       .swatch-hex {
         font-size: 11px;
       }
+
+      .viewer-effects-row {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .similar-effects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .similar-card-body {
+        padding: 7px 8px 8px;
+      }
     }
 
     /* 尊重系统“减少动态效果”偏好：关闭全部淡入、微缩放与交叉渐变动画 */
@@ -2679,6 +2936,7 @@
         </div>
       </div>
       <nav class="film-bar" id="filmBar" aria-label="按电影筛选"></nav>
+      <nav class="film-bar effect-bar" id="effectBar" aria-label="按效果标签筛选"></nav>
       <div class="active-filters-bar" id="activeFiltersBar" aria-label="当前已选筛选条件"></div>
       <div class="filter-drawer" id="filterDrawer" aria-label="高级筛选面板">
         <div class="filter-drawer-row">
@@ -2831,6 +3089,10 @@
             <button type="button" class="copy-btn" id="copyLinkBtn" title="复制本帧直达链接">复制链接</button>
           </div>
         </div>
+        <div class="viewer-effects-row hidden" id="viewerEffectsRow">
+          <span class="viewer-effects-label">视觉效果</span>
+          <div class="viewer-effects-list" id="viewerEffects" role="group" aria-label="当前镜头视觉效果标签"></div>
+        </div>
         <div class="palette-block" id="paletteBlock">
           <div class="palette-header">
             <div class="palette-title-wrap">
@@ -2853,7 +3115,7 @@
               <span class="analysis-label" id="analysisHeading">构图与光影分析</span>
               <div class="prompt-actions">
                 <button type="button" class="copy-btn hidden" id="quickAddPromptBtn">+ 添加提示词</button>
-                <button type="button" class="copy-btn" id="copyBtn">复制分析词</button>
+                <button type="button" class="copy-btn" id="copyBtn">复制构图与光影分析</button>
               </div>
             </div>
             <p class="viewer-analysis" id="viewerAnalysis"></p>
@@ -2906,6 +3168,16 @@
             </div>
           </div>
         </div>
+        <section class="similar-effects-block hidden" id="similarEffectsBlock" aria-label="同效果镜头推荐">
+          <div class="similar-effects-header">
+            <div class="similar-effects-title-wrap">
+              <span class="analysis-label">同效果镜头</span>
+              <span class="similar-effects-sub" id="similarEffectsSub">按共同效果与标签稀有度推荐，优先展示不同电影</span>
+            </div>
+            <span class="similar-effects-count" id="similarEffectsCount"></span>
+          </div>
+          <div class="similar-effects-grid" id="similarEffectsGrid"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -2999,6 +3271,7 @@
       let allShots = [];
       let filteredShots = [];
       let activeFilm = '全部';
+      let activeEffect = '全部';
       let activeDirector = '全部';
       let activeTag = '全部';
       let activeColorGroup = '';
@@ -3052,6 +3325,7 @@
       const syncBtnText = document.getElementById('syncBtnText');
       const randomBtn = document.getElementById('randomBtn');
       const filmBar = document.getElementById('filmBar');
+      const effectBar = document.getElementById('effectBar');
       const filterDrawerBtn = document.getElementById('filterDrawerBtn');
       const filterCountBadge = document.getElementById('filterCountBadge');
       const filterDrawer = document.getElementById('filterDrawer');
@@ -3126,6 +3400,11 @@
       const mobileNextBtn = document.getElementById('mobileNextBtn');
       const viewerFilm = document.getElementById('viewerFilm');
       const viewerTags = document.getElementById('viewerTags');
+      const viewerEffectsRow = document.getElementById('viewerEffectsRow');
+      const viewerEffects = document.getElementById('viewerEffects');
+      const similarEffectsBlock = document.getElementById('similarEffectsBlock');
+      const similarEffectsCount = document.getElementById('similarEffectsCount');
+      const similarEffectsGrid = document.getElementById('similarEffectsGrid');
       const copyLinkBtn = document.getElementById('copyLinkBtn');
       const paletteBlock = document.getElementById('paletteBlock');
       const paletteBadge = document.getElementById('paletteBadge');
@@ -3834,6 +4113,7 @@
             thumb: item.thumb ? String(item.thumb) : String(item.image || ''),
             ar: Number.isFinite(Number(item.ar)) && Number(item.ar) > 0 ? Number(item.ar) : 0,
             tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
+            effects: Array.isArray(item.effects) ? item.effects.map(String).filter(Boolean) : [],
             analysis: String(item.analysis || ''),
             whyGood: String(item.whyGood || '').trim(),
             palette,
@@ -3845,6 +4125,7 @@
         serverShots = baseList.map((s) => ({
           ...s,
           tags: [...s.tags],
+          effects: [...s.effects],
           palette: s.palette.map((sw) => ({ ...sw })),
           prompts: clonePrompts(s.prompts)
         }));
@@ -3888,6 +4169,9 @@
             entry.ar = s.ar;
           }
           entry.tags = s.tags;
+          if (Array.isArray(s.effects) && s.effects.length > 0) {
+            entry.effects = [...s.effects];
+          }
           entry.analysis = s.analysis;
           if (s.whyGood) {
             entry.whyGood = s.whyGood;
@@ -4207,11 +4491,81 @@
           shotCat ? shotCat.title : '',
           shotCat ? shotCat.shortName : '',
           shot.tags.join(' '),
+          (shot.effects || []).join(' '),
           shot.analysis,
           shot.whyGood || '',
           colorText,
           promptText
         ].join(' ').toLowerCase();
+      }
+
+      /**
+       * 渲染首页效果标签筛选栏（按全库命中数降序排布，可与电影、搜索等条件组合筛选）
+       */
+      function renderEffectBar() {
+        if (!effectBar) return;
+        const counts = new Map();
+        allShots.forEach((s) => {
+          (s.effects || []).forEach((eff) => {
+            counts.set(eff, (counts.get(eff) || 0) + 1);
+          });
+        });
+
+        effectBar.innerHTML = '';
+        if (counts.size === 0) {
+          effectBar.style.display = 'none';
+          return;
+        }
+        effectBar.style.display = '';
+
+        const label = document.createElement('span');
+        label.className = 'film-filter-label';
+        label.textContent = '效果';
+        effectBar.appendChild(label);
+
+        const entries = Array.from(counts.entries()).sort((a, b) => {
+          if (b[1] !== a[1]) return b[1] - a[1];
+          return a[0].localeCompare(b[0], 'zh-Hans-CN');
+        });
+
+        const items = [['全部', allShots.length], ...entries];
+        let activeBtnEl = null;
+
+        items.forEach(([effName, count]) => {
+          const isActive = activeEffect === effName;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'effect-btn' + (isActive ? ' active' : '');
+          btn.dataset.effect = effName;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.title = effName === '全部'
+            ? '显示全部视觉效果镜头'
+            : `按视觉效果「${effName}」筛选（共 ${count} 帧，再次点击取消）`;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = effName;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'tag-num';
+          numSpan.textContent = String(count);
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener('click', () => {
+            activeEffect = (effName === '全部' || isActive) ? '全部' : effName;
+            applyFilters();
+          });
+
+          if (isActive && effName !== '全部') {
+            activeBtnEl = btn;
+          }
+          effectBar.appendChild(btn);
+        });
+
+        if (activeBtnEl && typeof activeBtnEl.scrollIntoView === 'function') {
+          activeBtnEl.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+        }
       }
 
       function renderCompositionBar() {
@@ -4332,6 +4686,7 @@
 
       function isAnyFilterActive() {
         return activeFilm !== '全部'
+          || activeEffect !== '全部'
           || activeDirector !== '全部'
           || activeTag !== '全部'
           || Boolean(activeColorGroup)
@@ -4342,6 +4697,12 @@
 
       function updateFilterDrawerUI() {
         const drawerItems = [];
+        if (activeEffect !== '全部') {
+          drawerItems.push({
+            label: `效果：${activeEffect}`,
+            clear: () => { activeEffect = '全部'; applyFilters(); }
+          });
+        }
         if (activeDirector !== '全部') {
           drawerItems.push({
             label: `导演：${activeDirector}`,
@@ -4422,6 +4783,7 @@
 
       function resetAllFilters() {
         activeFilm = '全部';
+        activeEffect = '全部';
         activeDirector = '全部';
         activeTag = '全部';
         activeColorGroup = '';
@@ -4572,6 +4934,9 @@
           if (activeFilm !== '全部' && shotCat.key !== activeFilm) {
             return false;
           }
+          if (activeEffect !== '全部' && !(shot.effects || []).includes(activeEffect)) {
+            return false;
+          }
           if (activeDirector !== '全部' && parseFilmMeta(shot.film).director !== activeDirector) {
             return false;
           }
@@ -4618,6 +4983,7 @@
         }
 
         renderFilmBar();
+        renderEffectBar();
         renderDirectorBar();
         renderCompositionBar();
         renderTagBar();
@@ -5782,8 +6148,9 @@
         whyGoodAddPromptBtn.classList.toggle('hidden', !(hideEmptyPromptPane && hasWhyGood));
 
         analysisHeading.textContent = '构图与光影分析';
-        copyBtn.dataset.defaultLabel = '复制分析词';
-        copyBtn.textContent = '复制分析词';
+        copyBtn.dataset.defaultLabel = '复制构图与光影分析';
+        copyBtn.textContent = '复制构图与光影分析';
+        copyBtn.classList.remove('copied');
         copyWhyGoodBtn.textContent = '复制赏析';
 
         if (hideEmptyPromptPane) {
@@ -5855,29 +6222,253 @@
         copyPromptBtn.textContent = '复制';
       }
 
+      /**
+       * 拼接「复制构图与光影分析」剪贴板文本：包含当前镜头的视觉效果标签与完整构图光影分析
+       */
+      function buildAnalysisCopyText(shot) {
+        if (!shot) return '';
+        const lines = [];
+        if (Array.isArray(shot.effects) && shot.effects.length > 0) {
+          lines.push(`视觉效果：${shot.effects.join('、')}`);
+        }
+        if (shot.analysis && shot.analysis.trim()) {
+          lines.push(`构图与光影分析：${shot.analysis.trim()}`);
+        }
+        return lines.join('\n');
+      }
+
       function copyText(text, btn, defaultLabel) {
         if (!text) return;
         const done = () => {
+          if (btn._copyResetTimer) {
+            clearTimeout(btn._copyResetTimer);
+          }
           btn.textContent = '已复制';
-          setTimeout(() => {
+          btn.classList.add('copied');
+          btn._copyResetTimer = setTimeout(() => {
+            btn._copyResetTimer = null;
             btn.textContent = defaultLabel;
-          }, 1500);
+            btn.classList.remove('copied');
+          }, 1600);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {});
-        } else {
+        const fallbackCopy = () => {
           const ta = document.createElement('textarea');
           ta.value = text;
+          ta.setAttribute('readonly', 'readonly');
           ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
           try {
             document.execCommand('copy');
             done();
-          } catch (_) {}
+          } catch (_) {
+            done();
+          }
           document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
         }
+      }
+
+      /**
+       * 计算“同效果镜头”推荐列表（最多 8 张）：
+       * 按共同 effects 数量与标签稀有度（IDF）综合排序，优先展示不同电影/系列的镜头，避免同片霸屏。
+       */
+      function getSimilarEffectShots(currentShot, limit = 8) {
+        const curEffects = (currentShot && currentShot.effects) || [];
+        if (!curEffects.length || allShots.length <= 1) return [];
+
+        const dfMap = new Map();
+        allShots.forEach((s) => {
+          (s.effects || []).forEach((eff) => {
+            dfMap.set(eff, (dfMap.get(eff) || 0) + 1);
+          });
+        });
+
+        const totalN = allShots.length;
+        const getIdf = (eff) => Math.log((totalN + 1) / ((dfMap.get(eff) || 1) + 1)) + 1;
+        const curSet = new Set(curEffects);
+        const autoStems = getAutoSeriesStemSet();
+        const curCatKey = getShotCategory(currentShot, autoStems).key;
+
+        const candidates = [];
+        allShots.forEach((cand) => {
+          if (cand.id === currentShot.id) return;
+          const shared = (cand.effects || []).filter((eff) => curSet.has(eff));
+          if (!shared.length) return;
+          shared.sort((a, b) => getIdf(b) - getIdf(a));
+          const raritySum = shared.reduce((sum, eff) => sum + getIdf(eff), 0);
+          const score = shared.length * 2.5 + raritySum;
+          const catKey = getShotCategory(cand, autoStems).key;
+          candidates.push({
+            shot: cand,
+            shared,
+            score,
+            catKey,
+            sameFilm: catKey === curCatKey
+          });
+        });
+
+        candidates.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return b.shared.length - a.shared.length;
+        });
+
+        const picked = [];
+        const pickedIds = new Set();
+        const filmPickedCount = new Map();
+
+        const pickPass = (allowSameFilm, maxPerFilm) => {
+          for (let i = 0; i < candidates.length && picked.length < limit; i++) {
+            const c = candidates[i];
+            if (pickedIds.has(c.shot.id)) continue;
+            if (!allowSameFilm && c.sameFilm) continue;
+            const used = filmPickedCount.get(c.catKey) || 0;
+            if (used >= maxPerFilm) continue;
+            picked.push(c);
+            pickedIds.add(c.shot.id);
+            filmPickedCount.set(c.catKey, used + 1);
+          }
+        };
+
+        // 第 1 轮：不同电影每部最多 1 张；第 2 轮：不同电影放宽至 2 张；第 3 轮：兜底补齐至最多 8 张
+        pickPass(false, 1);
+        if (picked.length < limit) pickPass(false, 2);
+        if (picked.length < limit) pickPass(false, limit);
+        if (picked.length < limit) pickPass(true, 2);
+
+        return picked;
+      }
+
+      /**
+       * 渲染详情页“视觉效果标签”与“同效果镜头”推荐区（与当前镜头同步刷新，杜绝快翻串位）
+       */
+      function renderViewerEffectsAndSimilar(shot) {
+        if (!shot) return;
+        const effects = shot.effects || [];
+        viewerEffects.innerHTML = '';
+
+        if (effects.length === 0) {
+          viewerEffectsRow.classList.add('hidden');
+        } else {
+          viewerEffectsRow.classList.remove('hidden');
+          effects.forEach((eff) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'effect-chip';
+            btn.dataset.effect = eff;
+            btn.textContent = eff;
+            btn.title = `查看全部「${eff}」镜头`;
+            btn.addEventListener('click', () => {
+              activeFilm = '全部';
+              activeDirector = '全部';
+              activeTag = '全部';
+              activeColorGroup = '';
+              activeCustomColor = '';
+              activeMood = '';
+              searchQuery = '';
+              searchInput.value = '';
+              searchClear.classList.remove('visible');
+              activeEffect = eff;
+              applyFilters();
+              closeViewer();
+            });
+            viewerEffects.appendChild(btn);
+          });
+        }
+
+        const similar = getSimilarEffectShots(shot, 8);
+        similarEffectsGrid.innerHTML = '';
+        if (similar.length === 0) {
+          similarEffectsBlock.classList.add('hidden');
+          return;
+        }
+
+        similarEffectsBlock.classList.remove('hidden');
+        const diffFilmCount = new Set(similar.map((item) => item.catKey)).size;
+        similarEffectsCount.textContent = `${similar.length} 帧 · 覆盖 ${diffFilmCount} 部电影`;
+
+        similar.forEach((item) => {
+          const cand = item.shot;
+          const pm = parseFilmMeta(cand.film);
+          const cardBtn = document.createElement('button');
+          cardBtn.type = 'button';
+          cardBtn.className = 'similar-card';
+          cardBtn.dataset.shotId = cand.id;
+          cardBtn.title = `查看 #${cand.id} ${pm.shortName || cand.film}（共同效果：${item.shared.join('、')}）`;
+
+          const media = document.createElement('div');
+          media.className = 'similar-card-media';
+          const img = document.createElement('img');
+          img.className = 'similar-card-img';
+          img.src = cand.thumb;
+          img.alt = `${cand.film} - 镜头 ${cand.id}`;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          media.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'similar-card-body';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'similar-card-title-row';
+
+          const filmSpan = document.createElement('span');
+          filmSpan.className = 'similar-card-film';
+          filmSpan.textContent = pm.shortName || cand.film;
+
+          const idSpan = document.createElement('span');
+          idSpan.className = 'similar-card-id';
+          idSpan.textContent = `#${cand.id}`;
+
+          titleRow.appendChild(filmSpan);
+          titleRow.appendChild(idSpan);
+
+          const tagsRow = document.createElement('div');
+          tagsRow.className = 'similar-card-tags';
+          item.shared.slice(0, 2).forEach((eff) => {
+            const pill = document.createElement('span');
+            pill.className = 'similar-shared-pill';
+            pill.textContent = eff;
+            tagsRow.appendChild(pill);
+          });
+          if (item.shared.length > 2) {
+            const more = document.createElement('span');
+            more.className = 'similar-shared-pill';
+            more.textContent = `+${item.shared.length - 2}`;
+            tagsRow.appendChild(more);
+          }
+
+          body.appendChild(titleRow);
+          body.appendChild(tagsRow);
+
+          cardBtn.appendChild(media);
+          cardBtn.appendChild(body);
+
+          cardBtn.addEventListener('click', () => {
+            cancelActiveFlip();
+            const existingIdx = viewerList.findIndex((s) => s.id === cand.id);
+            if (existingIdx >= 0) {
+              viewerIndex = existingIdx;
+            } else {
+              const allIdx = allShots.findIndex((s) => s.id === cand.id);
+              viewerList = allShots;
+              viewerIndex = allIdx >= 0 ? allIdx : 0;
+            }
+            isRandomMode = false;
+            isEditingPrompt = false;
+            activePromptIndex = 0;
+            updateViewerContent();
+            viewerModal.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          });
+
+          similarEffectsGrid.appendChild(cardBtn);
+        });
       }
 
       function renderPaletteSection(shot) {
@@ -6283,8 +6874,14 @@
         viewerFilm.title = '点击筛选该电影的全部镜头';
         viewerAnalysis.textContent = shot.analysis;
         viewerWhyGood.textContent = shot.whyGood || '';
-        copyBtn.textContent = '复制分析词';
+        if (copyBtn._copyResetTimer) {
+          clearTimeout(copyBtn._copyResetTimer);
+          copyBtn._copyResetTimer = null;
+        }
+        copyBtn.textContent = '复制构图与光影分析';
+        copyBtn.classList.remove('copied');
         copyWhyGoodBtn.textContent = '复制赏析';
+        renderViewerEffectsAndSimilar(shot);
         renderPaletteSection(shot);
         renderPromptSection(shot);
 
@@ -6497,7 +7094,9 @@
 
       copyBtn.addEventListener('click', () => {
         const shot = viewerList[viewerIndex];
-        if (shot) copyText(shot.analysis, copyBtn, copyBtn.dataset.defaultLabel || '复制分析词');
+        if (shot) {
+          copyText(buildAnalysisCopyText(shot), copyBtn, copyBtn.dataset.defaultLabel || '复制构图与光影分析');
+        }
       });
 
       quickAddPromptBtn.addEventListener('click', () => {
