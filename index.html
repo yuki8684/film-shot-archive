@@ -475,6 +475,279 @@
       flex-shrink: 0;
     }
 
+    /* =====================================================================
+       桌面端「桌面挂件」实时开关与悬浮控制面板（连接本机 127.0.0.1:41955 + filmshot-widget://）
+       ===================================================================== */
+    .widget-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .widget-control.is-running {
+      border-color: rgba(212, 162, 76, 0.55);
+      background-color: rgba(212, 162, 76, 0.08);
+    }
+
+    .widget-toggle-btn {
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0 9px 0 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 0.14s ease;
+    }
+
+    .widget-toggle-btn:hover {
+      color: var(--text);
+    }
+
+    .widget-control.is-running .widget-toggle-btn {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .widget-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #6b6b76;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .widget-control.is-running .widget-status-dot {
+      background-color: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18), 0 0 8px rgba(74, 222, 128, 0.55);
+    }
+
+    .widget-control.is-busy .widget-status-dot {
+      background-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.22);
+    }
+
+    .widget-menu-btn {
+      height: 100%;
+      width: 24px;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .widget-menu-btn:hover,
+    .widget-control.menu-open .widget-menu-btn {
+      color: var(--text);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .widget-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 278px;
+      padding: 14px;
+      border-radius: 10px;
+      background-color: #16161b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .widget-popover.open {
+      display: flex;
+    }
+
+    .widget-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .widget-pop-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .widget-pop-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .widget-pop-badge.online {
+      background-color: rgba(74, 222, 128, 0.14);
+      color: #6ee7b7;
+    }
+
+    .widget-pop-current {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      padding: 7px 9px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .widget-pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .widget-pop-row.is-disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .widget-switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: #26262e;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .widget-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #d4d4dc;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .widget-switch.on {
+      background-color: rgba(212, 162, 76, 0.32);
+      border-color: var(--accent);
+    }
+
+    .widget-switch.on::after {
+      transform: translateX(17px);
+      background-color: var(--accent);
+    }
+
+    .widget-pop-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .widget-pop-actions.is-disabled,
+    .widget-pop-sizes.is-disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .widget-pop-btn {
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .widget-pop-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-bg);
+    }
+
+    .widget-pop-sizes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .widget-pop-sizes-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .widget-size-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .widget-size-btn {
+      height: 26px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .widget-size-btn.active {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .widget-pop-hint {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 9px;
+      margin: 0;
+    }
+
+    .widget-pop-hint.warn {
+      color: #f3c677;
+    }
+
     .density-icon {
       width: 13px;
       height: 13px;
@@ -2942,7 +3215,8 @@
     @media (max-width: 720px) {
       /* 本次两项桌面端组件仅作用于桌面端，不改动移动端布局与触摸交互 */
       .layout-mode-switch,
-      .card-effect-stack {
+      .card-effect-stack,
+      .widget-control {
         display: none !important;
       }
 
@@ -3303,6 +3577,41 @@
             <span class="sync-dot" aria-hidden="true"></span>
             <span id="syncBtnText">未同步</span>
           </button>
+          <div class="widget-control" id="desktopWidgetControl">
+            <button type="button" id="widgetToggleBtn" class="widget-toggle-btn" aria-pressed="false" title="一键开启或关闭 Windows 桌面电影镜头小组件">
+              <span class="widget-status-dot" aria-hidden="true"></span>
+              <span id="widgetToggleLabel">桌面挂件</span>
+            </button>
+            <button type="button" id="widgetMenuBtn" class="widget-menu-btn" aria-expanded="false" aria-controls="widgetPopover" title="桌面小组件快捷控制">▾</button>
+            <div class="widget-popover" id="widgetPopover" role="dialog" aria-label="桌面小组件控制">
+              <div class="widget-pop-head">
+                <span class="widget-pop-title">Windows 桌面小组件</span>
+                <span class="widget-pop-badge" id="widgetPopBadge">未运行</span>
+              </div>
+              <div class="widget-pop-current hidden" id="widgetPopCurrent"></div>
+              <div class="widget-pop-row">
+                <span>桌面挂件显示</span>
+                <button type="button" id="widgetPowerSwitch" class="widget-switch" role="switch" aria-checked="false" aria-label="开启或关闭桌面小组件"></button>
+              </div>
+              <div class="widget-pop-row is-disabled" id="widgetStartupRow">
+                <span>开机自启</span>
+                <button type="button" id="widgetStartupSwitch" class="widget-switch" role="switch" aria-checked="false" aria-label="开启或关闭开机自启"></button>
+              </div>
+              <div class="widget-pop-actions is-disabled" id="widgetPopActions">
+                <button type="button" id="widgetRandomBtn" class="widget-pop-btn">随机换一张</button>
+                <button type="button" id="widgetTodayBtn" class="widget-pop-btn">回到今日镜头</button>
+              </div>
+              <div class="widget-pop-sizes is-disabled" id="widgetPopSizes">
+                <span class="widget-pop-sizes-label">尺寸</span>
+                <div class="widget-size-group" role="group" aria-label="桌面小组件尺寸">
+                  <button type="button" class="widget-size-btn" data-wsize="small">小</button>
+                  <button type="button" class="widget-size-btn active" data-wsize="medium">中</button>
+                  <button type="button" class="widget-size-btn" data-wsize="large">大</button>
+                </div>
+              </div>
+              <p class="widget-pop-hint" id="widgetPopHint">点击上方开关可直接启停本机桌面挂件；首次从浏览器唤醒时请在确认框勾选「始终允许」。</p>
+            </div>
+          </div>
           <button type="button" id="randomBtn" class="btn btn-primary">随机灵感</button>
         </div>
       </div>
@@ -8248,6 +8557,255 @@
           localFileLabel.style.display = window.location.protocol === 'file:' ? 'inline-flex' : 'none';
           emptyState.classList.add('visible');
         });
+
+      // =====================================================================
+      // 桌面端「Windows 桌面小组件」实时开关与本机联动控制（127.0.0.1:41955 + filmshot-widget://）
+      // =====================================================================
+      (function initDesktopWidgetBridge() {
+        const controlEl = document.getElementById('desktopWidgetControl');
+        if (!controlEl) return;
+
+        const BRIDGE_BASE = 'http://127.0.0.1:41955';
+        const PROTOCOL_START = 'filmshot-widget://start';
+        const toggleBtn = document.getElementById('widgetToggleBtn');
+        const toggleLabel = document.getElementById('widgetToggleLabel');
+        const menuBtn = document.getElementById('widgetMenuBtn');
+        const popoverEl = document.getElementById('widgetPopover');
+        const badgeEl = document.getElementById('widgetPopBadge');
+        const currentEl = document.getElementById('widgetPopCurrent');
+        const powerSwitch = document.getElementById('widgetPowerSwitch');
+        const startupRow = document.getElementById('widgetStartupRow');
+        const startupSwitch = document.getElementById('widgetStartupSwitch');
+        const actionsRow = document.getElementById('widgetPopActions');
+        const randomWidgetBtn = document.getElementById('widgetRandomBtn');
+        const todayWidgetBtn = document.getElementById('widgetTodayBtn');
+        const sizesRow = document.getElementById('widgetPopSizes');
+        const sizeBtns = sizesRow ? sizesRow.querySelectorAll('.widget-size-btn') : [];
+        const hintEl = document.getElementById('widgetPopHint');
+
+        const DEFAULT_HINT = '点击上方开关可直接启停本机桌面挂件；首次从浏览器唤醒时请在确认框勾选「始终允许」。';
+        let widgetState = { running: false, startup: false, size: 'medium', shotId: '', film: '', preview: false };
+        let busy = false;
+        let pollTimer = null;
+
+        function setPopoverOpen(open) {
+          popoverEl.classList.toggle('open', open);
+          controlEl.classList.toggle('menu-open', open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+          if (open) probeStatus();
+        }
+
+        function renderWidgetUI(hintText, isWarn) {
+          const on = Boolean(widgetState.running);
+          controlEl.classList.toggle('is-running', on);
+          controlEl.classList.toggle('is-busy', busy);
+          toggleBtn.setAttribute('aria-pressed', String(on));
+          toggleLabel.textContent = busy ? (on ? '关闭中…' : '启动中…') : (on ? '桌面挂件 · 开' : '桌面挂件');
+          toggleBtn.title = on
+            ? '桌面小组件运行中，点击立即关闭'
+            : '点击开启 Windows 桌面随机电影镜头小组件';
+
+          badgeEl.textContent = on ? '运行中' : '已关闭';
+          badgeEl.classList.toggle('online', on);
+
+          powerSwitch.classList.toggle('on', on);
+          powerSwitch.setAttribute('aria-checked', String(on));
+
+          startupRow.classList.toggle('is-disabled', !on);
+          startupSwitch.classList.toggle('on', on && Boolean(widgetState.startup));
+          startupSwitch.setAttribute('aria-checked', String(on && Boolean(widgetState.startup)));
+
+          actionsRow.classList.toggle('is-disabled', !on);
+          sizesRow.classList.toggle('is-disabled', !on);
+          if (todayWidgetBtn) {
+            todayWidgetBtn.disabled = !on || !widgetState.preview;
+          }
+
+          sizeBtns.forEach((b) => {
+            b.classList.toggle('active', b.dataset.wsize === (widgetState.size || 'medium'));
+          });
+
+          if (on && widgetState.film) {
+            const tag = widgetState.preview ? '预览' : '今日';
+            currentEl.textContent = `${tag} · #${widgetState.shotId}  ${widgetState.film}`;
+            currentEl.classList.remove('hidden');
+          } else {
+            currentEl.classList.add('hidden');
+          }
+
+          if (typeof hintText === 'string') {
+            hintEl.textContent = hintText;
+            hintEl.classList.toggle('warn', Boolean(isWarn));
+          }
+        }
+
+        async function fetchBridge(path, method, timeoutMs) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 900) : null;
+          try {
+            const resp = await fetch(`${BRIDGE_BASE}${path}`, {
+              method: method || 'GET',
+              mode: 'cors',
+              cache: 'no-store',
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (!resp.ok) return null;
+            return await resp.json();
+          } catch (_) {
+            return null;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        }
+
+        async function probeStatus() {
+          if (window.innerWidth <= 720) return false;
+          const data = await fetchBridge('/status', 'GET', 700);
+          if (data && data.running) {
+            widgetState = {
+              running: true,
+              startup: Boolean(data.startup),
+              size: data.size || 'medium',
+              shotId: data.shotId || '',
+              film: data.film || '',
+              preview: Boolean(data.preview)
+            };
+            renderWidgetUI(DEFAULT_HINT, false);
+            return true;
+          }
+          widgetState.running = false;
+          renderWidgetUI();
+          return false;
+        }
+
+        function triggerProtocolLaunch() {
+          const iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.src = PROTOCOL_START;
+          document.body.appendChild(iframe);
+          setTimeout(() => {
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          }, 1500);
+        }
+
+        async function handlePowerToggle() {
+          if (busy) return;
+          if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+
+          // 先做一次实时核验，防止状态过期
+          const isRunningNow = await probeStatus();
+          if (isRunningNow) {
+            busy = true;
+            renderWidgetUI('正在关闭桌面小组件…', false);
+            await fetchBridge('/action/stop', 'POST', 1200);
+            widgetState.running = false;
+            busy = false;
+            renderWidgetUI('桌面小组件已关闭，随时可再次点击开启。', false);
+            return;
+          }
+
+          // 当前未运行：通过免管理员协议拉起本机小组件，并在 4 秒内轮询确认上线
+          busy = true;
+          renderWidgetUI('正在唤起本机桌面小组件…', false);
+          triggerProtocolLaunch();
+
+          let attempts = 0;
+          pollTimer = setInterval(async () => {
+            attempts++;
+            const ok = await probeStatus();
+            if (ok) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+              busy = false;
+              renderWidgetUI('桌面小组件已开启（可在桌面拖动位置或右键管理）。', false);
+            } else if (attempts >= 10) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+              busy = false;
+              renderWidgetUI('未检测到本机小组件：请先在本机双击运行一次「每日随机电影镜头.exe」以自动启用网页一键开关，并在浏览器确认框勾选始终允许。', true);
+              setPopoverOpen(true);
+            }
+          }, 420);
+        }
+
+        async function sendAction(path) {
+          const data = await fetchBridge(path, 'POST', 1500);
+          if (data && data.running) {
+            widgetState = {
+              running: true,
+              startup: Boolean(data.startup),
+              size: data.size || 'medium',
+              shotId: data.shotId || '',
+              film: data.film || '',
+              preview: Boolean(data.preview)
+            };
+            renderWidgetUI(DEFAULT_HINT, false);
+          } else {
+            await probeStatus();
+          }
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          handlePowerToggle();
+        });
+
+        powerSwitch.addEventListener('click', () => {
+          handlePowerToggle();
+        });
+
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPopoverOpen(!popoverEl.classList.contains('open'));
+        });
+
+        startupSwitch.addEventListener('click', () => {
+          if (!widgetState.running) return;
+          const next = widgetState.startup ? '0' : '1';
+          sendAction(`/action/startup?enable=${next}`);
+        });
+
+        randomWidgetBtn.addEventListener('click', () => {
+          if (!widgetState.running) return;
+          sendAction('/action/random');
+        });
+
+        todayWidgetBtn.addEventListener('click', () => {
+          if (!widgetState.running) return;
+          sendAction('/action/today');
+        });
+
+        sizeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!widgetState.running) return;
+            sendAction(`/action/size?value=${encodeURIComponent(btn.dataset.wsize)}`);
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (popoverEl.classList.contains('open') && !controlEl.contains(e.target)) {
+            setPopoverOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && popoverEl.classList.contains('open')) {
+            setPopoverOpen(false);
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) probeStatus();
+        });
+        window.addEventListener('focus', () => {
+          probeStatus();
+        });
+
+        renderWidgetUI(DEFAULT_HINT, false);
+        setTimeout(probeStatus, 200);
+      })();
 
       // 注册轻量 Service Worker：对 thumbs/* 启用 Cache-First，对页面外壳与 shots.json 启用 Stale-While-Revalidate
       if (

@@ -45,9 +45,11 @@ for (let i = 0; i < currentShots.length; i++) {
   assert(id === String(base.id), `索引 ${i} 的 id 顺序变化: ${id} !== ${base.id}`);
 
   const curWithoutEffects = { ...cur };
+  const baseWithoutEffects = { ...base };
   delete curWithoutEffects.effects;
+  delete baseWithoutEffects.effects;
   assert(
-    JSON.stringify(curWithoutEffects) === JSON.stringify(base),
+    JSON.stringify(curWithoutEffects) === JSON.stringify(baseWithoutEffects),
     `镜头 #${id} 的原有字段被意外修改！`
   );
 }
