@@ -1558,9 +1558,7 @@
       padding: 0 7px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(12, 12, 16, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(12, 12, 16, 0.9);
       color: rgba(242, 242, 245, 0.94);
       font-family: inherit;
       font-size: 10.5px;
@@ -5465,6 +5463,27 @@
       }
 
       /**
+       * 缩略图加载与失败兜底：偶发网络抖动自动轻量重试 1 次；彻底失败时保留暗底占位，绝不暴露破图图标与 alt 文字
+       */
+      function bindThumbLoadWithRetry(img, thumbUrl, onLoaded) {
+        let retried = false;
+        img.addEventListener('load', () => {
+          onLoaded();
+        }, { once: true });
+        img.addEventListener('error', () => {
+          if (!retried && thumbUrl) {
+            retried = true;
+            setTimeout(() => {
+              if (!img.isConnected) return;
+              const sep = thumbUrl.includes('?') ? '&' : '?';
+              img.src = `${thumbUrl}${sep}r=1`;
+            }, 800);
+          }
+          // 彻底失败时保持 opacity: 0，显示底层主色暗底而不露出丑陋破图图标
+        });
+      }
+
+      /**
        * 创建单个镜头 DOM 节点（支持桌面端网格卡片 + 叠放展开效果标签，以及桌面端列表行）
        */
       function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode, cardOrder = 999, useInitialStagger = false) {
@@ -5519,8 +5538,7 @@
           }
           img.classList.add('loaded');
         };
-        img.addEventListener('load', syncAspectAndFade, { once: true });
-        img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+        bindThumbLoadWithRetry(img, thumbUrl, syncAspectAndFade);
 
         // FrameSet 风格极简悬停层：顶部片名/编号 + 快捷下载，底部 3px 色卡条（底部主视觉留给叠放展开效果标签）
         const pm = parseFilmMeta(shot.film);
@@ -5724,8 +5742,7 @@
           if (thumbUrl) loadedThumbCache.add(thumbUrl);
           img.classList.add('loaded');
         };
-        img.addEventListener('load', markLoaded, { once: true });
-        img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+        bindThumbLoadWithRetry(img, thumbUrl, markLoaded);
 
         if (isAboveFold || loadedThumbCache.has(thumbUrl) || !('IntersectionObserver' in window)) {
           img.src = thumbUrl;
