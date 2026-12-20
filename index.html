@@ -455,6 +455,24 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       flex-shrink: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .density-control.is-disabled {
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    /* 桌面端网格 / 列表视图切换器 */
+    .layout-btn {
+      gap: 5px;
+      padding: 0 10px;
+    }
+
+    .layout-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
     }
 
     .density-icon {
@@ -1506,6 +1524,327 @@
       background-color: rgba(10, 10, 12, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text);
+    }
+
+    /* =====================================================================
+       桌面端组件一：网格卡片底部效果标签叠放展开（纯原生 CSS/JS，绝不撑高卡片）
+       ===================================================================== */
+    .card-effect-stack {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 0;
+      max-height: 50px;
+      overflow: hidden;
+      pointer-events: none;
+      transition: gap 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-effect-pill {
+      pointer-events: auto;
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 21px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(12, 12, 16, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(242, 242, 245, 0.94);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 20px;
+      margin-left: -12px;
+      box-shadow: -2px 1px 6px rgba(0, 0, 0, 0.58);
+      opacity: 0.86;
+      transition:
+        margin-left 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease-out,
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 160ms ease,
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-effect-pill:first-child {
+      margin-left: 0;
+    }
+
+    /* 叠放态：最右侧顶层标签清晰显示简短字样，左侧其余标签以纯净叠片边缘收叠在下方 */
+    .card-effect-pill:last-child {
+      max-width: 88px;
+      opacity: 0.96;
+      z-index: 6;
+    }
+
+    .card-effect-pill:not(:last-child) {
+      color: transparent;
+      text-overflow: clip;
+      padding: 0 5px;
+    }
+
+    .card-effect-pill.active {
+      border-color: rgba(212, 162, 76, 0.82);
+      background: rgba(34, 26, 14, 0.94);
+      color: var(--accent);
+    }
+
+    .card-effect-pill.active:not(:last-child) {
+      color: transparent;
+    }
+
+    /* 鼠标悬停整张卡片，或键盘聚焦到卡片内标签区时：向左平滑展开为完整一排 */
+    .shot-card:hover .card-effect-stack,
+    .card-effect-stack:focus-within {
+      flex-wrap: wrap-reverse;
+      align-content: flex-start;
+      gap: 4px;
+    }
+
+    .shot-card:hover .card-effect-pill,
+    .card-effect-stack:focus-within .card-effect-pill {
+      margin-left: 0;
+      max-width: 132px;
+      padding: 0 8px;
+      opacity: 1;
+      text-overflow: ellipsis;
+      color: rgba(244, 244, 247, 0.96);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+    }
+
+    .shot-card:hover .card-effect-pill.active,
+    .card-effect-stack:focus-within .card-effect-pill.active {
+      color: var(--accent);
+    }
+
+    .card-effect-pill:hover,
+    .card-effect-pill:focus-visible {
+      border-color: var(--accent);
+      background: rgba(212, 162, 76, 0.22);
+      color: var(--accent);
+      outline: none;
+      z-index: 8;
+    }
+
+    .card-effect-pill:focus-visible {
+      box-shadow: 0 0 0 2px rgba(212, 162, 76, 0.55);
+    }
+
+    /* =====================================================================
+       桌面端组件二：列表视图布局与可见区域切换过渡
+       ===================================================================== */
+    .shot-grid.is-list-view {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .shot-grid.is-list-view::after {
+      display: none;
+      content: none;
+    }
+
+    .shot-card.shot-list-row {
+      flex: none;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .shot-card.shot-list-row::before {
+      box-shadow:
+        0 0 0 1px rgba(var(--glow-rgb), 0.45),
+        0 6px 26px -4px rgba(var(--glow-rgb), 0.28);
+    }
+
+    @media (hover: hover) {
+      .shot-card.shot-list-row:hover,
+      .shot-card.shot-list-row:focus-visible {
+        border-color: rgba(255, 255, 255, 0.2);
+        background-color: #16161a;
+      }
+
+      .shot-card.shot-list-row:hover .thumb-img.loaded,
+      .shot-card.shot-list-row:focus-visible .thumb-img.loaded {
+        transform: scale(1.03);
+      }
+    }
+
+    .list-row-thumb {
+      position: relative;
+      width: 232px;
+      height: 130px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: #0e0e11;
+      background-image: linear-gradient(135deg, rgba(var(--glow-rgb), 0.14), rgba(14, 14, 17, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .list-row-id {
+      position: absolute;
+      left: 7px;
+      bottom: 9px;
+      z-index: 2;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.72);
+      color: rgba(240, 240, 242, 0.9);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .list-row-thumb .card-palette-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      height: 3px;
+    }
+
+    .list-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .list-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .list-row-heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-width: 0;
+    }
+
+    .list-row-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .list-row-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .list-row-effects {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .list-effect-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      height: 23px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .list-effect-pill:hover,
+    .list-effect-pill:focus-visible {
+      border-color: var(--accent);
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .list-effect-pill.active {
+      border-color: var(--accent);
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .list-row-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 视图切换时仅对可见区域做轻量淡入/落位动画 */
+    @keyframes viewSwitchFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .shot-card.view-switch-fade {
+      animation: viewSwitchFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--switch-delay, 0ms) both;
     }
 
     /* Empty / Status States */
@@ -2603,6 +2942,12 @@
 
     /* Mobile Responsive */
     @media (max-width: 720px) {
+      /* 本次两项桌面端组件仅作用于桌面端，不改动移动端布局与触摸交互 */
+      .layout-mode-switch,
+      .card-effect-stack {
+        display: none !important;
+      }
+
       .site-header {
         position: static;
       }
@@ -2870,7 +3215,8 @@
 
       .shot-card.reveal-pending,
       .shot-card.reveal-entering,
-      .shot-card.stagger-in {
+      .shot-card.stagger-in,
+      .shot-card.view-switch-fade {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
@@ -2881,6 +3227,11 @@
       .shot-card:focus-visible .thumb-img.loaded,
       .hero-media:hover .hero-img.loaded {
         transform: none !important;
+      }
+
+      .card-effect-stack,
+      .card-effect-pill {
+        transition: none !important;
       }
     }
   </style>
@@ -2917,6 +3268,28 @@
           <div class="view-switch" id="viewModeSwitch" role="group" aria-label="展示方式">
             <button type="button" class="view-btn active" data-view="shuffle" title="跨电影随机混排发现墙（再次点击刷新排列）">随机墙</button>
             <button type="button" class="view-btn" data-view="grouped" title="按电影与系列分章节浏览">按电影</button>
+          </div>
+          <div class="view-switch layout-mode-switch" id="layoutModeSwitch" role="group" aria-label="视图切换">
+            <button type="button" class="view-btn layout-btn active" data-layout="grid" aria-pressed="true" title="网格瀑布流视图">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="9" y="1.5" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="1.5" y="9" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="9" y="9" width="5.5" height="5.5" rx="1"></rect>
+              </svg>
+              <span>网格</span>
+            </button>
+            <button type="button" class="view-btn layout-btn" data-layout="list" aria-pressed="false" title="列表视图（缩略图、效果标签与构图光影摘要）">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1.5" y="2" width="4" height="3.2" rx="0.8"></rect>
+                <rect x="7" y="2.6" width="7.5" height="2" rx="0.8"></rect>
+                <rect x="1.5" y="6.4" width="4" height="3.2" rx="0.8"></rect>
+                <rect x="7" y="7" width="7.5" height="2" rx="0.8"></rect>
+                <rect x="1.5" y="10.8" width="4" height="3.2" rx="0.8"></rect>
+                <rect x="7" y="11.4" width="7.5" height="2" rx="0.8"></rect>
+              </svg>
+              <span>列表</span>
+            </button>
           </div>
           <label class="density-control" title="拖动调节单行画面大小（左：一屏更多 / 右：大画幅细看）">
             <svg class="density-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -3266,6 +3639,7 @@
       const STORAGE_GH_KEY = 'film_shot_archive_gh_config_v1';
       const STORAGE_HERO_COLLAPSED_KEY = 'film_shot_archive_hero_collapsed_v1';
       const STORAGE_ROW_HEIGHT_KEY = 'film_shot_archive_row_height_v1';
+      const STORAGE_LAYOUT_MODE_KEY = 'film_shot_archive_layout_mode_v1';
 
       let serverShots = [];
       let allShots = [];
@@ -3279,6 +3653,13 @@
       let activeMood = '';
       let searchQuery = '';
       let groupByFilm = false; // 默认首页采用跨电影随机混排发现墙
+      let layoutMode = 'grid'; // 桌面端视图模式：'grid' | 'list'（刷新持久化）
+      try {
+        const savedLayout = localStorage.getItem(STORAGE_LAYOUT_MODE_KEY);
+        if (savedLayout === 'list' || savedLayout === 'grid') {
+          layoutMode = savedLayout;
+        }
+      } catch (_) {}
       let shuffleRankMap = new Map(); // shot.id -> 随机顺序索引
       let isFilterDrawerOpen = false;
       let heroShot = null;
@@ -3343,6 +3724,9 @@
       const moodBar = document.getElementById('moodBar');
       const viewModeSwitch = document.getElementById('viewModeSwitch');
       const viewModeBtns = viewModeSwitch.querySelectorAll('.view-btn');
+      const layoutModeSwitch = document.getElementById('layoutModeSwitch');
+      const layoutModeBtns = layoutModeSwitch ? layoutModeSwitch.querySelectorAll('.layout-btn') : [];
+      const densityControl = document.querySelector('.density-control');
       const densitySlider = document.getElementById('densitySlider');
       const mainContainer = document.querySelector('.main-container');
       const heroSection = document.getElementById('heroSection');
@@ -5045,7 +5429,50 @@
         });
       }
 
+      /**
+       * 获取当前实际渲染的视图模式：桌面端遵循 layoutMode，移动端保持既有网格不变
+       */
+      function getEffectiveLayoutMode() {
+        if (window.innerWidth <= 720) return 'grid';
+        return layoutMode === 'list' ? 'list' : 'grid';
+      }
+
+      /**
+       * 从网格卡片或列表行点击效果标签时，复用顶部效果筛选栏的同一筛选逻辑
+       */
+      function toggleEffectFilter(effName) {
+        if (!effName) return;
+        activeEffect = activeEffect === effName ? '全部' : effName;
+        applyFilters();
+      }
+
+      /**
+       * 提取构图与光影分析的前 1–2 句作为列表视图摘要（去除小标题前缀，超出由 CSS 省略）
+       */
+      function extractAnalysisSummary(analysisText) {
+        const cleaned = String(analysisText || '')
+          .replace(/构图意图[:：]\s*/g, '')
+          .replace(/光源逻辑[:：]\s*/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleaned) return '';
+        const sentences = cleaned.match(/[^。！？!?]+[。！？!?]?/g) || [cleaned];
+        let summary = sentences[0] ? sentences[0].trim() : cleaned;
+        if (sentences.length > 1 && summary.length < 78) {
+          summary += sentences[1].trim();
+        }
+        return summary;
+      }
+
+      /**
+       * 创建单个镜头 DOM 节点（支持桌面端网格卡片 + 叠放展开效果标签，以及桌面端列表行）
+       */
       function createShotCard(shot, viewerOrderedList, viewerIdx, filmMetaMode, cardOrder = 999, useInitialStagger = false) {
+        const isListView = getEffectiveLayoutMode() === 'list';
+        if (isListView) {
+          return createShotListRow(shot, viewerOrderedList, viewerIdx, cardOrder, useInitialStagger);
+        }
+
         const card = document.createElement('article');
         card.className = 'shot-card';
         card.dataset.shotId = shot.id;
@@ -5095,7 +5522,7 @@
         img.addEventListener('load', syncAspectAndFade, { once: true });
         img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
 
-        // FrameSet 风格极简悬停层：平时 100% 纯净画面，hover 时浮现片名/编号、标签、快捷下载与 3px 色卡条
+        // FrameSet 风格极简悬停层：顶部片名/编号 + 快捷下载，底部 3px 色卡条（底部主视觉留给叠放展开效果标签）
         const pm = parseFilmMeta(shot.film);
         const hoverLayer = document.createElement('div');
         hoverLayer.className = 'card-hover-layer';
@@ -5121,21 +5548,6 @@
         hoverTitles.appendChild(metaLine);
         hoverTop.appendChild(hoverTitles);
 
-        const hoverBottom = document.createElement('div');
-        hoverBottom.className = 'card-hover-bottom';
-
-        const hoverFooter = document.createElement('div');
-        hoverFooter.className = 'card-hover-footer';
-
-        const tagsWrap = document.createElement('div');
-        tagsWrap.className = 'card-tags';
-        (shot.tags || []).slice(0, 3).forEach((t) => {
-          const chip = document.createElement('span');
-          chip.className = 'mini-tag';
-          chip.textContent = t;
-          tagsWrap.appendChild(chip);
-        });
-
         const quickDl = document.createElement('a');
         quickDl.className = 'card-quick-dl';
         quickDl.href = shot.image;
@@ -5146,9 +5558,10 @@
         quickDl.addEventListener('click', (e) => {
           e.stopPropagation();
         });
+        hoverTop.appendChild(quickDl);
 
-        hoverFooter.appendChild(tagsWrap);
-        hoverFooter.appendChild(quickDl);
+        const hoverBottom = document.createElement('div');
+        hoverBottom.className = 'card-hover-bottom';
 
         const paletteStrip = document.createElement('div');
         paletteStrip.className = 'card-palette-strip';
@@ -5168,11 +5581,42 @@
           }, { once: true });
         }
 
-        hoverBottom.appendChild(hoverFooter);
         hoverBottom.appendChild(paletteStrip);
-
         hoverLayer.appendChild(hoverTop);
         hoverLayer.appendChild(hoverBottom);
+
+        // 桌面端效果标签叠放展开条：平时右对齐重叠成一小条不遮挡主体，hover/focus 时向左平滑展开
+        const shotEffects = Array.isArray(shot.effects) ? shot.effects : [];
+        let effectStackEl = null;
+        if (shotEffects.length > 0) {
+          effectStackEl = document.createElement('div');
+          effectStackEl.className = 'card-effect-stack';
+          effectStackEl.setAttribute('role', 'group');
+          effectStackEl.setAttribute('aria-label', `镜头 #${shot.id} 效果标签`);
+          shotEffects.forEach((eff) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'card-effect-pill' + (activeEffect === eff ? ' active' : '');
+            pill.dataset.effect = eff;
+            pill.textContent = eff;
+            pill.title = activeEffect === eff
+              ? `取消「${eff}」效果筛选`
+              : `按视觉效果「${eff}」筛选`;
+            pill.setAttribute('aria-pressed', String(activeEffect === eff));
+            pill.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleEffectFilter(eff);
+            });
+            pill.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleEffectFilter(eff);
+              }
+            });
+            effectStackEl.appendChild(pill);
+          });
+        }
 
         if (isAboveFold || loadedThumbCache.has(thumbUrl) || !('IntersectionObserver' in window)) {
           img.src = thumbUrl;
@@ -5187,6 +5631,9 @@
         mediaWrap.appendChild(spacer);
         mediaWrap.appendChild(img);
         mediaWrap.appendChild(hoverLayer);
+        if (effectStackEl) {
+          mediaWrap.appendChild(effectStackEl);
+        }
         card.appendChild(mediaWrap);
 
         // 悬停停留 220ms 后再预热原图，避免鼠标划过列表时误拉大量原图挤占首屏带宽
@@ -5205,11 +5652,13 @@
           }
         }, { passive: true });
 
-        card.addEventListener('click', () => {
+        card.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('button, a')) return;
           openViewer(viewerOrderedList, viewerIdx, false, img, false);
         });
 
         card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             openViewer(viewerOrderedList, viewerIdx, false, img, false);
@@ -5239,6 +5688,202 @@
         }
 
         return card;
+      }
+
+      /**
+       * 创建桌面端列表视图单行：左侧缩略图 + 右侧片名、导演/年份、效果标签一排、构图与光影分析摘要
+       */
+      function createShotListRow(shot, viewerOrderedList, viewerIdx, cardOrder = 999, useInitialStagger = false) {
+        const row = document.createElement('article');
+        row.className = 'shot-card shot-list-row';
+        row.dataset.shotId = shot.id;
+        row.tabIndex = 0;
+        row.setAttribute('role', 'button');
+        row.setAttribute('aria-label', `查看镜头 #${shot.id}：${shot.film}`);
+        applyAmbientGlowToEl(row, shot);
+
+        // 左侧缩略图（完整保留原画幅 contain，叠加编号与 3px 色卡条）
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'list-row-thumb';
+
+        const img = document.createElement('img');
+        img.className = 'thumb-img';
+        img.alt = `${shot.film} - 镜头 ${shot.id}`;
+        img.decoding = 'async';
+
+        const thumbUrl = shot.thumb;
+        const isAboveFold = cardOrder < 10;
+        if (isAboveFold || loadedThumbCache.has(thumbUrl)) {
+          img.loading = 'eager';
+          if (isAboveFold) img.fetchPriority = 'high';
+        } else {
+          img.loading = 'lazy';
+        }
+
+        const markLoaded = () => {
+          if (thumbUrl) loadedThumbCache.add(thumbUrl);
+          img.classList.add('loaded');
+        };
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+
+        if (isAboveFold || loadedThumbCache.has(thumbUrl) || !('IntersectionObserver' in window)) {
+          img.src = thumbUrl;
+          if (img.complete && img.naturalWidth > 0) {
+            markLoaded();
+          }
+        } else {
+          img.dataset.src = thumbUrl;
+          ensureThumbLazyObserver().observe(img);
+        }
+
+        const idBadge = document.createElement('span');
+        idBadge.className = 'list-row-id';
+        idBadge.textContent = `#${shot.id}`;
+
+        const paletteStrip = document.createElement('div');
+        paletteStrip.className = 'card-palette-strip';
+        if (shot.palette && shot.palette.length > 0) {
+          populateStripSegments(paletteStrip, shot.palette);
+        }
+
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(idBadge);
+        thumbWrap.appendChild(paletteStrip);
+
+        // 右侧信息区：片名、导演/年份（数据里有才显示）、effects 标签一排、分析前 1–2 句摘要
+        const body = document.createElement('div');
+        body.className = 'list-row-body';
+
+        const pm = parseFilmMeta(shot.film);
+        const head = document.createElement('div');
+        head.className = 'list-row-head';
+
+        const heading = document.createElement('div');
+        heading.className = 'list-row-heading';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'list-row-title';
+        titleEl.textContent = pm.title || shot.film;
+        heading.appendChild(titleEl);
+
+        const metaParts = [];
+        if (pm.director) metaParts.push(pm.director);
+        if (pm.year) metaParts.push(pm.year);
+        if (metaParts.length > 0) {
+          const metaEl = document.createElement('span');
+          metaEl.className = 'list-row-meta';
+          metaEl.textContent = metaParts.join(' · ');
+          heading.appendChild(metaEl);
+        }
+
+        const quickDl = document.createElement('a');
+        quickDl.className = 'card-quick-dl';
+        quickDl.href = shot.image;
+        quickDl.download = buildDownloadFilename(shot);
+        quickDl.title = `下载无损原图（${buildDownloadFilename(shot)}）`;
+        quickDl.setAttribute('aria-label', `下载镜头 #${shot.id} 无损原图`);
+        quickDl.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+        quickDl.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+
+        head.appendChild(heading);
+        head.appendChild(quickDl);
+        body.appendChild(head);
+
+        const shotEffects = Array.isArray(shot.effects) ? shot.effects : [];
+        if (shotEffects.length > 0) {
+          const effRow = document.createElement('div');
+          effRow.className = 'list-row-effects';
+          effRow.setAttribute('role', 'group');
+          effRow.setAttribute('aria-label', `镜头 #${shot.id} 效果标签`);
+          shotEffects.forEach((eff) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'list-effect-pill' + (activeEffect === eff ? ' active' : '');
+            pill.dataset.effect = eff;
+            pill.textContent = eff;
+            pill.title = activeEffect === eff
+              ? `取消「${eff}」效果筛选`
+              : `按视觉效果「${eff}」筛选`;
+            pill.setAttribute('aria-pressed', String(activeEffect === eff));
+            pill.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleEffectFilter(eff);
+            });
+            pill.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleEffectFilter(eff);
+              }
+            });
+            effRow.appendChild(pill);
+          });
+          body.appendChild(effRow);
+        }
+
+        const summaryText = extractAnalysisSummary(shot.analysis);
+        if (summaryText) {
+          const summaryEl = document.createElement('p');
+          summaryEl.className = 'list-row-summary';
+          summaryEl.textContent = summaryText;
+          body.appendChild(summaryEl);
+        }
+
+        row.appendChild(thumbWrap);
+        row.appendChild(body);
+
+        let hoverPreloadTimer = null;
+        row.addEventListener('mouseenter', () => {
+          hoverPreloadTimer = setTimeout(() => {
+            hoverPreloadTimer = null;
+            preloadOriginalImage(shot.image);
+          }, 220);
+        }, { passive: true });
+
+        row.addEventListener('mouseleave', () => {
+          if (hoverPreloadTimer) {
+            clearTimeout(hoverPreloadTimer);
+            hoverPreloadTimer = null;
+          }
+        }, { passive: true });
+
+        row.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('button, a')) return;
+          openViewer(viewerOrderedList, viewerIdx, false, img, false);
+        });
+
+        row.addEventListener('keydown', (e) => {
+          if (e.target !== row) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openViewer(viewerOrderedList, viewerIdx, false, img, false);
+          }
+        });
+
+        if (!prefersReducedMotion()) {
+          if (useInitialStagger && cardOrder < 10) {
+            const delayMs = cardOrder * 40;
+            row.style.setProperty('--stagger-delay', `${delayMs}ms`);
+            row.classList.add('stagger-in');
+            let cleaned = false;
+            const cleanupStagger = () => {
+              if (cleaned) return;
+              cleaned = true;
+              row.classList.remove('stagger-in');
+              row.style.removeProperty('--stagger-delay');
+            };
+            row.addEventListener('animationend', cleanupStagger, { once: true });
+            setTimeout(cleanupStagger, 450 + delayMs);
+          } else if (cardOrder >= 10 && 'IntersectionObserver' in window) {
+            row.classList.add('reveal-pending');
+            ensureCardRevealObserver().observe(row);
+          }
+        }
+
+        return row;
       }
 
       function populateStripSegments(stripEl, palette) {
@@ -5443,7 +6088,7 @@
           }
 
           const flatGrid = document.createElement('div');
-          flatGrid.className = 'shot-grid';
+          flatGrid.className = 'shot-grid' + (getEffectiveLayoutMode() === 'list' ? ' is-list-view' : '');
           shotGrid.appendChild(flatGrid);
 
           let renderedCount = 0;
@@ -5570,7 +6215,7 @@
           header.appendChild(actions);
 
           const groupGrid = document.createElement('div');
-          groupGrid.className = 'shot-grid';
+          groupGrid.className = 'shot-grid' + (getEffectiveLayoutMode() === 'list' ? ' is-list-view' : '');
 
           // 系列分组内每张卡片展示极简分部标（如《沙丘2》· 2024），独立电影分组隐藏重复片名
           const metaMode = group.isSeries ? 'part' : 'none';
@@ -7028,6 +7673,117 @@
 
       densitySlider.addEventListener('input', () => {
         applyRowHeight(densitySlider.value, true);
+      });
+
+      // 桌面端网格 / 列表视图切换：保留全部筛选、搜索与排序状态，仅对当前视口可见项执行轻量 FLIP 落位动画
+      function syncLayoutModeUI() {
+        const effMode = getEffectiveLayoutMode();
+        layoutModeBtns.forEach((b) => {
+          const active = b.dataset.layout === effMode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (densityControl) {
+          densityControl.classList.toggle('is-disabled', effMode === 'list');
+        }
+      }
+
+      function captureVisibleCardRects(maxItems = 16) {
+        const rects = new Map();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const cards = shotGrid.querySelectorAll('.shot-card[data-shot-id]');
+        for (let i = 0; i < cards.length && rects.size < maxItems; i++) {
+          const el = cards[i];
+          const r = el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (r.bottom < -40 || r.top > vh + 40) continue;
+          rects.set(el.dataset.shotId, { left: r.left, top: r.top, width: r.width, height: r.height });
+        }
+        return rects;
+      }
+
+      function playVisibleLayoutSwitchTransition(beforeRects) {
+        if (prefersReducedMotion()) return;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const cards = shotGrid.querySelectorAll('.shot-card[data-shot-id]');
+        const visibleNew = [];
+        for (let i = 0; i < cards.length && visibleNew.length < 16; i++) {
+          const el = cards[i];
+          const r = el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (r.bottom < -40 || r.top > vh + 40) continue;
+          visibleNew.push({ el, rect: r, id: el.dataset.shotId });
+        }
+
+        visibleNew.forEach(({ el, rect, id }, idx) => {
+          if (el.classList.contains('reveal-pending')) {
+            el.classList.remove('reveal-pending');
+            if (cardRevealObserver) cardRevealObserver.unobserve(el);
+          }
+          const prev = beforeRects.get(id);
+          const delayMs = Math.min(idx * 16, 112);
+          if (prev) {
+            const dx = Math.max(-420, Math.min(420, prev.left - rect.left));
+            const dy = Math.max(-280, Math.min(280, prev.top - rect.top));
+            el.style.transition = 'none';
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            el.style.opacity = '0.78';
+            el.style.willChange = 'transform, opacity';
+            void el.offsetWidth;
+            requestAnimationFrame(() => {
+              el.style.transition = `transform 260ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, opacity 200ms ease-out ${delayMs}ms`;
+              el.style.transform = 'translate3d(0, 0, 0)';
+              el.style.opacity = '1';
+              let cleaned = false;
+              const cleanup = () => {
+                if (cleaned) return;
+                cleaned = true;
+                el.style.transition = '';
+                el.style.transform = '';
+                el.style.opacity = '';
+                el.style.willChange = '';
+              };
+              el.addEventListener('transitionend', (ev) => {
+                if (ev.propertyName === 'transform') cleanup();
+              }, { once: true });
+              setTimeout(cleanup, 340 + delayMs);
+            });
+          } else {
+            el.style.setProperty('--switch-delay', `${delayMs}ms`);
+            el.classList.add('view-switch-fade');
+            let cleaned = false;
+            const cleanupFade = () => {
+              if (cleaned) return;
+              cleaned = true;
+              el.classList.remove('view-switch-fade');
+              el.style.removeProperty('--switch-delay');
+            };
+            el.addEventListener('animationend', cleanupFade, { once: true });
+            setTimeout(cleanupFade, 300 + delayMs);
+          }
+        });
+      }
+
+      function switchLayoutMode(nextMode) {
+        const normalized = nextMode === 'list' ? 'list' : 'grid';
+        if (normalized === layoutMode) return;
+        const beforeRects = prefersReducedMotion() ? new Map() : captureVisibleCardRects(16);
+        layoutMode = normalized;
+        try {
+          localStorage.setItem(STORAGE_LAYOUT_MODE_KEY, layoutMode);
+        } catch (_) {}
+        syncLayoutModeUI();
+        renderGrid();
+        if (beforeRects.size > 0) {
+          playVisibleLayoutSwitchTransition(beforeRects);
+        }
+      }
+
+      syncLayoutModeUI();
+      layoutModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchLayoutMode(btn.dataset.layout);
+        });
       });
 
       viewModeBtns.forEach((btn) => {
